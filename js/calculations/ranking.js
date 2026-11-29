@@ -105,7 +105,7 @@ function attachLazyCriterionGetters(targetObj, getBaseList, monthStr, opts) {
     sortedByAbsent: () => {
       const base = getBaseList();
       ensureEmpAvgStats(base, monthStr);
-      return [...base].filter(e => (typeof getGeneralAbsentCount === 'function' ? getGeneralAbsentCount(e, monthStr) : 0) > 0).sort((a,b) => (getGeneralAbsentCount(b, monthStr) - getGeneralAbsentCount(a, monthStr)) || ((a.totalDuty || 0) - (b.totalDuty || 0)) || ((a.otHours || 0) - (b.otHours || 0)));
+      return [...base].sort((a,b) => (getGeneralAbsentCount(b, monthStr) - getGeneralAbsentCount(a, monthStr)) || ((b.totalDuty || 0) - (a.totalDuty || 0)) || ((b.otHours || 0) - (a.otHours || 0)));
     }
   };
   Object.keys(defs).forEach(prop => {

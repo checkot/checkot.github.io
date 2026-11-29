@@ -3136,7 +3136,8 @@ function openBulkAbsentForward() {
     return;
   }
   const f = currentLeaderboardResult.filtered;
-  const list = f ? (f.sortedByAbsent || []) : (currentLeaderboardResult.sortedByAbsent || []);
+  const _rawAbsList = f ? (f.sortedByAbsent || []) : (currentLeaderboardResult.sortedByAbsent || []);
+  const list = _rawAbsList.filter(e => (typeof getGeneralAbsentCount === 'function' ? getGeneralAbsentCount(e) : 0) > 0);
   if (!list || list.length === 0) {
     showToast('No employees with general day absents in this selection', 'info');
     return;
@@ -3527,7 +3528,7 @@ if (crit === 'absent') {
   if (Array.isArray(f.sortedByAbsent)) return f.sortedByAbsent;
   const mStr = (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.month) || (typeof getCurrentMonth === 'function' ? getCurrentMonth() : '');
   const base = f._rawFiltered || f.allEmployees || [];
-  return [...base].filter(e => (typeof getGeneralAbsentCount === 'function' ? getGeneralAbsentCount(e, mStr) : 0) > 0).sort((a,b) => (getGeneralAbsentCount(b, mStr) - getGeneralAbsentCount(a, mStr)) || ((a.totalDuty || 0) - (b.totalDuty || 0)) || ((a.otHours || 0) - (b.otHours || 0)));
+  return [...base].sort((a,b) => (getGeneralAbsentCount(b, mStr) - getGeneralAbsentCount(a, mStr)) || ((b.totalDuty || 0) - (a.totalDuty || 0)) || ((b.otHours || 0) - (a.otHours || 0)));
 }
 if (crit === 'requisition') {
   if (Array.isArray(f.sortedByRequisition)) return f.sortedByRequisition;
@@ -3549,7 +3550,7 @@ if (crit === 'otDays' || crit === 'holiday' || crit === 'night') {
   if (f._lazySortCache && f._lazySortCache[cKey]) return f._lazySortCache[cKey];
   const cntOf = crit === 'otDays' ? (e => getEmpOtDays(e)) : crit === 'holiday' ? (e => Number(e.holidayCount || 0)) : (e => Number(e.nightCount || 0));
   const base = f._rawFiltered || f.allEmployees || [];
-  const res = [...base].filter(e => cntOf(e) > 0).sort((a,b) => (cntOf(b) - cntOf(a)) || (crit === 'otDays' ? ((b.otHours || 0) - (a.otHours || 0)) : 0) || ((b.totalDuty || 0) - (a.totalDuty || 0)));
+  const res = [...base].sort((a,b) => (cntOf(b) - cntOf(a)) || (crit === 'otDays' ? ((b.otHours || 0) - (a.otHours || 0)) : 0) || ((b.totalDuty || 0) - (a.totalDuty || 0)));
   if (f._lazySortCache) f._lazySortCache[cKey] = res;
   return res;
 }
@@ -3622,7 +3623,8 @@ const isHolidayReqCrit = activeIccCriterion === 'holidayReq';
 const isReqCrit = activeIccCriterion === 'requisition' || isNightIssueCrit || isHolidayReqCrit;
 const isAbsCrit = activeIccCriterion === 'absent';
 const isEarlyCrit = activeIccCriterion === 'earlyExit';
-const rkClass = activeIccCriterion === 'punch' ? 'icc-punch-row' : (isReqCrit ? 'icc-req-row' : (isAbsCrit ? 'icc-absent-row' : (isEarlyCrit ? 'icc-early-row' : (rk <= 3 ? `icc-rank-${rk}` : ''))));
+const _absCntForRow = isAbsCrit && typeof getGeneralAbsentCount === 'function' ? getGeneralAbsentCount(e) : 0;
+const rkClass = activeIccCriterion === 'punch' ? 'icc-punch-row' : (isReqCrit ? 'icc-req-row' : (isAbsCrit ? (_absCntForRow > 0 ? 'icc-absent-row' : '') : (isEarlyCrit ? 'icc-early-row' : (rk <= 3 ? `icc-rank-${rk}` : ''))));
 let absMetaUnderName = '';
 const isMultiTime = (typeof currentLbTimeMode !== 'undefined' && currentLbTimeMode !== 'monthly') || Boolean(e && (e.isMultiMonth || (e.monthsCount && e.monthsCount > 1)));
 if (isAbsCrit) {
