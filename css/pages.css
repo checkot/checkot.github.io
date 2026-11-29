@@ -7840,18 +7840,22 @@ body.dark .icc-abs-month-pill b {
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 }
 .att-cal-picker {
   position: relative;
-  width: 34px;
-  height: 32px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong, #cbd5e1);
-  background: var(--surface, #ffffff);
-  color: #0F766E;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: 34px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--border-strong, #cbd5e1) !important;
+  background: var(--surface, #ffffff) !important;
+  color: #0F766E !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   flex-shrink: 0;
   cursor: pointer;
   overflow: hidden;
@@ -7863,6 +7867,12 @@ body.dark .icc-abs-month-pill b {
   cursor: pointer;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .att-cal-picker input[type="date"] {
+    pointer-events: auto;
+  }
 }
 .att-seg-bar {
   display: flex;

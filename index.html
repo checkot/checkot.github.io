@@ -48,7 +48,7 @@ document.documentElement.setAttribute('data-theme', t);
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css?v=20261115pill2">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/pages.css?v=20261129att1">
+  <link rel="stylesheet" href="css/pages.css?v=20261129-att4">
   <link rel="stylesheet" href="css/manager-ux.css?v=20261115p5">
   <link rel="stylesheet" href="css/rank-details.css?v=20261105nt">
   <link rel="stylesheet" href="css/assessment.css?v=20261107a">
@@ -1887,12 +1887,12 @@ document.documentElement.setAttribute('data-theme', t);
 <div class="att-controls">
   <div class="att-date-row">
     <button type="button" class="att-step-btn" onclick="shiftAttDate(-1)" aria-label="Previous day">‹</button>
-    <div class="att-date-center" id="attDateLabel">—</div>
+    <div class="att-date-center" id="attDateLabel" onclick="openAttDatePicker()" title="Click to pick any date">—</div>
     <button type="button" class="att-step-btn" onclick="shiftAttDate(1)" aria-label="Next day">›</button>
-    <label class="att-cal-picker" title="Pick any date">
+    <button type="button" class="att-cal-picker" onclick="openAttDatePicker()" title="Pick any date" aria-label="Pick any date">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <input type="date" id="attDateInput" onchange="onAttDatePicked(this.value)" aria-label="Select date">
-    </label>
+      <input type="date" id="attDateInput" onchange="onAttDatePicked(this.value)" onclick="event.stopPropagation()" aria-label="Select date">
+    </button>
   </div>
   <div class="att-seg-bar" id="attAreaSegBar" role="tablist" aria-label="Filter by Section"></div>
   <div class="att-kpi-row">
@@ -2334,7 +2334,7 @@ document.documentElement.setAttribute('data-theme', t);
   <script src="js/pages/team.js?v=20261112q1"></script>
   <script src="js/pages/assessment.js?v=20261107a"></script>
   <script src="js/pages/leaderboard.js?v=20261127des1"></script>
-<script src="js/pages/attendance-checker.js?v=20261129-att3"></script>
+<script src="js/pages/attendance-checker.js?v=20261129-att4"></script>
   <script src="js/app-main.js?v=20261129att1"></script>
   <script src="js/components/rank-details.js?v=20261114h1"></script>
   <script src="js/patches/manager-ux.js?v=20261115p5"></script>

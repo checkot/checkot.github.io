@@ -470,6 +470,19 @@
 
   window.initAttendanceCheckerPage = initAttendanceCheckerPage;
   window.shiftAttDate = shiftAttDate;
+  function openAttDatePicker() {
+    const inp = $('attDateInput');
+    if (!inp) return;
+    try {
+      if (typeof inp.showPicker === 'function') {
+        inp.showPicker();
+        return;
+      }
+    } catch (e) {}
+    try { inp.focus(); inp.click(); } catch (e) {}
+  }
+
+  window.openAttDatePicker = openAttDatePicker;
   window.onAttDatePicked = onAttDatePicked;
   window.setAttArea = setAttArea;
   window.toggleAttStatusFilter = toggleAttStatusFilter;
