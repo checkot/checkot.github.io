@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>RPPF Admin Panel</title>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0F172A">
+<link rel="manifest" href="./manifest.json?v=20261129adm1">
+<meta name="theme-color" content="#0F766E">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" href="https://checkot.github.io/icon.png">
+<link rel="icon" type="image/png" href="icon-v3-192.png">
+<link rel="apple-touch-icon" href="icon-v3-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
@@ -38,8 +39,8 @@ document.documentElement.setAttribute('data-theme', t);
      TOP BAR
      ===================================================================== -->
 <header class="app-header">
-  <button type="button" class="icon-btn" onclick="window.location.href=REMOTE_BASE_URL" aria-label="Back to app" title="Back to app">←</button>
-  <img class="logo" src="https://checkot.github.io/icon.png" alt="RPPF" onerror="this.onerror=null;this.src=FALLBACK_LOGO_URI;">
+  <button type="button" class="icon-btn" onclick="window.location.href='./'" aria-label="Back to app" title="Back to app">←</button>
+  <img class="logo" src="icon-v3-192.png" alt="RPPF" onerror="this.onerror=null;this.src=FALLBACK_LOGO_URI;">
   <div class="header"><h2 id="adminHeaderTitle">Admin Panel</h2><p id="adminHeaderSub">RPPF Overtime &amp; Allowance</p></div>
   <div id="adminScopeBadgeWrap" style="display:none;margin-left:auto;margin-right:8px;align-items:center;gap:6px;">
     <span id="adminActiveBadge" style="font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:6px;background:var(--card);border:1px solid var(--border);color:var(--text);"></span>
@@ -1016,7 +1017,7 @@ document.documentElement.setAttribute('data-theme', t);
 
 <script src="js/admin/admin-github.js?v=20261120ef1"></script>
 <script src="js/admin/admin-deploy.js?v=20261115d2"></script>
-<script src="js/admin/admin-core.js?v=20261120ef1"></script>
+<script src="js/admin/admin-core.js?v=20261129adm1"></script>
 <script src="js/admin/admin-holiday-merge.js?v=20261115h1"></script>
 <script src="js/admin/admin-tools.js?v=20261115h1"></script>
 <script src="js/admin/admin-sync-bar.js?v=20261115h1"></script>
@@ -1030,7 +1031,6 @@ document.documentElement.setAttribute('data-theme', t);
   loadAbsentStore().then(() => {
     renderAdminAbsentPane();
   });
-  closeModeSetupModal();
   document.body.setAttribute('data-page', 'admin');
   initAdminPage();
 </script>
