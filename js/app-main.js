@@ -1000,6 +1000,34 @@ if (currentDept === 'QA') {
 }
 const list = Array.isArray(data) ? data : (Array.isArray(data?.employees) ? data.employees : null);
 if (list && list.length > 0) {
+// Auto-invalidate stale localStorage report/compare/leaderboard caches whenever server updatedAt changes
+try {
+  const srvVer = (data && typeof data === 'object' && data.updatedAt) ? String(data.updatedAt) : '';
+  if (srvVer && typeof localStorage !== 'undefined' && typeof MONTH_DATA_VER_PREFIX !== 'undefined') {
+    const verKey = MONTH_DATA_VER_PREFIX + currentDept + '_' + month;
+    const prevVer = localStorage.getItem(verKey);
+    if (prevVer && prevVer !== srvVer) {
+      const rm = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k) continue;
+        if ((k.startsWith(CACHE_PREFIX) && k.includes(month)) ||
+            (k.startsWith(COMPARE_CACHE_PREFIX) && k.includes(month)) ||
+            k.startsWith(LEADERBOARD_PREFIX)) {
+          rm.push(k);
+        }
+      }
+      rm.forEach(k => localStorage.removeItem(k));
+      if (typeof _lbPayloadMemoryCache !== 'undefined' && _lbPayloadMemoryCache) {
+        Object.keys(_lbPayloadMemoryCache).forEach(k => delete _lbPayloadMemoryCache[k]);
+      }
+      if (typeof _multiMonthAggCache !== 'undefined' && _multiMonthAggCache) {
+        Object.keys(_multiMonthAggCache).forEach(k => delete _multiMonthAggCache[k]);
+      }
+    }
+    if (prevVer !== srvVer) localStorage.setItem(verKey, srvVer);
+  }
+} catch (e) {}
 await loadAreaMap();
 const ID_ALIASES = {
   'CL6515': '556515', '556515': 'CL6515',

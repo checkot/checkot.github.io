@@ -219,15 +219,39 @@ function isRppfText(text) {
 }
 
 // Storage Keys
-const CACHE_PREFIX = STORAGE_NAMESPACE + "renata_cache_v32_";
+const CACHE_PREFIX = STORAGE_NAMESPACE + "renata_cache_v33_";
 const CACHE_TTL_MS = 1000 * 60 * 60 * 24 * 30;
-const COMPARE_CACHE_PREFIX = STORAGE_NAMESPACE + "renata_cmp_v32_";
+const COMPARE_CACHE_PREFIX = STORAGE_NAMESPACE + "renata_cmp_v33_";
 const COMPARE_TTL_MS = 1000 * 60 * 60 * 24 * 7;
 const HISTORY_KEY = STORAGE_NAMESPACE + "renata_history_v31";
 const HISTORY_MAX = 5;
-const LEADERBOARD_PREFIX = STORAGE_NAMESPACE + "renata_lb_v33_";
+const LEADERBOARD_PREFIX = STORAGE_NAMESPACE + "renata_lb_v34_";
 const LEADERBOARD_TTL_MS = 1000 * 60 * 60 * 24 * 7;
-const MONTH_DATA_CACHE_PREFIX = STORAGE_NAMESPACE + "renata_mdata_v1_";
+const MONTH_DATA_CACHE_PREFIX = STORAGE_NAMESPACE + "renata_mdata_v2_";
+const MONTH_DATA_VER_PREFIX = STORAGE_NAMESPACE + "renata_mver_v1_";
+const DATA_CACHE_EPOCH_KEY = STORAGE_NAMESPACE + "renata_cache_epoch_v1";
+const DATA_CACHE_EPOCH = "20261129_qa_fix1";
+
+// One-time cleanup of superseded data cache keys on client boot (preserves user settings/history)
+(function purgeSupersededDataCaches() {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    if (localStorage.getItem(DATA_CACHE_EPOCH_KEY) === DATA_CACHE_EPOCH) return;
+    const oldPrefixes = [
+      STORAGE_NAMESPACE + "renata_cache_v32_",
+      STORAGE_NAMESPACE + "renata_cmp_v32_",
+      STORAGE_NAMESPACE + "renata_lb_v33_",
+      STORAGE_NAMESPACE + "renata_mdata_v1_"
+    ];
+    const toRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && oldPrefixes.some(p => k.startsWith(p))) toRemove.push(k);
+    }
+    toRemove.forEach(k => localStorage.removeItem(k));
+    localStorage.setItem(DATA_CACHE_EPOCH_KEY, DATA_CACHE_EPOCH);
+  } catch (e) {}
+})();
 const NOTICES_CACHE_KEY = STORAGE_NAMESPACE + 'renata_notices_cache_v2';
 const TEAM_CACHE_KEY = STORAGE_NAMESPACE + 'renata_team_cache_v2';
 const AREA_MAP_CACHE_KEY = STORAGE_NAMESPACE + 'renata_area_map_v1';
