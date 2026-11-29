@@ -3592,6 +3592,12 @@ const ICC_RENDER_BATCH_SIZE = 25;
 let _iccCurrentFilteredList = [];
 let _iccRenderedCount = 0;
 function onIccRowClick(rowEl, empId) {
+if (typeof activeIccCriterion !== 'undefined' && activeIccCriterion === 'absent' && rowEl && rowEl.nextElementSibling && rowEl.nextElementSibling.classList.contains('icc-abs-drawer')) {
+  const alreadyOpen = rowEl.classList.contains('abs-open');
+  document.querySelectorAll('#iccDrillListBody .icc-row.abs-open').forEach(r => r.classList.remove('abs-open'));
+  if (!alreadyOpen) rowEl.classList.add('abs-open');
+  return;
+}
 if (getAppMode() === 'incharge') {
 const alreadyOpen = rowEl && rowEl.classList.contains('show-details-open');
 document.querySelectorAll('#iccDrillListBody .icc-row.show-details-open').forEach(r => r.classList.remove('show-details-open'));
@@ -3626,30 +3632,63 @@ const isEarlyCrit = activeIccCriterion === 'earlyExit';
 const _absCntForRow = isAbsCrit && typeof getGeneralAbsentCount === 'function' ? getGeneralAbsentCount(e) : 0;
 const rkClass = activeIccCriterion === 'punch' ? 'icc-punch-row' : (isReqCrit ? 'icc-req-row' : (isAbsCrit ? (_absCntForRow > 0 ? 'icc-absent-row' : '') : (isEarlyCrit ? 'icc-early-row' : (rk <= 3 ? `icc-rank-${rk}` : ''))));
 let absMetaUnderName = '';
+let absDrawerHtml = '';
 const isMultiTime = (typeof currentLbTimeMode !== 'undefined' && currentLbTimeMode !== 'monthly') || Boolean(e && (e.isMultiMonth || (e.monthsCount && e.monthsCount > 1)));
 if (isAbsCrit) {
+  const curMonth = (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.month) || (typeof getCurrentMonth === 'function' ? getCurrentMonth() : '');
+  const cleanCurM = String(curMonth).includes('..') ? String(curMonth).split('..')[1].slice(0, 7) : (String(curMonth).includes(' - ') ? String(curMonth).split(' - ')[1].trim() : String(curMonth).split(' ')[0]);
   if (!isMultiTime) {
-    const curMonth = (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.month) || (typeof getCurrentMonth === 'function' ? getCurrentMonth() : '');
-    const absRes = typeof computeEmpGeneralAbsents === 'function' ? computeEmpGeneralAbsents(e, curMonth) : { dates: (e.generalAbsentDays || []), shortDates: (e.generalAbsentShortDates || []), count: (e.generalAbsentCount || 0) };
+    const absRes = typeof computeEmpGeneralAbsents === 'function' ? computeEmpGeneralAbsents(e, cleanCurM) : { dates: (e.generalAbsentDays || []), shortDates: (e.generalAbsentShortDates || []), count: (e.generalAbsentCount || 0) };
     const shortDates = (Array.isArray(absRes.shortDates) && absRes.shortDates.length > 0) ? absRes.shortDates : (absRes.dates || []).map(d => {
       const m1 = String(d).match(/^(\d{1,2})-([A-Za-z]{3})/i);
       if (m1) {
         const mons = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
         const mIdx = mons.findIndex(x => x === m1[2].toUpperCase()) + 1;
-        const mm = String(mIdx > 0 ? mIdx : (curMonth.split('-')[1] || '01')).padStart(2, '0');
+        const mm = String(mIdx > 0 ? mIdx : (cleanCurM.split('-')[1] || '01')).padStart(2, '0');
         return `${String(m1[1]).padStart(2, '0')}-${mm}`;
       }
       return String(d).split(' ')[0];
     });
-    if (shortDates.length > 0) {
-      absMetaUnderName = `<div style="font-size:11px;font-weight:700;color:#dc2626;margin-top:2px;">🔴 Absent: ${esc(shortDates.slice(0, 8).join(', '))}${shortDates.length > 8 ? ' +' + (shortDates.length - 8) + ' more' : ''}</div>`;
-    }
+    const mParts = cleanCurM.split('-');
+    const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const mLbl = mParts.length === 2 ? `${mNames[(parseInt(mParts[1], 10) || 1) - 1] || mParts[1]} ${mParts[0]}` : cleanCurM;
+    const pills = shortDates.length > 0
+      ? `<button type="button" class="icc-abs-month-pill" onclick="event.stopPropagation(); openFullEmployeeReport('${esc(e.id)}', '${esc(cleanCurM)}')"><span>${esc(mLbl)}</span><b>${shortDates.length}d</b></button>`
+      : `<span class="icc-abs-ok-pill">✓ 0 absent days (Full Attendance)</span>`;
+    const dateLine = shortDates.length > 0
+      ? `<div class="icc-abs-dates">Dates: ${esc(shortDates.join(', '))}</div>`
+      : '';
+    absDrawerHtml = `<div class="icc-abs-drawer" onclick="event.stopPropagation()">
+      <div class="icc-abs-pills">${pills}</div>
+      ${dateLine}
+      <div class="icc-abs-actions">
+        <button type="button" class="icc-abs-act-btn" onclick="event.stopPropagation(); openEmployeeProfileFromLeaderboard('${esc(e.id)}')">👤 Profile</button>
+        <button type="button" class="icc-abs-act-btn primary" onclick="event.stopPropagation(); openFullEmployeeReport('${esc(e.id)}', '${esc(cleanCurM)}')">📋 Work Log →</button>
+      </div>
+    </div>`;
   } else {
     const byM = Array.isArray(e.absentByMonth) ? e.absentByMonth : [];
-    const shortDates = Array.isArray(e.generalAbsentShortDates) ? e.generalAbsentShortDates : (Array.isArray(e.generalAbsentDays) ? e.generalAbsentDays : []);
-    const mSummary = byM.length > 0 ? byM.map(x => `${x.label}: ${x.count}d`).join(' • ') : `${shortDates.length}d total`;
-    const dtPreview = shortDates.length > 0 ? ` (${shortDates.slice(0, 6).join(', ')}${shortDates.length > 6 ? ' +' + (shortDates.length - 6) : ''})` : '';
-    absMetaUnderName = `<div style="font-size:11px;font-weight:700;color:#dc2626;margin-top:2px;">🔴 ${esc(mSummary)}${esc(dtPreview)}</div>`;
+    const pills = byM.length > 0
+      ? byM.map(x => {
+          const dtTitle = Array.isArray(x.dates) && x.dates.length ? x.dates.join(', ') : '';
+          return `<button type="button" class="icc-abs-month-pill" title="${esc(dtTitle)}" onclick="event.stopPropagation(); openFullEmployeeReport('${esc(e.id)}', '${esc(x.month || cleanCurM)}')"><span>${esc(x.label || x.month)}</span><b>${x.count}d</b></button>`;
+        }).join('')
+      : `<span class="icc-abs-ok-pill">✓ 0 absent days in this period</span>`;
+    const dtPreviewArr = byM.length > 0
+      ? byM.slice(-3).map(x => `${x.label}: ${(x.dates || []).slice(0, 6).join(', ')}${(x.dates || []).length > 6 ? ' +' + ((x.dates || []).length - 6) : ''}`)
+      : [];
+    const dateLine = dtPreviewArr.length > 0
+      ? `<div class="icc-abs-dates">${esc(dtPreviewArr.join('  •  '))}</div>`
+      : '';
+    absDrawerHtml = `<div class="icc-abs-drawer" onclick="event.stopPropagation()">
+      <div class="icc-abs-hint-lbl">${byM.length > 0 ? 'Tap a month to open its Work Log:' : ''}</div>
+      <div class="icc-abs-pills">${pills}</div>
+      ${dateLine}
+      <div class="icc-abs-actions">
+        <button type="button" class="icc-abs-act-btn" onclick="event.stopPropagation(); openEmployeeProfileFromLeaderboard('${esc(e.id)}')">👤 Profile</button>
+        <button type="button" class="icc-abs-act-btn primary" onclick="event.stopPropagation(); openIccContextModal('${esc(e.id)}')">📊 Full Summary →</button>
+      </div>
+    </div>`;
   }
 }
 let reqMetaUnderName = '';
@@ -3720,7 +3759,7 @@ ${activeIccCriterion !== 'plain' ? `<span class="icc-mid-pill">4:30pm <b>${plain
 ${activeIccCriterion === 'duty' && (e.nightRestDays || 0) > 0 ? `<div class="icc-val-sub" style="font-size:9.5px;opacity:0.85;">+${e.nightRestCredit || (e.nightRestDays * NIGHT_REST_CREDIT_HOURS)}h night-rest credit (${e.nightRestDays}d)</div>` : activeIccCriterion === 'avgDuty' ? `<div class="icc-val-sub" style="font-size:9.5px;opacity:0.85;">(raw ${Number(e.avgDutyPerDay || 0).toFixed(1)})</div>` : (activeIccCriterion === 'absent' && isMultiTime ? `<div class="icc-val-sub" style="font-size:9.5px;opacity:0.85;">Avg ${e.avgAbsent != null ? e.avgAbsent : Number(((e.generalAbsentCount || 0) / Math.max(1, e.monthsCount || 1)).toFixed(1))}d/m • ${e.monthsCount || 1}m</div>` : '')}
 <div class="icc-val-sub icc-val-ohn">${subVal}</div>
 </div>
-</div>`;
+</div>${absDrawerHtml}`;
 }
 function loadMoreIccRows() {
 const body = document.getElementById('iccDrillListBody');
@@ -4076,7 +4115,7 @@ let _iccAdminCatModeManual = false;
 function isIccAdminCatModeActive() {
 if (window._iccAdminForceHide) return false;
 if (getAppMode() !== 'incharge' && !isAdminLoggedIn()) return false;
-return Boolean(_iccAdminCatModeManual || isAdminLoggedIn());
+return Boolean(_iccAdminCatModeManual);
 }
 function syncIccAdminToggleBtn() {
 const btn = document.getElementById('iccAdminCatToggleBtn');
