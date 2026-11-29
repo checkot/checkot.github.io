@@ -176,11 +176,29 @@
     const weekend = isWeekendIso(iso);
     const rows = [];
 
+    function isAttendanceEligible(e, area, exec) {
+      if (!e || !e.id) return false;
+      if (e.isRppf === false) return false;
+      // Executives have valid:false (no OT allowance) and are hidden by isRankableEmployee in Normal Mode.
+      // Attendance Checker intentionally shows Executives to ALL users in every mode.
+      if (exec) return true;
+      if (e.valid === false) return false;
+      if (!area || area === 'Not on the list' || area === 'Other facility' || area === 'Unassigned') return false;
+      try {
+        if (typeof isPoolArea === 'function' && isPoolArea(area)) return false;
+        if (typeof getRealAreasForDept === 'function') {
+          const real = getRealAreasForDept(getDept());
+          if (Array.isArray(real) && real.length && real.indexOf(area) < 0) return false;
+        }
+      } catch (err) {}
+      return true;
+    }
+
     (emps || []).forEach((e) => {
       if (!e || !e.id) return;
-      if (typeof isRankableEmployee === 'function' && !isRankableEmployee(e)) return;
       const area = resolveAreaForEmp(e);
       const exec = isExecEmp(e, area);
+      if (!isAttendanceEligible(e, area, exec)) return;
       let sub = e.sub || '';
       try {
         const m = typeof getEmpMeta === 'function' ? getEmpMeta(e.id) : null;
