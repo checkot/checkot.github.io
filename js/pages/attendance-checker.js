@@ -149,6 +149,17 @@
     return best || `${ym}-01`;
   }
 
+  function getExecAreaKey() {
+    const dept = getDept();
+    try {
+      if (typeof getExecAreaForDept === 'function') {
+        const ea = getExecAreaForDept(dept);
+        if (ea) return ea;
+      }
+    } catch (err) {}
+    return dept === 'QA' ? 'Executives' : 'Overall';
+  }
+
   function resolveAreaForEmp(e) {
     try {
       if (typeof getAreaForId === 'function') {
@@ -156,17 +167,17 @@
         if (a) return a;
       }
     } catch (err) {}
-    if (e.area) return e.area;
-    if (e.kind === 'EXEC') return 'Overall';
-    return 'Unassigned';
+    if (e && e.area) return e.area;
+    return 'Not on the list';
   }
 
   function isExecEmp(e, area) {
-    if (area === 'Overall') return true;
-    if (e && e.kind === 'EXEC') return true;
+    const execArea = getExecAreaKey();
+    if (area === execArea || area === 'Overall' || area === 'Executives') return true;
     try {
-      const m = typeof getEmpMeta === 'function' ? getEmpMeta(e.id) : null;
-      if (m && m.type === 'EXEC') return true;
+      const uid = String(e && e.id || '').toUpperCase().trim();
+      const d = (typeof AREA_DETAILS !== 'undefined' && AREA_DETAILS && AREA_DETAILS[uid]) || null;
+      if (d && d.t === 'EXEC') return true;
     } catch (err) {}
     return false;
   }
@@ -174,15 +185,12 @@
   function computeAttendanceForDate(emps, iso) {
     const targetKey = isoToDailyKey(iso);
     const weekend = isWeekendIso(iso);
+    const execAreaKey = getExecAreaKey();
     const rows = [];
 
     function isAttendanceEligible(e, area, exec) {
       if (!e || !e.id) return false;
       if (e.isRppf === false) return false;
-      // Executives have valid:false (no OT allowance) and are hidden by isRankableEmployee in Normal Mode.
-      // Attendance Checker intentionally shows Executives to ALL users in every mode.
-      if (exec) return true;
-      if (e.valid === false) return false;
       if (!area || area === 'Not on the list' || area === 'Other facility' || area === 'Unassigned') return false;
       try {
         if (typeof isPoolArea === 'function' && isPoolArea(area)) return false;
@@ -191,6 +199,8 @@
           if (Array.isArray(real) && real.length && real.indexOf(area) < 0) return false;
         }
       } catch (err) {}
+      // Listed members in a real department section (including Executives in Overall/Executives
+      // and Officer A/B in Packing Hall even on older months where valid:false was stored) are eligible.
       return true;
     }
 
@@ -241,7 +251,7 @@
         id: e.id,
         name: e.name || e.id,
         grade: e.grade || '',
-        area: exec ? 'Overall' : area,
+        area: exec ? execAreaKey : area,
         rawArea: area,
         sub: sub,
         isExec: exec,
@@ -277,12 +287,12 @@
     if (dept === 'QA') {
       const qaAreas = [...new Set(_attCurrentRows.filter(r => !r.isExec && r.area && r.area !== 'Unassigned').map(r => r.area))].sort();
       qaAreas.slice(0, 3).forEach(a => btns.push({ key: a, label: a.split(' ')[0] }));
-      btns.push({ key: 'Overall', label: 'Exec' });
+      btns.push({ key: getExecAreaKey(), label: 'Exec' });
     } else {
       btns.push({ key: 'Solid Production', label: 'Solid' });
       btns.push({ key: 'Softgel Production', label: 'SG' });
       btns.push({ key: 'Packing Hall', label: 'Packing' });
-      btns.push({ key: 'Overall', label: 'Exec' });
+      btns.push({ key: getExecAreaKey(), label: 'Exec' });
     }
     if (!btns.some(b => b.key === _attArea)) _attArea = 'all';
     bar.innerHTML = btns.map(b =>
@@ -351,7 +361,7 @@
     }
 
     const ym = _attDateIso.slice(0, 7);
-    const areaShort = (a) => a === 'Packing Hall' ? 'Packing' : a === 'Solid Production' ? 'Solid' : a === 'Softgel Production' ? 'SG' : a === 'Overall' ? 'Exec' : a;
+    const areaShort = (a) => a === 'Packing Hall' ? 'Packing' : a === 'Solid Production' ? 'Solid' : a === 'Softgel Production' ? 'SG' : (a === 'Overall' || a === 'Executives') ? 'Exec' : a;
 
     listEl.innerHTML = visible.map((r) => {
       const subBits = [r.id, r.sub || areaShort(r.area), r.grade].filter(Boolean).join(' · ');
@@ -436,7 +446,7 @@
     const scoped = _attCurrentRows.filter(r => (_attArea === 'all' || r.area === _attArea) && (_attSub === 'all' || r.sub === _attSub));
     const pres = scoped.filter(r => r.status === 'present');
     const abs = scoped.filter(r => r.status !== 'present');
-    const secName = _attArea === 'all' ? 'All Sections' : (_attArea === 'Overall' ? 'Executives' : _attArea);
+    const secName = _attArea === 'all' ? 'All Sections' : ((_attArea === 'Overall' || _attArea === 'Executives') ? 'Executives' : _attArea);
     const lines = [
       `Attendance — ${isoToDisplay(_attDateIso)} (${secName})`,
       `Present: ${pres.length} | ${isWeekendIso(_attDateIso) ? 'Day Off' : 'Absent'}: ${abs.length}`,
