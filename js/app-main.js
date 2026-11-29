@@ -1552,7 +1552,7 @@ renderRecentSearchChips();
 function openDrawer() {}
 function closeDrawer() {}
 const PERMANENT_PAGES = ['search', 'troubleshoot', 'profile', 'vs'];
-const MORE_PAGES = ['history', 'team', 'settings', 'notices', 'assessment'];
+const MORE_PAGES = ['history', 'team', 'settings', 'notices', 'assessment', 'attendance'];
 /* let currentPermanentPage = 'search'; declared in js/core/state.js */
 /* let currentSideDrawerPage = null; declared in js/core/state.js */
 function initSideDrawerClasses() {
@@ -1649,6 +1649,7 @@ if (pageName === 'assessment' && typeof renderAssessmentPage === 'function') ren
 if (pageName === 'leaderboard') initLeaderboardPage();
 if (pageName === 'team') renderTeamPage();
 if (pageName === 'notices') renderNoticesPage();
+if (pageName === 'attendance' && typeof initAttendanceCheckerPage === 'function') initAttendanceCheckerPage();
 if (pageName === 'settings') { updateSettingsAreaCount(); updateModeUI(); }
 });
 }

@@ -48,7 +48,7 @@ document.documentElement.setAttribute('data-theme', t);
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css?v=20261115pill2">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/pages.css?v=20261129abs1">
+  <link rel="stylesheet" href="css/pages.css?v=20261129att1">
   <link rel="stylesheet" href="css/manager-ux.css?v=20261115p5">
   <link rel="stylesheet" href="css/rank-details.css?v=20261105nt">
   <link rel="stylesheet" href="css/assessment.css?v=20261107a">
@@ -437,6 +437,7 @@ document.documentElement.setAttribute('data-theme', t);
 <button class="topnav-item active" data-nav="search" onclick="switchPage('search')">Home</button>
 <button class="topnav-item" data-nav="troubleshoot" onclick="switchPage('troubleshoot')">Troubleshoot</button>
 <button class="topnav-item" data-nav="profile" onclick="switchPage('profile')">My Profile</button>
+<button class="topnav-item" data-nav="attendance" onclick="switchPage('attendance')">Attendance</button>
 <button class="topnav-item" data-nav="vs" onclick="switchPage('vs')">VS (1v1)</button>
 <button class="topnav-item" data-nav="notices" onclick="switchPage('notices')">Notices</button>
 <button class="topnav-item" data-nav="history" onclick="switchPage('history')">History</button>
@@ -1873,6 +1874,45 @@ document.documentElement.setAttribute('data-theme', t);
 <div id="noticesFullList"></div>
 </div>
 </div>
+<div class="page" id="page-attendance">
+<div class="att-topbar">
+  <button type="button" class="att-icon-btn" onclick="switchPage('more')" aria-label="Back">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+  </button>
+  <div class="att-topbar-title">Attendance Checker</div>
+  <button type="button" class="att-icon-btn" onclick="copyAttSummary()" aria-label="Copy summary" title="Copy summary">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+  </button>
+</div>
+<div class="att-controls">
+  <div class="att-date-row">
+    <button type="button" class="att-step-btn" onclick="shiftAttDate(-1)" aria-label="Previous day">‹</button>
+    <div class="att-date-center" id="attDateLabel">—</div>
+    <button type="button" class="att-step-btn" onclick="shiftAttDate(1)" aria-label="Next day">›</button>
+    <label class="att-cal-picker" title="Pick any date">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <input type="date" id="attDateInput" onchange="onAttDatePicked(this.value)" aria-label="Select date">
+    </label>
+  </div>
+  <div class="att-seg-bar" id="attAreaSegBar" role="tablist" aria-label="Filter by Section"></div>
+  <div class="att-kpi-row">
+    <button type="button" class="att-kpi-card present" id="attKpi_present" onclick="toggleAttStatusFilter('present')">
+      <span class="att-kpi-dot"></span><span class="att-kpi-lbl">Present</span><b id="attKpiPresentCnt">0</b>
+    </button>
+    <button type="button" class="att-kpi-card absent" id="attKpi_absent" onclick="toggleAttStatusFilter('absent')">
+      <span class="att-kpi-dot"></span><span class="att-kpi-lbl" id="attKpiAbsentLbl">Absent</span><b id="attKpiAbsentCnt">0</b>
+    </button>
+    <button type="button" class="att-kpi-card night" id="attKpi_night" onclick="toggleAttStatusFilter('night')">
+      <span class="att-kpi-dot"></span><span class="att-kpi-lbl">Night/DN</span><b id="attKpiNightCnt">0</b>
+    </button>
+  </div>
+  <div class="att-filter-row">
+    <select id="attSubFilter" onchange="onAttSubChange(this.value)" aria-label="Sub-section" style="display:none;"><option value="all">Sub-section</option></select>
+    <input type="search" id="attSearchInput" placeholder="Search name or ID..." oninput="onAttSearchInput(this.value)" autocomplete="off">
+  </div>
+</div>
+<div class="att-list-body" id="attListBody"></div>
+</div>
 <div class="page" id="page-more">
 <div class="app-header">
 <img class="logo" src="https://checkot.github.io/icon.png" alt="RPPF" onerror="this.onerror=null;this.src=FALLBACK_LOGO_URI;">
@@ -1882,6 +1922,11 @@ document.documentElement.setAttribute('data-theme', t);
 <button class="more-item" id="moreInstallAppBtn" onclick="executePwaInstall()" type="button">
 <span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
 <span class="mi-text">Install App (অ্যাপ ইনস্টল)<small>হোমস্ক্রিন বা কম্পিউটারে অ্যাপ যোগ করুন</small></span>
+<span class="mi-chev">›</span>
+</button>
+<button class="more-item" id="moreAttendanceBtn" onclick="switchPage('attendance')" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></span>
+<span class="mi-text">Attendance Checker<small>Check daily presence by date, section &amp; Executives</small></span>
 <span class="mi-chev">›</span>
 </button>
 <button class="more-item" onclick="switchPage('notices')" type="button">
@@ -2289,7 +2334,8 @@ document.documentElement.setAttribute('data-theme', t);
   <script src="js/pages/team.js?v=20261112q1"></script>
   <script src="js/pages/assessment.js?v=20261107a"></script>
   <script src="js/pages/leaderboard.js?v=20261127des1"></script>
-  <script src="js/app-main.js?v=20261129abs1"></script>
+<script src="js/pages/attendance-checker.js?v=20261129att1"></script>
+  <script src="js/app-main.js?v=20261129att1"></script>
   <script src="js/components/rank-details.js?v=20261114h1"></script>
   <script src="js/patches/manager-ux.js?v=20261115p5"></script>
   <script src="js/pages/report-diary.js?v=20261119ux1"></script>
