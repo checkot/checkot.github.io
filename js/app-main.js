@@ -881,58 +881,283 @@ expandSearchForm();
 const inp = document.getElementById('employeeId');
 if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => inp.focus(), 250); }
 }
-function syncRateDropdownOptions() {
-const keys = Object.keys(RATE_TABLE).filter(k => !RATE_TABLE[k].noRate);
-['inpCategory', 'qcCategory'].forEach(selId => {
-const sel = document.getElementById(selId);
-if (!sel) return;
-const prev = sel.value;
-sel.innerHTML = keys.map(k => {
-const r = RATE_TABLE[k];
-return `<option value="${esc(k)}">${esc(r.name || k)} (৳${r.otRate}/hr)</option>`;
-}).join('');
-if (keys.includes(prev)) sel.value = prev;
-});
-const tbody = document.getElementById('rateChartTableBody');
-if (tbody) {
-tbody.innerHTML = keys.map(k => {
-const r = RATE_TABLE[k];
-const holTxt = r.holidayType === 'hourly'
-? `${r.holidayHours || 8} hours × ৳${r.otRate}<br><small style="color:var(--muted)">(৳ ${(r.holidayHours || 8) * r.otRate} / day)</small>`
-: `<strong>৳ ${r.holidayFlat}</strong> / day<br><small style="color:var(--muted)">(Fixed)</small>`;
-return `<tr><td><strong>${esc(k)}</strong><br><small style="color:var(--muted)">${esc(r.name || '')}</small></td><td><strong>৳ ${r.otRate}</strong> / hour</td><td>${holTxt}</td><td><strong>৳ ${r.nightRate}</strong> / night</td></tr>`;
-}).join('');
+function _rcGradeDisplay(key, r) {
+  const map = {
+    CF: { label: 'Contractual', short: 'CF' },
+    JO: { label: 'Junior Officer C–F', short: 'JO C–F' },
+    JO_B: { label: 'Junior Officer A/B', short: 'JO A/B' },
+    R_55: { label: 'Officer A', short: 'O A' }
+  };
+  if (map[key]) return map[key];
+  const rawName = (r && r.name) ? String(r.name).trim() : key;
+  return { label: rawName, short: key.replace(/_/g, ' ') };
 }
+function _rcFmtTk(n) {
+  const rounded = Math.round((Number(n) || 0) * 100) / 100;
+  const hasDec = Math.abs(rounded % 1) > 0.001;
+  return '৳ ' + rounded.toLocaleString('en-IN', {
+    minimumFractionDigits: hasDec ? 2 : 0,
+    maximumFractionDigits: hasDec ? 2 : 0
+  });
+}
+function syncRateDropdownOptions() {
+  const keys = Object.keys(RATE_TABLE).filter(k => !RATE_TABLE[k].noRate);
+  ['inpCategory', 'qcCategory'].forEach(selId => {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = keys.map(k => {
+      const r = RATE_TABLE[k];
+      const disp = _rcGradeDisplay(k, r);
+      return `<option value="${esc(k)}">${esc(disp.label)} (৳${r.otRate}/hr)</option>`;
+    }).join('');
+    if (keys.includes(prev)) sel.value = prev;
+  });
+  const tbody = document.getElementById('rateChartTableBody');
+  if (tbody) {
+    tbody.innerHTML = keys.map(k => {
+      const r = RATE_TABLE[k];
+      const disp = _rcGradeDisplay(k, r);
+      const holTxt = r.holidayType === 'hourly'
+        ? `${r.holidayHours || 8} hours × ৳${r.otRate}<br><small style="color:var(--muted)">(৳ ${(r.holidayHours || 8) * r.otRate} / day)</small>`
+        : `<strong>৳ ${r.holidayFlat}</strong> / day<br><small style="color:var(--muted)">(Fixed)</small>`;
+      return `<tr><td><strong>${esc(disp.short)}</strong><br><small style="color:var(--muted)">${esc(disp.label)}</small></td><td><strong>৳ ${r.otRate}</strong> / hour</td><td>${holTxt}</td><td><strong>৳ ${r.nightRate}</strong> / night</td></tr>`;
+    }).join('');
+  }
+  renderRateChartCards();
+}
+function renderRateChartCards() {
+  const grid = document.getElementById('rateChartCardsGrid');
+  if (!grid) return;
+  const keys = Object.keys(RATE_TABLE).filter(k => !RATE_TABLE[k].noRate);
+  const activeKey = document.getElementById('qcCategory')?.value || 'JO';
+  grid.innerHTML = keys.map(k => {
+    const r = RATE_TABLE[k];
+    const disp = _rcGradeDisplay(k, r);
+    const holUnit = r.holidayType === 'hourly' ? ((r.holidayHours || 8) * r.otRate) : r.holidayFlat;
+    const holLabel = r.holidayType === 'hourly' ? `৳${holUnit}/d (${r.holidayHours || 8}h)` : `৳${holUnit}/d`;
+    const isSel = k === activeKey ? ' selected' : '';
+    return `<button type="button" class="rc-grade-card${isSel}" onclick="selectQuickModalGrade('${esc(k)}')">` +
+      `<div class="rc-gc-top"><span class="rc-gc-name">${esc(disp.label)}</span><span class="rc-gc-code">${esc(disp.short)}</span></div>` +
+      `<div class="rc-gc-rates">` +
+      `<div class="rc-rate-pill"><span>OT Rate</span><strong>৳${r.otRate}/hr</strong></div>` +
+      `<div class="rc-rate-pill"><span>Holiday</span><strong>${holLabel}</strong></div>` +
+      `<div class="rc-rate-pill"><span>Night</span><strong>৳${r.nightRate}/n</strong></div>` +
+      `</div></button>`;
+  }).join('');
+}
+function selectQuickModalGrade(key) {
+  const sel = document.getElementById('qcCategory');
+  if (sel && RATE_TABLE[key]) sel.value = key;
+  renderRateChartCards();
+  runQuickModalCalc();
+}
+function switchRateModalTab(tab) {
+  document.querySelectorAll('#rateChartModal .rc-mode-tab').forEach(btn => {
+    const active = btn.getAttribute('data-rc-tab') === tab;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+  const map = { calc: 'rcPaneCalc', target: 'rcPaneTarget', compare: 'rcPaneCompare' };
+  Object.keys(map).forEach(k => {
+    const pane = document.getElementById(map[k]);
+    if (pane) pane.classList.toggle('active', k === tab);
+  });
+  if (tab === 'target') runQuickModalTarget();
+  if (tab === 'compare') renderQuickModalCompare();
+}
+function stepQuickModalInput(id, delta) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const cur = parseFloat(el.value) || 0;
+  const next = Math.max(0, Math.round((cur + delta) * 100) / 100);
+  el.value = next;
+  runQuickModalCalc();
+}
+function setQuickModalInput(id, val) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.value = Math.max(0, val);
+  runQuickModalCalc();
+}
+function resetQuickModalCalc() {
+  ['qcOt', 'qcHol', 'qcNight'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = 0;
+  });
+  runQuickModalCalc();
+  if (typeof showToast === 'function') showToast('Calculator reset to 0', 'info');
+}
+function setQuickModalTarget(val) {
+  const el = document.getElementById('qcTargetAmount');
+  if (el) el.value = Math.max(0, val);
+  runQuickModalTarget();
+}
+function runQuickModalTarget() {
+  const cat = document.getElementById('qcCategory')?.value || 'JO';
+  const r = RATE_TABLE[cat] || RATE_TABLE.JO;
+  const disp = _rcGradeDisplay(cat, r);
+  const holiday = Math.max(0, parseInt(document.getElementById('qcHol')?.value, 10) || 0);
+  const night = Math.max(0, parseInt(document.getElementById('qcNight')?.value, 10) || 0);
+  const target = Math.max(0, parseFloat(document.getElementById('qcTargetAmount')?.value) || 0);
+  const holUnit = r.holidayType === 'hourly' ? ((r.holidayHours || 8) * r.otRate) : r.holidayFlat;
+  const holAmt = holiday * holUnit;
+  const nightAmt = night * r.nightRate;
+  const fixedAmt = holAmt + nightAmt;
+  const rem = Math.max(0, target - fixedAmt);
+  const reqHrs = r.otRate > 0 ? (rem / r.otRate) : 0;
+  const gl = document.getElementById('qcTargetGradeLbl');
+  const hrsEl = document.getElementById('qcTargetHours');
+  const noteEl = document.getElementById('qcTargetNote');
+  if (gl) gl.textContent = `${disp.short} · ৳${r.otRate}/hr`;
+  if (hrsEl) hrsEl.textContent = rem === 0 ? '0 hrs needed!' : `${reqHrs.toFixed(1)} OT hrs`;
+  if (noteEl) {
+    noteEl.textContent = rem === 0
+      ? `Holiday (${_rcFmtTk(holAmt)}) + Night (${_rcFmtTk(nightAmt)}) already reach ${_rcFmtTk(target)}.`
+      : `Holiday (${_rcFmtTk(holAmt)}) + Night (${_rcFmtTk(nightAmt)}) cover ${_rcFmtTk(fixedAmt)}. Need ${_rcFmtTk(rem)} from OT at ৳${r.otRate}/hr.`;
+  }
+}
+function applyQuickTargetToCalc() {
+  const cat = document.getElementById('qcCategory')?.value || 'JO';
+  const r = RATE_TABLE[cat] || RATE_TABLE.JO;
+  const holiday = Math.max(0, parseInt(document.getElementById('qcHol')?.value, 10) || 0);
+  const night = Math.max(0, parseInt(document.getElementById('qcNight')?.value, 10) || 0);
+  const target = Math.max(0, parseFloat(document.getElementById('qcTargetAmount')?.value) || 0);
+  const holUnit = r.holidayType === 'hourly' ? ((r.holidayHours || 8) * r.otRate) : r.holidayFlat;
+  const rem = Math.max(0, target - (holiday * holUnit + night * r.nightRate));
+  const reqHrs = r.otRate > 0 ? Math.ceil((rem / r.otRate) * 2) / 2 : 0;
+  const otEl = document.getElementById('qcOt');
+  if (otEl) otEl.value = reqHrs;
+  runQuickModalCalc();
+  switchRateModalTab('calc');
+  if (typeof showToast === 'function') showToast(`Applied ${reqHrs} OT hrs to calculator`, 'success');
+}
+function renderQuickModalCompare() {
+  const box = document.getElementById('qcCompareList');
+  const cap = document.getElementById('qcCompareCaption');
+  if (!box) return;
+  const keys = Object.keys(RATE_TABLE).filter(k => !RATE_TABLE[k].noRate);
+  const activeKey = document.getElementById('qcCategory')?.value || 'JO';
+  const otHours = Math.max(0, parseFloat(document.getElementById('qcOt')?.value) || 0);
+  const holiday = Math.max(0, parseInt(document.getElementById('qcHol')?.value, 10) || 0);
+  const night = Math.max(0, parseInt(document.getElementById('qcNight')?.value, 10) || 0);
+  if (cap) cap.textContent = `For ${otHours}h OT, ${holiday}d Holiday, ${night}n Night — tap any grade to select:`;
+  const rows = keys.map(k => {
+    const r = RATE_TABLE[k];
+    const holUnit = r.holidayType === 'hourly' ? ((r.holidayHours || 8) * r.otRate) : r.holidayFlat;
+    const total = (otHours * r.otRate) + (holiday * holUnit) + (night * r.nightRate);
+    return { key: k, disp: _rcGradeDisplay(k, r), total };
+  });
+  const base = (rows.find(x => x.key === activeKey) || rows[0] || { total: 0 }).total;
+  const maxTot = Math.max(1, ...rows.map(x => x.total));
+  box.innerHTML = rows.map(row => {
+    const isBase = row.key === activeKey;
+    const diff = row.total - base;
+    let badge = `<span class="rc-cmp-diff base">Selected</span>`;
+    if (!isBase) {
+      const cls = diff >= 0 ? 'pos' : 'neg';
+      const sign = diff >= 0 ? '+' : '−';
+      badge = `<span class="rc-cmp-diff ${cls}">${sign}${_rcFmtTk(Math.abs(diff))}</span>`;
+    }
+    const pct = Math.round((row.total / maxTot) * 100);
+    return `<button type="button" class="rc-cmp-row${isBase ? ' active' : ''}" onclick="selectQuickModalGrade('${esc(row.key)}')">` +
+      `<div class="rc-cmp-top"><span class="rc-cmp-name">${esc(row.disp.label)}</span><div class="rc-cmp-right">${badge}<strong>${_rcFmtTk(row.total)}</strong></div></div>` +
+      `<div class="rc-cmp-bar-bg"><div class="rc-cmp-bar-fill" style="width:${pct}%"></div></div>` +
+      `</button>`;
+  }).join('');
+}
+function copyQuickModalSummary() {
+  const cat = document.getElementById('qcCategory')?.value || 'JO';
+  const r = RATE_TABLE[cat] || RATE_TABLE.JO;
+  const disp = _rcGradeDisplay(cat, r);
+  const otHours = Math.max(0, parseFloat(document.getElementById('qcOt')?.value) || 0);
+  const holiday = Math.max(0, parseInt(document.getElementById('qcHol')?.value, 10) || 0);
+  const night = Math.max(0, parseInt(document.getElementById('qcNight')?.value, 10) || 0);
+  const holUnit = r.holidayType === 'hourly' ? ((r.holidayHours || 8) * r.otRate) : r.holidayFlat;
+  const otAmount = otHours * r.otRate;
+  const holidayAmount = holiday * holUnit;
+  const nightAmount = night * r.nightRate;
+  const total = otAmount + holidayAmount + nightAmount;
+  const txt = `OT Estimate (${disp.label})
+• OT: ${otHours}h × ৳${r.otRate} = ${_rcFmtTk(otAmount)}
+• Holiday: ${holiday}d × ৳${holUnit} = ${_rcFmtTk(holidayAmount)}
+• Night: ${night}n × ৳${r.nightRate} = ${_rcFmtTk(nightAmount)}
+Total: ${_rcFmtTk(total)}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => {
+      if (typeof showToast === 'function') showToast('Calculation summary copied!', 'success');
+    }).catch(() => {});
+  } else {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (typeof showToast === 'function') showToast('Calculation summary copied!', 'success');
+    } catch (e) {}
+  }
 }
 function openRateChartModal() {
-const modal = document.getElementById('rateChartModal');
-if (!modal) return;
-syncRateDropdownOptions();
-runQuickModalCalc();
-modal.classList.add('open');
-document.body.style.overflow = 'hidden'; document.body.style.position = 'fixed'; document.body.style.width = '100%';
+  const modal = document.getElementById('rateChartModal');
+  if (!modal) return;
+  const sub = document.getElementById('rateChartModalSubtitle');
+  if (sub) {
+    const dept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
+    sub.textContent = dept === 'QA'
+      ? 'RPPF Quality Assurance — OT, Holiday & Night rates'
+      : 'RPPF Production — OT, Holiday & Night rates';
+  }
+  syncRateDropdownOptions();
+  runQuickModalCalc();
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden'; document.body.style.position = 'fixed'; document.body.style.width = '100%';
 }
 function closeRateChartModal() {
-const modal = document.getElementById('rateChartModal');
-if (!modal) return;
-modal.classList.remove('open');
-document.body.style.overflow = ''; document.body.style.position = ''; document.body.style.width = '';
+  const modal = document.getElementById('rateChartModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = ''; document.body.style.position = ''; document.body.style.width = '';
 }
 function rateModalBackdropClick(e) { if (e.target.id === 'rateChartModal') closeRateChartModal(); }
 function runQuickModalCalc() {
-const cat = document.getElementById('qcCategory')?.value || 'JO';
-const otHours = parseFloat(document.getElementById('qcOt')?.value) || 0;
-const holiday = parseInt(document.getElementById('qcHol')?.value) || 0;
-const night = parseInt(document.getElementById('qcNight')?.value) || 0;
-const r = RATE_TABLE[cat] || RATE_TABLE.JO;
-const otAmount = otHours * r.otRate;
-const holidayAmount = r.holidayType === 'hourly' ? (holiday * r.holidayHours * r.otRate) : (holiday * r.holidayFlat);
-const nightAmount = night * r.nightRate;
-const total = otAmount + holidayAmount + nightAmount;
-const bdEl = document.getElementById('qcBreakdownText');
-const totEl = document.getElementById('qcTotalValue');
-if (bdEl) bdEl.textContent = `OT Allowance ৳${otAmount.toFixed(2)} + Holiday Allowance ৳${holidayAmount.toFixed(2)} + Night Allowance ৳${nightAmount.toFixed(2)}`;
-if (totEl) totEl.textContent = `৳ ${total.toFixed(2)}`;
+  const cat = document.getElementById('qcCategory')?.value || 'JO';
+  const otEl = document.getElementById('qcOt');
+  const holEl = document.getElementById('qcHol');
+  const nightEl = document.getElementById('qcNight');
+  const otHours = Math.max(0, parseFloat(otEl?.value) || 0);
+  const holiday = Math.max(0, parseInt(holEl?.value, 10) || 0);
+  const night = Math.max(0, parseInt(nightEl?.value, 10) || 0);
+  if (otEl && parseFloat(otEl.value) < 0) otEl.value = 0;
+  if (holEl && parseInt(holEl.value, 10) < 0) holEl.value = 0;
+  if (nightEl && parseInt(nightEl.value, 10) < 0) nightEl.value = 0;
+  const r = RATE_TABLE[cat] || RATE_TABLE.JO;
+  const disp = _rcGradeDisplay(cat, r);
+  const holUnit = r.holidayType === 'hourly' ? ((r.holidayHours || 8) * r.otRate) : r.holidayFlat;
+  const otAmount = otHours * r.otRate;
+  const holidayAmount = holiday * holUnit;
+  const nightAmount = night * r.nightRate;
+  const total = otAmount + holidayAmount + nightAmount;
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setText('qcOtSub', _rcFmtTk(otAmount));
+  setText('qcHolSub', _rcFmtTk(holidayAmount));
+  setText('qcNightSub', _rcFmtTk(nightAmount));
+  setText('qcTotalLabel', `Estimated Total · ${disp.short}`);
+  setText('qcTotalValue', _rcFmtTk(total));
+  setText('qcBdOt', _rcFmtTk(otAmount));
+  setText('qcBdHol', _rcFmtTk(holidayAmount));
+  setText('qcBdNight', _rcFmtTk(nightAmount));
+  setText('qcBreakdownText', `OT ${_rcFmtTk(otAmount)} + Holiday ${_rcFmtTk(holidayAmount)} + Night ${_rcFmtTk(nightAmount)}`);
+  const denom = total > 0 ? total : 1;
+  const bOt = document.getElementById('qcBarOt');
+  const bHol = document.getElementById('qcBarHol');
+  const bNight = document.getElementById('qcBarNight');
+  if (bOt) bOt.style.width = ((otAmount / denom) * 100) + '%';
+  if (bHol) bHol.style.width = ((holidayAmount / denom) * 100) + '%';
+  if (bNight) bNight.style.width = ((nightAmount / denom) * 100) + '%';
+  runQuickModalTarget();
+  renderQuickModalCompare();
 }
 async function fetchJsonResource(filename, timeoutMs) {
 const urls = [];

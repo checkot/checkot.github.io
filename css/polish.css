@@ -3453,3 +3453,491 @@ body.dark-mode #page-search #step7 .diary-review-card {
   background: #0F766E !important;
   border-color: #0F766E !important;
 }
+
+/* === RATE CHART & QUICK CALCULATOR HYBRID v20261130 === */
+#rateChartModal .rc-modal-content {
+  max-width: 460px !important;
+  width: min(94vw, 460px) !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+#rateChartModal .rc-header {
+  padding: 15px 16px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+}
+#rateChartModal .rc-body {
+  padding: 13px 14px 18px !important;
+  max-height: 78vh !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+#rateChartModal .rc-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+#rateChartModal .rc-sec-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+#rateChartModal .rc-sec-hint {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0F766E;
+}
+:root[data-theme="dark"] #rateChartModal .rc-sec-hint {
+  color: #2DD4BF;
+}
+#rateChartModal .rc-grade-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+#rateChartModal .rc-grade-card {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 10px 11px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+#rateChartModal .rc-grade-card:active { transform: scale(0.99); }
+#rateChartModal .rc-grade-card.selected {
+  background: var(--brand-soft, #E8F0FF);
+  border-color: var(--brand, #2563EB);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+#rateChartModal .rc-gc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#rateChartModal .rc-gc-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+#rateChartModal .rc-gc-code {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+#rateChartModal .rc-grade-card.selected .rc-gc-code {
+  background: var(--brand, #2563EB);
+  color: #FFFFFF;
+  border-color: var(--brand, #2563EB);
+}
+#rateChartModal .rc-gc-rates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#rateChartModal .rc-rate-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+}
+#rateChartModal .rc-rate-pill span {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+#rateChartModal .rc-rate-pill strong {
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#rateChartModal .rc-grade-card.selected .rc-rate-pill strong {
+  color: var(--brand-text, #1D4ED8);
+}
+#rateChartModal .rc-calc-shell {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 12px;
+}
+#rateChartModal .rc-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  margin-bottom: 12px;
+}
+#rateChartModal .rc-mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 4px;
+  min-height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#rateChartModal .rc-mode-tab.active {
+  background: var(--brand, #2563EB);
+  color: #FFFFFF;
+}
+#rateChartModal .rc-pane { display: none; }
+#rateChartModal .rc-pane.active { display: block; }
+#rateChartModal .rc-calc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+#rateChartModal .rc-calc-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+#rateChartModal .rc-reset-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  min-height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#rateChartModal .rc-stepper-field {
+  margin-bottom: 10px;
+}
+#rateChartModal .rc-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+#rateChartModal .rc-step-head label {
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--text-2) !important;
+}
+#rateChartModal .rc-step-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand-text, #1D4ED8);
+  font-variant-numeric: tabular-nums;
+}
+#rateChartModal .rc-stepper-row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  gap: 6px;
+  align-items: center;
+}
+#rateChartModal .rc-stepper-row.rc-compact-step {
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  gap: 4px;
+}
+#rateChartModal .rc-step-btn {
+  height: 42px;
+  width: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+#rateChartModal .rc-compact-step .rc-step-btn {
+  height: 38px;
+  width: 36px;
+  font-size: 17px;
+}
+#rateChartModal .rc-inp-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+#rateChartModal .rc-inp-wrap input {
+  width: 100% !important;
+  height: 42px !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  border: 1.5px solid var(--border-strong) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+  padding: 0 32px 0 8px !important;
+  font-variant-numeric: tabular-nums;
+}
+#rateChartModal .rc-compact-step .rc-inp-wrap input {
+  height: 38px !important;
+  font-size: 14.5px !important;
+  padding: 0 22px 0 6px !important;
+}
+#rateChartModal .rc-inp-unit {
+  position: absolute;
+  right: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  pointer-events: none;
+}
+#rateChartModal .rc-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+#rateChartModal .rc-qchip {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+#rateChartModal .rc-dual-steppers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#rateChartModal .rc-dual-steppers .rc-stepper-field {
+  margin-bottom: 0;
+}
+/* Zero-clip stacked Grand Total card overriding global 42px !important rule */
+#rateChartModal .grand-total-block.rc-total-card {
+  margin: 12px 0 0 0 !important;
+  padding: 14px 14px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #102A56 0%, #1D4ED8 65%, #2563EB 100%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+  color: #FFFFFF !important;
+  overflow: hidden !important;
+}
+#rateChartModal .rc-tot-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#rateChartModal .rc-total-card .gt-label {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+#rateChartModal .rc-total-card .gt-value {
+  font-size: 26px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+  color: #FFFFFF !important;
+  white-space: nowrap !important;
+}
+#rateChartModal .rc-share-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  display: flex;
+}
+#rateChartModal .rc-bar-ot { background: #60A5FA; height: 100%; transition: width 0.2s ease; }
+#rateChartModal .rc-bar-hol { background: #34D399; height: 100%; transition: width 0.2s ease; }
+#rateChartModal .rc-bar-night { background: #FBBF24; height: 100%; transition: width 0.2s ease; }
+#rateChartModal .rc-bd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#rateChartModal .rc-bd-cell {
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#rateChartModal .rc-bd-cell span {
+  font-size: 10.5px;
+  opacity: 0.88;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#rateChartModal .rc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+#rateChartModal .rc-dot-ot { background: #60A5FA; }
+#rateChartModal .rc-dot-hol { background: #34D399; }
+#rateChartModal .rc-dot-night { background: #FBBF24; }
+#rateChartModal .rc-bd-cell strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#rateChartModal .rc-copy-btn {
+  width: 100%;
+  min-height: 38px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* Target Planner */
+#rateChartModal .rc-target-input {
+  width: 100% !important;
+  height: 44px !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  border: 1.5px solid var(--border-strong) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  padding: 0 12px !important;
+  font-variant-numeric: tabular-nums;
+}
+#rateChartModal .rc-target-result {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#rateChartModal .rc-target-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+#rateChartModal .rc-target-big {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--brand-text, #1D4ED8);
+  font-variant-numeric: tabular-nums;
+}
+#rateChartModal .rc-target-note {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+#rateChartModal .rc-apply-btn {
+  margin-top: 6px;
+  width: 100%;
+  min-height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: #0F766E;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* Compare Grades */
+#rateChartModal .rc-cmp-caption {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+#rateChartModal .rc-compare-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+#rateChartModal .rc-cmp-row {
+  width: 100%;
+  text-align: left;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 9px 11px;
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#rateChartModal .rc-cmp-row.active {
+  border-color: #0F766E;
+  background: rgba(15, 118, 110, 0.08);
+}
+#rateChartModal .rc-cmp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#rateChartModal .rc-cmp-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+#rateChartModal .rc-cmp-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+#rateChartModal .rc-cmp-diff {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+#rateChartModal .rc-cmp-diff.base { background: #0F766E; color: #FFFFFF; }
+#rateChartModal .rc-cmp-diff.pos { background: var(--success-bg, #ECFDF3); color: var(--success, #15803D); }
+#rateChartModal .rc-cmp-diff.neg { background: var(--danger-bg, #FEF0F0); color: var(--danger, #C62828); }
+#rateChartModal .rc-cmp-bar-bg {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+#rateChartModal .rc-cmp-bar-fill {
+  height: 100%;
+  background: var(--brand, #2563EB);
+  border-radius: 999px;
+}

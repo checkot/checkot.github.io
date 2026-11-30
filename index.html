@@ -57,7 +57,7 @@ document.documentElement.setAttribute('data-theme', t);
   <link rel="stylesheet" href="css/rank-loader.css?v=20261113fm1">
   <link rel="stylesheet" href="css/profile.css?v=20261126dt1">
   <link rel="stylesheet" href="css/id-guard.css?v=20261115ig1">
-  <link rel="stylesheet" href="css/polish.css?v=20261130-more1">
+  <link rel="stylesheet" href="css/polish.css?v=20261130-rate1">
   <link rel="stylesheet" href="css/report-diary.css?v=20261127inc1">
 </head>
 <body data-page="search">
@@ -2215,34 +2215,133 @@ document.documentElement.setAttribute('data-theme', t);
 </div>
 </div>
 <div id="rateChartModal" class="lb-modal" onclick="rateModalBackdropClick(event)">
-<div class="lb-modal-content" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="rateChartModalTitle">
-<div class="lb-modal-header">
+<div class="lb-modal-content rc-modal-content" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="rateChartModalTitle">
+<div class="lb-modal-header rc-header">
 <div class="lb-modal-title-wrap">
-<div class="lb-modal-title" id="rateChartModalTitle">Rate chart and quick calculation</div>
-<div class="lb-modal-subtitle">RPPF Production - OT Allowance, Holiday Allowance and Night Allowance</div>
+<div class="lb-modal-title" id="rateChartModalTitle">Rate chart &amp; calculator</div>
+<div class="lb-modal-subtitle" id="rateChartModalSubtitle">RPPF Production — OT, Holiday &amp; Night rates</div>
 </div>
-<button class="lb-modal-close" onclick="closeRateChartModal()" aria-label="Close">✕</button>
+<button type="button" class="lb-modal-close" onclick="closeRateChartModal()" aria-label="Close">✕</button>
 </div>
-<div class="lb-modal-body">
-<table class="rate-table">
+<div class="lb-modal-body rc-body">
+<div class="rc-sec-head">
+<span class="rc-sec-label">Select Grade (Rates)</span>
+<span class="rc-sec-hint">Tap any card</span>
+</div>
+<div class="rc-grade-grid" id="rateChartCardsGrid"></div>
+<table class="rate-table" style="display:none;" aria-hidden="true">
 <thead><tr><th>Category / Rate</th><th>OT Allowance</th><th>Holiday Allowance</th><th>Night Allowance</th></tr></thead>
-<tbody id="rateChartTableBody">
-<tr><td><strong>CF</strong><br><small style="color:var(--muted)">Contractual</small></td><td><strong>৳ 38</strong> / hour</td><td>8 hours × ৳38<br><small style="color:var(--muted)">(৳ 304 / day)</small></td><td><strong>৳ 300</strong> / night</td></tr>
-<tr><td><strong>JO</strong><br><small style="color:var(--muted)">Grade C–F (M18–20)</small></td><td><strong>৳ 40</strong> / hour</td><td><strong>৳ 300</strong> / day<br><small style="color:var(--muted)">(Fixed)</small></td><td><strong>৳ 400</strong> / night</td></tr>
-<tr><td><strong>JO (A/B)</strong><br><small style="color:var(--muted)">Grade A–B (M16–17)</small></td><td><strong>৳ 45</strong> / hour</td><td><strong>৳ 350</strong> / day<br><small style="color:var(--muted)">(Fixed)</small></td><td><strong>৳ 500</strong> / night</td></tr>
-</tbody>
+<tbody id="rateChartTableBody"></tbody>
 </table>
-<div class="card" style="background:var(--surface-2); margin-bottom:0;">
-<div class="card-title" style="margin-bottom:8px;">Quick overtime calculator</div>
-<div class="calc-compact">
-<div class="field"><label for="qcCategory">Category</label><select id="qcCategory" onchange="runQuickModalCalc()"><option value="CF">CF - Contractual</option><option value="JO" selected>JO - Junior Officer</option><option value="JO_B">JO (A/B) - Junior Officer A/B</option></select></div>
-<div class="field"><label for="qcOt">OT hours</label><input type="number" id="qcOt" value="40" step="0.5" inputmode="decimal" oninput="runQuickModalCalc()"></div>
-<div class="field"><label for="qcHol">Holiday Allowance (days)</label><input type="number" id="qcHol" value="2" step="1" inputmode="numeric" oninput="runQuickModalCalc()"></div>
-<div class="field"><label for="qcNight">Night Allowance (nights)</label><input type="number" id="qcNight" value="4" step="1" inputmode="numeric" oninput="runQuickModalCalc()"></div>
+<select id="qcCategory" onchange="runQuickModalCalc()" style="display:none;" aria-hidden="true">
+<option value="CF">CF - Contractual</option>
+<option value="JO" selected>JO - Junior Officer</option>
+<option value="JO_B">JO (A/B) - Junior Officer A/B</option>
+</select>
+<div class="rc-calc-shell">
+<div class="rc-mode-tabs" role="tablist" aria-label="Calculator modes">
+<button type="button" class="rc-mode-tab active" data-rc-tab="calc" onclick="switchRateModalTab('calc')" role="tab" aria-selected="true">Calculator</button>
+<button type="button" class="rc-mode-tab" data-rc-tab="target" onclick="switchRateModalTab('target')" role="tab" aria-selected="false">Target OT</button>
+<button type="button" class="rc-mode-tab" data-rc-tab="compare" onclick="switchRateModalTab('compare')" role="tab" aria-selected="false">Compare</button>
 </div>
-<div class="grand-total-block" style="margin-top:12px; margin-bottom:0; padding:12px 15px;">
-<span class="gt-label" id="qcBreakdownText">OT Allowance + Holiday Allowance + Night Allowance</span>
-<span class="gt-value" id="qcTotalValue" style="font-size:20px;">৳ 3,800.00</span>
+<div id="rcPaneCalc" class="rc-pane active">
+<div class="rc-calc-topbar">
+<span class="rc-calc-title">Quick Calculator</span>
+<button type="button" class="rc-reset-btn" onclick="resetQuickModalCalc()">Reset</button>
+</div>
+<div class="rc-stepper-field">
+<div class="rc-step-head">
+<label for="qcOt">OT Hours</label>
+<span class="rc-step-sub" id="qcOtSub">৳ 1,600</span>
+</div>
+<div class="rc-stepper-row">
+<button type="button" class="rc-step-btn" onclick="stepQuickModalInput('qcOt', -1)" aria-label="Decrease OT hours">−</button>
+<div class="rc-inp-wrap">
+<input type="number" id="qcOt" value="40" min="0" step="0.5" inputmode="decimal" oninput="runQuickModalCalc()">
+<span class="rc-inp-unit">hrs</span>
+</div>
+<button type="button" class="rc-step-btn" onclick="stepQuickModalInput('qcOt', 1)" aria-label="Increase OT hours">+</button>
+</div>
+<div class="rc-quick-chips">
+<button type="button" class="rc-qchip" onclick="stepQuickModalInput('qcOt', 8)">+8h</button>
+<button type="button" class="rc-qchip" onclick="stepQuickModalInput('qcOt', 16)">+16h</button>
+<button type="button" class="rc-qchip" onclick="setQuickModalInput('qcOt', 40)">40h</button>
+<button type="button" class="rc-qchip" onclick="setQuickModalInput('qcOt', 60)">60h</button>
+</div>
+</div>
+<div class="rc-dual-steppers">
+<div class="rc-stepper-field">
+<div class="rc-step-head">
+<label for="qcHol">Holiday</label>
+<span class="rc-step-sub" id="qcHolSub">৳ 600</span>
+</div>
+<div class="rc-stepper-row rc-compact-step">
+<button type="button" class="rc-step-btn" onclick="stepQuickModalInput('qcHol', -1)" aria-label="Decrease holiday days">−</button>
+<div class="rc-inp-wrap">
+<input type="number" id="qcHol" value="2" min="0" step="1" inputmode="numeric" oninput="runQuickModalCalc()">
+<span class="rc-inp-unit">d</span>
+</div>
+<button type="button" class="rc-step-btn" onclick="stepQuickModalInput('qcHol', 1)" aria-label="Increase holiday days">+</button>
+</div>
+</div>
+<div class="rc-stepper-field">
+<div class="rc-step-head">
+<label for="qcNight">Night Shift</label>
+<span class="rc-step-sub" id="qcNightSub">৳ 1,600</span>
+</div>
+<div class="rc-stepper-row rc-compact-step">
+<button type="button" class="rc-step-btn" onclick="stepQuickModalInput('qcNight', -1)" aria-label="Decrease night shifts">−</button>
+<div class="rc-inp-wrap">
+<input type="number" id="qcNight" value="4" min="0" step="1" inputmode="numeric" oninput="runQuickModalCalc()">
+<span class="rc-inp-unit">n</span>
+</div>
+<button type="button" class="rc-step-btn" onclick="stepQuickModalInput('qcNight', 1)" aria-label="Increase night shifts">+</button>
+</div>
+</div>
+</div>
+<div class="grand-total-block rc-total-card">
+<div class="rc-tot-top">
+<span class="gt-label" id="qcTotalLabel">Estimated Total · JO C–F</span>
+<span class="gt-value" id="qcTotalValue">৳ 3,800</span>
+</div>
+<div class="rc-share-bar">
+<div class="rc-bar-ot" id="qcBarOt" style="width:42%;"></div>
+<div class="rc-bar-hol" id="qcBarHol" style="width:16%;"></div>
+<div class="rc-bar-night" id="qcBarNight" style="width:42%;"></div>
+</div>
+<div class="rc-bd-grid">
+<div class="rc-bd-cell"><span><i class="rc-dot rc-dot-ot"></i>OT</span><strong id="qcBdOt">৳ 1,600</strong></div>
+<div class="rc-bd-cell"><span><i class="rc-dot rc-dot-hol"></i>Holiday</span><strong id="qcBdHol">৳ 600</strong></div>
+<div class="rc-bd-cell"><span><i class="rc-dot rc-dot-night"></i>Night</span><strong id="qcBdNight">৳ 1,600</strong></div>
+</div>
+<span id="qcBreakdownText" style="display:none;"></span>
+<button type="button" class="rc-copy-btn" onclick="copyQuickModalSummary()">Copy Summary</button>
+</div>
+</div>
+<div id="rcPaneTarget" class="rc-pane">
+<div class="rc-target-box">
+<div class="rc-step-head" style="margin-bottom:6px;">
+<label for="qcTargetAmount">Target Monthly Allowance (৳)</label>
+<span class="rc-step-sub" id="qcTargetGradeLbl">JO C–F · ৳40/hr</span>
+</div>
+<input type="number" id="qcTargetAmount" class="rc-target-input" value="5000" min="0" step="100" inputmode="numeric" oninput="runQuickModalTarget()">
+<div class="rc-quick-chips" style="margin-top:8px;">
+<button type="button" class="rc-qchip" onclick="setQuickModalTarget(3000)">৳3,000</button>
+<button type="button" class="rc-qchip" onclick="setQuickModalTarget(5000)">৳5,000</button>
+<button type="button" class="rc-qchip" onclick="setQuickModalTarget(8000)">৳8,000</button>
+<button type="button" class="rc-qchip" onclick="setQuickModalTarget(10000)">৳10,000</button>
+</div>
+<div class="rc-target-result">
+<span class="rc-target-eyebrow">Required OT (with current Holiday &amp; Night)</span>
+<strong class="rc-target-big" id="qcTargetHours">70.0 hrs</strong>
+<span class="rc-target-note" id="qcTargetNote">Holiday (৳ 600) + Night (৳ 1,600) already cover ৳ 2,200.</span>
+<button type="button" class="rc-apply-btn" onclick="applyQuickTargetToCalc()">Apply to Calculator</button>
+</div>
+</div>
+</div>
+<div id="rcPaneCompare" class="rc-pane">
+<div class="rc-cmp-caption" id="qcCompareCaption">For 40h OT, 2d Holiday, 4n Night — tap any grade to select:</div>
+<div class="rc-compare-list" id="qcCompareList"></div>
 </div>
 </div>
 </div>
@@ -2345,7 +2444,7 @@ document.documentElement.setAttribute('data-theme', t);
   <script src="js/pages/assessment.js?v=20261107a"></script>
   <script src="js/pages/leaderboard.js?v=20261127des1"></script>
 <script src="js/pages/attendance-checker.js?v=20261129-att4"></script>
-  <script src="js/app-main.js?v=20261129-cache1"></script>
+  <script src="js/app-main.js?v=20261130-rate1"></script>
   <script src="js/components/rank-details.js?v=20261114h1"></script>
   <script src="js/patches/manager-ux.js?v=20261115p5"></script>
   <script src="js/pages/report-diary.js?v=20261119ux1"></script>
