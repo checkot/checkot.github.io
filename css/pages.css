@@ -8047,6 +8047,9 @@ body.dark .icc-abs-month-pill b {
   padding-top: 0 !important;
   background: #e9eef5;
 }
+#page-more > .drawer-topbar {
+  display: none !important;
+}
 :root[data-theme="dark"] #page-more {
   background: transparent;
 }
@@ -8107,7 +8110,7 @@ body.dark .icc-abs-month-pill b {
 }
 #page-more .more-emp-pills {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 8px;
 }
 #page-more .more-emp-pill {
