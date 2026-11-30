@@ -3941,3 +3941,270 @@ body.dark-mode #page-search #step7 .diary-review-card {
   background: var(--brand, #2563EB);
   border-radius: 999px;
 }
+
+/* === SETTINGS OPTION 3 DEEP-NAVY HERO v20261130 === */
+#page-settings .settings-desktop-grid {
+  gap: 12px !important;
+}
+#page-settings .set-hero-card {
+  background: linear-gradient(135deg, #0B1E40 0%, #153A75 58%, #1D4ED8 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  padding: 16px 16px 15px !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 26px rgba(15, 44, 94, 0.22) !important;
+  margin-bottom: 0 !important;
+}
+#page-settings .set-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+#page-settings .set-hero-badge {
+  display: inline-block;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+#page-settings .set-hero-role {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+#page-settings .set-hero-id-row {
+  margin: 2px 0 12px;
+}
+#page-settings .set-hero-id-val {
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.02em;
+  color: #FFFFFF !important;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+#page-settings .set-hero-area-row {
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  margin: -6px 0 10px;
+}
+#page-settings .set-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#page-settings .set-hero-pill {
+  min-height: 36px !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+#page-settings .set-hero-pill:active {
+  background: rgba(255, 255, 255, 0.26) !important;
+}
+#page-settings .set-hero-pill-danger {
+  margin-left: auto;
+  border-color: rgba(248, 113, 113, 0.42) !important;
+  background: rgba(239, 68, 68, 0.22) !important;
+  color: #FECACA !important;
+}
+#page-settings .set-hero-edit-drawer {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.24);
+}
+#page-settings .set-hero-edit-drawer.open {
+  display: block;
+}
+#page-settings .set-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+#page-settings #settingsProfileCard input#settingsNewIdInput {
+  height: 40px !important;
+  min-height: 40px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0B1B33 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 0 12px !important;
+}
+#page-settings #settingsProfileCard .set-hero-save-btn {
+  height: 40px !important;
+  min-height: 40px !important;
+  border-radius: 10px !important;
+  background: #2563EB !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #FFFFFF !important;
+  padding: 0 16px !important;
+  font-weight: 700 !important;
+}
+/* Grouped Native Cards */
+#page-settings .set-group-card,
+#page-settings .set-action-card {
+  border-radius: 14px !important;
+  padding: 13px 14px !important;
+  margin-bottom: 10px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 2px 8px rgba(11, 27, 51, 0.04) !important;
+}
+#page-settings .set-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#page-settings .set-head-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--brand-soft, #E8F0FF);
+  color: var(--brand, #2563EB);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+#page-settings .set-card-head .card-title {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+}
+#page-settings .set-theme-seg {
+  margin-top: 0 !important;
+  padding: 4px !important;
+  border-radius: 11px !important;
+}
+#page-settings .set-theme-seg button {
+  min-height: 36px !important;
+  height: 36px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+#page-settings .set-t-ico {
+  font-size: 13px;
+  line-height: 1;
+}
+#page-settings .set-list {
+  display: flex;
+  flex-direction: column;
+}
+#page-settings .set-list-row {
+  padding: 10px 2px !important;
+  border-bottom: 1px solid var(--border) !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px !important;
+}
+#page-settings .set-list-row:last-child {
+  border-bottom: none !important;
+}
+#page-settings .set-list-row .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2) !important;
+  font-weight: 600;
+}
+#page-settings .set-row-ico {
+  width: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+#page-settings .set-mono {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700 !important;
+}
+#page-settings .set-status-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700 !important;
+}
+#page-settings .set-green-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16A34A;
+  display: inline-block;
+}
+#page-settings .set-click-row {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border) !important;
+  text-align: left;
+  cursor: pointer;
+  min-height: 42px;
+}
+#page-settings .set-click-row:active {
+  background: var(--surface-2);
+}
+#page-settings .set-chev {
+  font-size: 18px !important;
+  font-weight: 700;
+  color: var(--muted) !important;
+  line-height: 1;
+}
+#page-settings .set-update-pill {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft, #E8F0FF);
+  color: var(--brand-text, #1D4ED8) !important;
+}
+#page-settings .settings-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 11px !important;
+  color: var(--muted) !important;
+}
+#page-settings .set-btn-blue {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #2563EB !important;
+  border-radius: 10px !important;
+  min-height: 38px !important;
+  padding: 0 16px !important;
+  font-weight: 700 !important;
+}
+#page-settings .set-btn-blue-outline {
+  background: transparent !important;
+  color: var(--brand-text, #1D4ED8) !important;
+  border: 1.5px solid var(--brand, #2563EB) !important;
+  border-radius: 10px !important;
+  min-height: 38px !important;
+  padding: 0 16px !important;
+  font-weight: 700 !important;
+}

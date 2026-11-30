@@ -57,7 +57,7 @@ document.documentElement.setAttribute('data-theme', t);
   <link rel="stylesheet" href="css/rank-loader.css?v=20261113fm1">
   <link rel="stylesheet" href="css/profile.css?v=20261126dt1">
   <link rel="stylesheet" href="css/id-guard.css?v=20261115ig1">
-  <link rel="stylesheet" href="css/polish.css?v=20261130-rate1">
+  <link rel="stylesheet" href="css/polish.css?v=20261130-set1">
   <link rel="stylesheet" href="css/report-diary.css?v=20261127inc1">
 </head>
 <body data-page="search">
@@ -2039,35 +2039,44 @@ document.documentElement.setAttribute('data-theme', t);
 </button>
 </div>
 <div class="settings-desktop-grid">
-<div class="card" id="settingsProfileCard">
-<div class="card-title" style="margin-bottom:4px;">Your Saved ID (Registration)</div>
-<div class="card-sub" style="white-space:normal;margin-bottom:12px;">Save your ID once so your current month overtime report loads automatically whenever you open the app.</div>
-<div class="settings-row" id="settingsModeRow" style="display:none;"><span class="label">Active Role</span><span class="value" id="settingsCurrentModeLabel">Employee</span></div>
-<div class="settings-row" id="settingsRegIdRow"><span class="label">Your Saved ID</span><span class="value" id="settingsRegisteredIdLabel" style="color:var(--brand-text);font-size:15px;">Not set</span></div>
-<div class="settings-row" id="settingsInchargeAreaRow" style="display:none;"><span class="label">Default Area</span><span class="value" id="settingsInchargeAreaLabel">All areas</span></div>
-<div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-strong);">
-<label for="settingsNewIdInput" style="margin-top:0;">Enter or change your ID number:</label>
+<div class="card set-hero-card" id="settingsProfileCard">
+<div class="set-hero-top">
+<span class="set-hero-badge">REGISTERED EMPLOYEE</span>
+<span class="set-hero-role" id="settingsModeRow" style="display:none;"><span id="settingsCurrentModeLabel">Employee</span></span>
+</div>
+<div class="set-hero-id-row" id="settingsRegIdRow">
+<span class="set-hero-id-val" id="settingsRegisteredIdLabel">Not set</span>
+</div>
+<div class="set-hero-area-row" id="settingsInchargeAreaRow" style="display:none;">
+<span>Default Area:</span> <strong id="settingsInchargeAreaLabel">All areas</strong>
+</div>
+<div class="set-hero-actions">
+<button type="button" class="set-hero-pill" id="settingsToggleEditBtn" onclick="toggleSettingsIdEditor()">Change ID</button>
+<button type="button" class="set-hero-pill" onclick="openModeSetupModal()">ID Setup</button>
+<button type="button" class="set-hero-pill set-hero-pill-danger" id="settingsDeleteIdBtn" onclick="deletePermanentIdFromSettings()">Delete</button>
+</div>
+<div class="set-hero-edit-drawer" id="settingsIdEditDrawer">
+<label for="settingsNewIdInput" class="set-sr-only">Enter or change your ID number:</label>
 <div class="incharge-search-row">
-<input type="text" id="settingsNewIdInput" placeholder="Enter your ID number" autocomplete="off" autocapitalize="characters">
-<button type="button" class="btn-primary" onclick="savePermanentIdFromSettings()">Save</button>
+<input type="text" id="settingsNewIdInput" placeholder="Enter new ID (e.g. RF20850)" autocomplete="off" autocapitalize="characters">
+<button type="button" class="btn-primary set-hero-save-btn" onclick="savePermanentIdFromSettings()">Save</button>
 </div>
-</div>
-<div class="btn-grid-2" style="margin-top:10px;">
-<button type="button" class="reset-btn" style="margin-top:0;" onclick="openModeSetupModal()">ID Setup</button>
-<button type="button" class="reset-btn danger-btn" id="settingsDeleteIdBtn" style="margin-top:0;" onclick="deletePermanentIdFromSettings()">Delete Saved ID</button>
 </div>
 </div>
 
 <div>
-<div class="card" style="margin-bottom:12px;">
-<div class="card-title">Theme (Appearance)</div>
-<div class="card-sub" style="white-space:normal;">Choose Light, Dark, or Auto phone theme.</div>
-<div class="theme-seg" role="group" aria-label="Theme">
-<button type="button" data-theme-opt="auto" onclick="setTheme('auto')">Auto</button>
-<button type="button" data-theme-opt="light" onclick="setTheme('light')">Light</button>
-<button type="button" data-theme-opt="dark" onclick="setTheme('dark')">Dark</button>
+<div class="card set-group-card">
+<div class="set-card-head">
+<span class="set-head-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+<span class="card-title">Theme</span>
+</div>
+<div class="theme-seg set-theme-seg" role="group" aria-label="Theme">
+<button type="button" data-theme-opt="auto" onclick="setTheme('auto')"><span class="set-t-ico">◐</span> Auto</button>
+<button type="button" data-theme-opt="light" onclick="setTheme('light')"><span class="set-t-ico">☀</span> Light</button>
+<button type="button" data-theme-opt="dark" onclick="setTheme('dark')"><span class="set-t-ico">☾</span> Dark</button>
 </div>
 </div>
+
 <div class="card" id="settingsTelemetryCard" style="margin-bottom:12px;display:none;">
 <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
 <span>RPPF Plant Telemetry</span>
@@ -2104,31 +2113,47 @@ document.documentElement.setAttribute('data-theme', t);
 <span>Shows employee ID &amp; section only • No salary or punch data</span>
 </div>
 </div>
-<div class="card">
-<div class="settings-row"><span class="label">App Version</span><span class="value" id="settingsAppVersionVal">v3.3.0</span></div>
-<div class="settings-row"><span class="label">Server Engine</span><span class="value">RPPF Cloud Server</span></div>
-<div class="settings-row"><span class="label">Developed by</span><span class="value" style="text-align:right;line-height:1.25;">Md. Ariful Islam<div style="font-size:11.5px;color:var(--muted);font-weight:600;">RPPF Production</div></span></div>
-<div class="settings-row"><span class="label">Facility Filter</span><span class="value" style="color:var(--success);">RPPF Only (Ranking)</span></div>
-<div class="settings-row"><span class="label">Areas Status</span><span class="value" id="settingsAreaCount">—</span></div>
-<div class="settings-row"><span class="label">Security &amp; Compliance</span><span class="value"><button type="button" class="calc-mini-btn" onclick="openComplianceModal()">Compliance Notice</button></span></div>
+
+<div class="card set-group-card set-about-card">
+<div class="set-card-head">
+<span class="set-head-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+<span class="card-title">About &amp; System</span>
+</div>
+<div class="set-list">
+<div class="settings-row set-list-row"><span class="label"><span class="set-row-ico" aria-hidden="true">⬇</span> App Version</span><span class="value set-mono" id="settingsAppVersionVal">v3.3.0</span></div>
+<div class="settings-row set-list-row"><span class="label"><span class="set-row-ico" aria-hidden="true">⚙</span> Server Engine</span><span class="value">RPPF Cloud Server</span></div>
+<div class="settings-row set-list-row"><span class="label"><span class="set-row-ico" aria-hidden="true">👤</span> Developed by</span><span class="value" style="text-align:right;line-height:1.25;">Md. Ariful Islam<div style="font-size:11px;color:var(--muted);font-weight:600;">RPPF Production</div></span></div>
+<div class="settings-row set-list-row"><span class="label"><span class="set-row-ico" aria-hidden="true">⛭</span> Facility Filter</span><span class="value" style="color:var(--success);font-weight:700;">RPPF Only</span></div>
+<div class="settings-row set-list-row"><span class="label"><span class="set-row-ico" aria-hidden="true">◉</span> Areas Status</span><span class="value set-status-val"><span id="settingsAreaCount">Active</span><span class="set-green-dot" aria-hidden="true"></span></span></div>
+<button type="button" class="settings-row set-list-row set-click-row" onclick="openComplianceModal()">
+<span class="label"><span class="set-row-ico" aria-hidden="true">🛡</span> Security &amp; Compliance</span>
+<span class="value set-chev" aria-hidden="true">›</span>
+</button>
+<button type="button" class="settings-row set-list-row set-click-row set-update-row" id="settingsForceUpdateBtn" onclick="clearCacheAndForceUpdate()">
+<span class="label"><span class="set-row-ico" aria-hidden="true">↻</span> Clear Cache &amp; Force Update</span>
+<span class="value set-update-pill" id="settingsForceUpdatePill">Refresh</span>
+</button>
+</div>
 <div class="settings-footer">© 2026 RPPF • Zero External Data Sharing</div>
 </div>
-<div class="card settings-action-card" id="settingsShareCard">
+
+<div class="card settings-action-card set-action-card" id="settingsShareCard">
 <div class="settings-action-row">
 <div class="settings-action-text">
-<div class="settings-action-title">Share this app with your friend</div>
+<div class="settings-action-title">Share this app</div>
 <div class="settings-action-sub">Send the app link to your colleagues on WhatsApp or any app</div>
 </div>
-<button type="button" class="settings-action-btn settings-share-btn" id="settingsShareAppBtn" onclick="shareAppWithFriend()">Share</button>
+<button type="button" class="settings-action-btn set-btn-blue" id="settingsShareAppBtn" onclick="shareAppWithFriend()">Share</button>
 </div>
 </div>
-<div class="card settings-action-card" id="settingsInstallCard">
+
+<div class="card settings-action-card set-action-card" id="settingsInstallCard">
 <div class="settings-action-row">
 <div class="settings-action-text">
 <div class="settings-action-title">Install this app</div>
 <div class="settings-action-sub">Add to your phone home screen for faster offline access</div>
 </div>
-<button type="button" class="settings-action-btn settings-install-btn" id="settingsInstallAppBtn" onclick="executePwaInstall()">Install</button>
+<button type="button" class="settings-action-btn set-btn-blue-outline" id="settingsInstallAppBtn" onclick="executePwaInstall()">Install</button>
 </div>
 </div>
 </div>
@@ -2434,7 +2459,7 @@ document.documentElement.setAttribute('data-theme', t);
   <script src="js/components/id-guard.js?v=20261115ig1"></script>
   <script src="js/pages/search.js?v=20261119ux2"></script>
   <script src="js/pages/history.js"></script>
-  <script src="js/pages/settings.js?v=20261126ui1"></script>
+  <script src="js/pages/settings.js?v=20261130-set1"></script>
   <script src="js/pages/report.js?v=20261127tel1"></script>
   <script src="js/pages/profile.js?v=20261127prof1"></script>
   <script src="js/pages/vs.js?v=20261119ux1"></script>

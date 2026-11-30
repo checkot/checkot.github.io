@@ -135,3 +135,64 @@ async function shareAppWithFriend() {
   } catch (e) {}
 }
 if (typeof window !== 'undefined') window.shareAppWithFriend = shareAppWithFriend;
+
+/* === SETTINGS OPTION 3 HELPERS === */
+function toggleSettingsIdEditor(forceOpen) {
+  const drawer = document.getElementById('settingsIdEditDrawer');
+  const btn = document.getElementById('settingsToggleEditBtn');
+  if (!drawer) return;
+  const open = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  if (btn) btn.textContent = open ? 'Close' : 'Change ID';
+  if (open) {
+    setTimeout(() => document.getElementById('settingsNewIdInput')?.focus(), 80);
+  }
+}
+
+async function clearCacheAndForceUpdate() {
+  const pill = document.getElementById('settingsForceUpdatePill');
+  const btn = document.getElementById('settingsForceUpdateBtn');
+  if (btn) btn.disabled = true;
+  if (pill) pill.textContent = 'Updating...';
+  try {
+    // 1. Clear browser Cache Storage (PWA service worker caches)
+    if (typeof caches !== 'undefined' && caches.keys) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    // 2. Unregister active service workers so fresh index/assets fetch cleanly
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+    // 3. Clear cached data blobs in localStorage while preserving user ID, theme, dept & mode
+    try {
+      const keepPrefixes = ['renata_pref', 'rppf_theme', 'rppf_mode', 'rppf_dept', 'rppf_incharge', 'rppf_admin', 'rppf_emp_id', 'checkot_dept', 'checkot_user'];
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k) continue;
+        if (k.startsWith('renata_cache_') || k.startsWith('renata_cmp_') || k.startsWith('renata_lb_') || k.startsWith('renata_mdata_') || k === DEPLOY_INFO_CACHE_KEY) {
+          toRemove.push(k);
+        }
+      }
+      toRemove.forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+    if (typeof showToast === 'function') showToast('Cache cleared! Reloading latest version...', 'success');
+    setTimeout(() => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('fresh', String(Date.now()));
+      window.location.replace(url.toString());
+    }, 500);
+  } catch (err) {
+    if (btn) btn.disabled = false;
+    if (pill) pill.textContent = 'Refresh';
+    if (typeof showToast === 'function') showToast('Could not clear cache, reloading...', 'warn');
+    setTimeout(() => window.location.reload(), 400);
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.toggleSettingsIdEditor = toggleSettingsIdEditor;
+  window.clearCacheAndForceUpdate = clearCacheAndForceUpdate;
+}
