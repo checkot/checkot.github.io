@@ -48,7 +48,7 @@ document.documentElement.setAttribute('data-theme', t);
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css?v=20261115pill2">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/pages.css?v=20261129-att4">
+  <link rel="stylesheet" href="css/pages.css?v=20261130-more1">
   <link rel="stylesheet" href="css/manager-ux.css?v=20261115p5">
   <link rel="stylesheet" href="css/rank-details.css?v=20261105nt">
   <link rel="stylesheet" href="css/assessment.css?v=20261107a">
@@ -57,7 +57,7 @@ document.documentElement.setAttribute('data-theme', t);
   <link rel="stylesheet" href="css/rank-loader.css?v=20261113fm1">
   <link rel="stylesheet" href="css/profile.css?v=20261126dt1">
   <link rel="stylesheet" href="css/id-guard.css?v=20261115ig1">
-  <link rel="stylesheet" href="css/polish.css?v=20261127flt1">
+  <link rel="stylesheet" href="css/polish.css?v=20261130-more1">
   <link rel="stylesheet" href="css/report-diary.css?v=20261127inc1">
 </head>
 <body data-page="search">
@@ -1914,70 +1914,85 @@ document.documentElement.setAttribute('data-theme', t);
 <div class="att-list-body" id="attListBody"></div>
 </div>
 <div class="page" id="page-more">
-<div class="app-header">
-<img class="logo" src="https://checkot.github.io/icon.png" alt="RPPF" onerror="this.onerror=null;this.src=FALLBACK_LOGO_URI;">
-<div class="header"><h2>More</h2><p>Other options</p></div>
+<div class="more-emp-header">
+  <div class="more-emp-topbar">
+    <button type="button" class="more-emp-back" onclick="switchPage('search')" aria-label="Back">‹ Back</button>
+    <h2 class="more-emp-title">More</h2>
+    <div class="more-emp-brand">
+      <img src="https://checkot.github.io/icon.png" alt="RPPF" onerror="this.onerror=null;this.src=FALLBACK_LOGO_URI;">
+      <span>RENATA PLC</span>
+    </div>
+  </div>
+  <div class="more-emp-pills">
+    <button type="button" class="more-emp-pill" onclick="switchPage('notices')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Notice Board</span>
+    </button>
+    <button type="button" class="more-emp-pill" onclick="openModeSetupModal()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 9h3M15 13h3M7 16c.6-1.4 1.9-2 3.5-2s2.9.6 3.5 2"/></svg>
+      <span>Saved ID</span>
+    </button>
+  </div>
 </div>
 <div class="more-list">
-<button class="more-item" id="moreInstallAppBtn" onclick="executePwaInstall()" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
-<span class="mi-text">Install App (অ্যাপ ইনস্টল)<small>হোমস্ক্রিন বা কম্পিউটারে অ্যাপ যোগ করুন</small></span>
+<button class="more-item" id="moreInstallAppBtn" style="--mi-bg:#ecfdf5;--mi-fg:#059669;" onclick="executePwaInstall()" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+<span class="mi-text">Install App<small>হোমস্ক্রিনে যোগ করুন</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item" id="moreAttendanceBtn" onclick="switchPage('attendance')" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></span>
-<span class="mi-text">Attendance Checker<small>Check daily presence by date, section &amp; Executives</small></span>
+<button class="more-item" id="moreAttendanceBtn" style="--mi-bg:#ecfdf5;--mi-fg:#0f766e;" onclick="switchPage('attendance')" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></span>
+<span class="mi-text">Attendance Checker<small>Daily &amp; Executives</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item" onclick="switchPage('notices')" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
-<span class="mi-text">Notice board<small>Latest official announcements</small></span>
+<button class="more-item" style="--mi-bg:#fef2f2;--mi-fg:#dc2626;" onclick="switchPage('notices')" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+<span class="mi-text">Notice board<small>Official announcements</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item" onclick="openModeSetupModal()" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-<span class="mi-text">Saved ID Settings<small id="moreModeSummaryText">Set or change your ID number</small></span>
+<button class="more-item" id="moreVsCompareBtn" style="--mi-bg:#eff6ff;--mi-fg:#2563eb;" onclick="switchPage('vs')" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
+<span class="mi-text">VS (1v1) Compare<small>Compare OT &amp; pay</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item" id="moreVsCompareBtn" onclick="switchPage('vs')" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
-<span class="mi-text">VS (1v1) Compare<small>Compare overtime &amp; allowances with a colleague (তুলনা)</small></span>
+<button class="more-item" style="--mi-bg:#fefce8;--mi-fg:#ca8a04;" onclick="openRateChartModal()" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/></svg></span>
+<span class="mi-text">Rate Chart<small>CF, JO &amp; quick calc</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item" onclick="openRateChartModal()" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/></svg></span>
-<span class="mi-text">Rate chart and quick calculation<small>CF, JO and JO A/B rates and calculation</small></span>
+<button class="more-item assess-more-item" style="--mi-bg:#fdf2f8;--mi-fg:#db2777;" onclick="switchPage('assessment')" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+<span class="mi-text">Assessment<small>Increment marks (In-Charge)</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item assess-more-item" onclick="switchPage('assessment')" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-<span class="mi-text">Assessment (অ্যাসেসমেন্ট)<small>Annual increment marks &amp; grade (In-Charge)</small></span>
+<button class="more-item" style="--mi-bg:#f5f3ff;--mi-fg:#7c3aed;" onclick="switchPage('history')" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<span class="mi-text">My history<small>Recently viewed</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item" onclick="switchPage('history')" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-<span class="mi-text">My history<small>What you viewed before</small></span>
+<button class="more-item" style="--mi-bg:#ecfeff;--mi-fg:#0891b2;" onclick="openModeSetupModal()" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+<span class="mi-text">Saved ID<small id="moreModeSummaryText">Set or change ID</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item" onclick="switchPage('team')" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
-<span class="mi-text">ERP Team<small>Report problems here</small></span>
+<button class="more-item" style="--mi-bg:#fff7ed;--mi-fg:#ea580c;" onclick="switchPage('team')" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+<span class="mi-text">ERP Team<small>Report problems</small></span>
 <span class="mi-chev">›</span>
 </button>
-<button class="more-item" onclick="switchPage('settings')" type="button">
-<span class="mi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-<span class="mi-text">Settings<small id="moreSettingsSub">App information • <span style="font-weight:700;color:var(--brand-text);"><span class="live-dot" style="display:inline-block;width:6px;height:6px;background:#22c55e;border-radius:50%;margin-right:3px;"></span><span id="moreTelemetryCount">18</span> active devices</span></small></span>
+<button class="more-item" style="--mi-bg:#f1f5f9;--mi-fg:#334155;" onclick="switchPage('settings')" type="button">
+<span class="mi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+<span class="mi-text">Settings<small id="moreSettingsSub"><span class="live-dot" style="display:inline-block;width:6px;height:6px;background:#22c55e;border-radius:50%;margin-right:3px;"></span><span id="moreTelemetryCount">1</span> active</small></span>
 <span class="mi-chev">›</span>
 </button>
 </div>
-<div class="card" style="margin-top: 14px;">
-<div class="card-title">Theme (color)</div>
-<div class="card-sub" style="white-space: normal;">Auto follows your phone settings.</div>
-<div class="theme-seg" role="group" aria-label="Theme">
-<button type="button" data-theme-opt="auto" onclick="setTheme('auto')">Auto</button>
-<button type="button" data-theme-opt="light" onclick="setTheme('light')">Light</button>
-<button type="button" data-theme-opt="dark" onclick="setTheme('dark')">Dark</button>
-</div>
+<div class="card more-theme-card">
+  <span class="more-theme-lbl">Theme</span>
+  <div class="theme-seg" role="group" aria-label="Theme">
+    <button type="button" data-theme-opt="auto" onclick="setTheme('auto')">Auto</button>
+    <button type="button" data-theme-opt="light" onclick="setTheme('light')">Light</button>
+    <button type="button" data-theme-opt="dark" onclick="setTheme('dark')">Dark</button>
+  </div>
 </div>
 </div>
 <div class="page" id="page-team">

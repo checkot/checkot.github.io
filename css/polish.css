@@ -716,50 +716,7 @@ button.prof-tag,
   font-size: 12.5px !important;
 }
 
-/* More page rows (.more-item): 64-76px -> 46px (Target: More >= 15% shorter) */
-#page-more .more-list {
-  gap: 5px !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-#page-more .more-item {
-  min-height: 44px !important;
-  height: 46px !important;
-  max-height: 48px !important;
-  padding: 5px 10px !important;
-  margin: 0 !important;
-  border-radius: 10px !important;
-  gap: 10px !important;
-}
-#page-more .more-item .mi-icon {
-  width: 30px !important;
-  height: 30px !important;
-  min-width: 30px !important;
-  border-radius: 8px !important;
-}
-#page-more .more-item .mi-icon svg {
-  width: 16px !important;
-  height: 16px !important;
-}
-#page-more .more-item .mi-text {
-  font-size: 13.5px !important;
-  line-height: 1.15 !important;
-  min-width: 0 !important;
-  flex: 1 1 auto !important;
-}
-#page-more .more-item .mi-text small {
-  display: block !important;
-  font-size: 12px !important;
-  line-height: 1.15 !important;
-  margin-top: 1px !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
-#page-more > .card {
-  margin-top: 8px !important;
-  padding: 8px 12px !important;
-}
+/* More page now styled via Style 3 Compact 1-Screen 2-col grid in css/pages.css */
 .theme-seg button {
   min-height: 40px !important;
   height: 40px !important;

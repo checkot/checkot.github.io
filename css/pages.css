@@ -8038,3 +8038,199 @@ body.dark .icc-abs-month-pill b {
 .att-badge.do { background: #2563eb; color: #ffffff; }
 .att-badge.absent { background: #dc2626; color: #ffffff; }
 .att-badge.off { background: #64748b; color: #ffffff; }
+
+
+/* ==========================================================================
+   MORE PAGE — STYLE 3: EMPRESS COMPACT 1-SCREEN REDESIGN
+   ========================================================================== */
+#page-more {
+  padding-top: 0 !important;
+}
+#page-more .more-emp-header {
+  background: linear-gradient(155deg, #1b5e91 0%, #0f766e 100%);
+  color: #ffffff;
+  padding: 10px 12px 12px;
+  margin: 0 -12px 10px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+}
+#page-more .more-emp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+#page-more .more-emp-back {
+  width: auto !important;
+  min-height: 28px !important;
+  padding: 4px 10px !important;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-radius: 9px !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+#page-more .more-emp-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+#page-more .more-emp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.95);
+}
+#page-more .more-emp-brand img {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: #ffffff;
+  padding: 2px;
+  object-fit: contain;
+}
+#page-more .more-emp-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#page-more .more-emp-pill {
+  width: 100% !important;
+  min-height: 34px !important;
+  padding: 6px 8px !important;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer;
+}
+#page-more .more-emp-pill:active { transform: scale(0.98); }
+
+#page-more .more-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+#page-more .more-item {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 5px !important;
+  min-height: 82px !important;
+  padding: 11px 8px 10px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  background: var(--surface, #ffffff) !important;
+  border: 1px solid var(--border, #dbe3ec) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+#page-more .more-item:active { transform: scale(0.97); }
+#page-more .more-item .mi-icon {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  background: var(--mi-bg, #eff6ff) !important;
+  color: var(--mi-fg, #0f766e) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#page-more .more-item .mi-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+#page-more .more-item {
+  height: auto !important;
+  overflow: hidden;
+}
+#page-more .more-item .mi-text {
+  flex: 0 0 auto !important;
+  width: 100%;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  color: var(--text, #0f172a) !important;
+}
+#page-more .more-item .mi-text small {
+  margin-top: 2px;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: var(--muted, #64748b) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#page-more .more-item .mi-chev {
+  display: none !important;
+}
+
+#page-more .more-theme-card {
+  margin-top: 8px !important;
+  padding: 9px 11px !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+#page-more .more-theme-lbl {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text, #0f172a);
+  white-space: nowrap;
+}
+#page-more .more-theme-card .theme-seg {
+  flex: 1;
+  margin-top: 0 !important;
+}
+
+:root[data-theme="dark"] #page-more .more-item {
+  background: var(--surface, #1e293b) !important;
+  border-color: var(--border, #334155) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28) !important;
+}
+:root[data-theme="dark"] #page-more .more-item .mi-icon {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #5eead4 !important;
+}
+
+@media (min-width: 900px) {
+  #page-more {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  #page-more .more-emp-header {
+    margin: 0 0 12px;
+    border-radius: 18px;
+  }
+  #page-more .more-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #page-more .more-item {
+    min-height: 94px !important;
+  }
+}
