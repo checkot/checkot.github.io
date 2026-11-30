@@ -8045,13 +8045,14 @@ body.dark .icc-abs-month-pill b {
    ========================================================================== */
 #page-more {
   padding-top: 0 !important;
-  background: #e9eef5;
+  background: #e9eef5 !important;
+  min-height: 100%;
 }
 #page-more > .drawer-topbar {
   display: none !important;
 }
 :root[data-theme="dark"] #page-more {
-  background: transparent;
+  background: var(--bg, #0b1220) !important;
 }
 #page-more .more-emp-header {
   background: linear-gradient(155deg, #1b5e91 0%, #0f766e 100%);
