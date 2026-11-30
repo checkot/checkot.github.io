@@ -8045,6 +8045,10 @@ body.dark .icc-abs-month-pill b {
    ========================================================================== */
 #page-more {
   padding-top: 0 !important;
+  background: #e9eef5;
+}
+:root[data-theme="dark"] #page-more {
+  background: transparent;
 }
 #page-more .more-emp-header {
   background: linear-gradient(155deg, #1b5e91 0%, #0f766e 100%);
@@ -8128,7 +8132,7 @@ body.dark .icc-abs-month-pill b {
 #page-more .more-list {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 8px !important;
+  gap: 9px !important;
 }
 #page-more .more-item {
   display: flex !important;
@@ -8137,45 +8141,43 @@ body.dark .icc-abs-month-pill b {
   justify-content: center !important;
   text-align: center !important;
   gap: 6px !important;
-  min-height: 96px !important;
-  padding: 12px 8px 10px !important;
+  height: auto !important;
+  min-height: 92px !important;
+  padding: 11px 8px 10px !important;
   margin: 0 !important;
   width: 100% !important;
   background: var(--surface, #ffffff) !important;
   border: 1px solid var(--border, #dbe3ec) !important;
-  border-radius: 18px !important;
-  box-shadow: inset 0 0 14px rgba(15, 23, 42, 0.05), 0 3px 8px rgba(15, 23, 42, 0.06) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.06) !important;
+  overflow: hidden;
   transition: transform 0.12s ease, box-shadow 0.15s ease;
 }
 #page-more .more-item:active { transform: scale(0.97); }
 #page-more .more-item .mi-icon {
-  width: 52px !important;
-  height: 52px !important;
-  border-radius: 14px !important;
-  background: var(--mi-bg, #eff6ff) !important;
-  color: var(--mi-fg, #0f766e) !important;
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 13px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  flex-shrink: 0;
 }
 #page-more .more-item .mi-icon svg {
-  width: 36px !important;
-  height: 36px !important;
+  width: 32px !important;
+  height: 32px !important;
   stroke-width: 2.1 !important;
-}
-#page-more .more-item {
-  height: auto !important;
-  overflow: hidden;
 }
 #page-more .more-item .mi-text {
   flex: 0 0 auto !important;
   width: 100%;
-  font-size: 12.5px !important;
+  font-size: 13px !important;
   font-weight: 800 !important;
   line-height: 1.2 !important;
   color: var(--text, #0f172a) !important;
 }
 #page-more .more-item .mi-text small {
+  display: block;
   margin-top: 2px;
   font-size: 10.5px !important;
   font-weight: 600 !important;
@@ -8189,7 +8191,7 @@ body.dark .icc-abs-month-pill b {
 }
 
 #page-more .more-theme-card {
-  margin-top: 8px !important;
+  margin-top: 9px !important;
   padding: 9px 11px !important;
   border-radius: 14px !important;
   display: flex !important;
@@ -8215,13 +8217,16 @@ body.dark .icc-abs-month-pill b {
 }
 :root[data-theme="dark"] #page-more .more-item .mi-icon {
   background: rgba(255, 255, 255, 0.08) !important;
-  color: #5eead4 !important;
+}
+:root[data-theme="dark"] #page-more .more-item .mi-icon svg {
+  stroke: #5eead4 !important;
 }
 
 @media (min-width: 900px) {
   #page-more {
     max-width: 760px;
     margin: 0 auto;
+    background: transparent;
   }
   #page-more .more-emp-header {
     margin: 0 0 12px;
@@ -8232,6 +8237,6 @@ body.dark .icc-abs-month-pill b {
     gap: 10px !important;
   }
   #page-more .more-item {
-    min-height: 94px !important;
+    min-height: 98px !important;
   }
 }
