@@ -32,12 +32,31 @@ function getDefaultRateCat(e) {
   return 'JO';
 }
 
+function _resolveValidYm(ym, e) {
+  const cand = (typeof ym === 'string' && /^\d{4}-\d{2}/.test(ym.trim())) ? ym.trim().slice(0, 7) : '';
+  if (cand) return cand;
+  const empYm = (e && typeof e.month === 'string' && /^\d{4}-\d{2}/.test(e.month.trim())) ? e.month.trim().slice(0, 7) : '';
+  if (empYm) return empYm;
+  return (typeof currentMonth !== 'undefined' && typeof currentMonth === 'string') ? currentMonth : '';
+}
+
+function _getEffectiveRateCtx(ym, e) {
+  const baseRt = (typeof RATE_TABLE !== 'undefined' && RATE_TABLE) ? RATE_TABLE : ((typeof DEFAULT_RATE_TABLE !== 'undefined' && DEFAULT_RATE_TABLE) ? DEFAULT_RATE_TABLE : {});
+  const baseDr = (typeof DESIG_RATES !== 'undefined' && DESIG_RATES) ? DESIG_RATES : {};
+  const targetYm = _resolveValidYm(ym, e);
+  if (typeof window !== 'undefined' && window.RppfTimeline && typeof window.RppfTimeline.getRateContextForMonth === 'function') {
+    const ctx = window.RppfTimeline.getRateContextForMonth(targetYm);
+    const rt = (ctx && ctx.rateTable && Object.keys(ctx.rateTable).length > 0) ? ctx.rateTable : baseRt;
+    const dr = (ctx && ctx.designationRates && Object.keys(ctx.designationRates).length > 0) ? ctx.designationRates : baseDr;
+    return { rateTable: rt, designationRates: dr, targetYm };
+  }
+  return { rateTable: baseRt, designationRates: baseDr, targetYm };
+}
+
 function getRateCategory(e, ym) {
-  const ctx = (typeof window !== 'undefined' && window.RppfTimeline)
-    ? window.RppfTimeline.getRateContextForMonth(ym || (e && e.month) || (typeof currentMonth !== 'undefined' ? currentMonth : ''))
-    : { rateTable: (typeof RATE_TABLE !== 'undefined' ? RATE_TABLE : {}), designationRates: (typeof DESIG_RATES !== 'undefined' ? DESIG_RATES : {}) };
-  const dr = ctx.designationRates || (typeof DESIG_RATES !== 'undefined' ? DESIG_RATES : {});
-  const rt = ctx.rateTable || (typeof RATE_TABLE !== 'undefined' ? RATE_TABLE : {});
+  const ctx = _getEffectiveRateCtx(ym, e);
+  const dr = ctx.designationRates;
+  const rt = ctx.rateTable;
   if (dr && typeof desigKey === 'function') {
     const o = dr[desigKey(e.grade)];
     if (o && rt && rt[o]) return { cat: o, src: 'admin' };
@@ -66,11 +85,9 @@ function applyTypeOverride(e, ym) {
   if (!e) return e;
   repairLegacyEmployee(e);
   e.kind = deriveEmpKind(e);
-  const targetYm = ym || e.month || (typeof currentMonth !== 'undefined' ? currentMonth : '');
-  const ctx = (typeof window !== 'undefined' && window.RppfTimeline)
-    ? window.RppfTimeline.getRateContextForMonth(targetYm)
-    : { rateTable: RATE_TABLE };
-  const rt = (ctx && ctx.rateTable) || RATE_TABLE;
+  const ctx = _getEffectiveRateCtx(ym, e);
+  const targetYm = ctx.targetYm;
+  const rt = ctx.rateTable;
   const assigned = Boolean(AREA_MAP && AREA_MAP[e.id]);
   const type = assigned ? getEmpMeta(e.id).type : '';
   const kindActive = (e.kind === 'CAS' || e.kind === 'EXEC') && assigned && type === e.kind;
@@ -80,7 +97,7 @@ function applyTypeOverride(e, ym) {
     e.category = null; e.valid = false; e.rateSource = ''; e.otAmount = 0; e.holidayAmount = 0; e.nightAmount = 0; e.totalEarned = 0;
     return e;
   }
-  const r = rt[rc.cat] || rt.JO || RATE_TABLE.JO;
+  const r = rt[rc.cat] || RATE_TABLE[rc.cat] || rt.JO || RATE_TABLE.JO;
   const ot = Number(e.otHours) || 0, hc = Number(e.holidayCount) || 0, nc = Number(e.nightCount) || 0;
   e.category = rc.cat; e.valid = true; e.rateSource = rc.src;
   e.otAmount = Number((ot * r.otRate).toFixed(2));
@@ -106,7 +123,9 @@ const cat = document.getElementById('inpCategory').value;
 const otHours = parseFloat(document.getElementById('inpOtHours').value) || 0;
 const holiday = parseInt(document.getElementById('inpHoliday').value) || 0;
 const night = parseInt(document.getElementById('inpNight').value) || 0;
-const r = (RATE_TABLE && RATE_TABLE[cat]) || (RATE_TABLE && RATE_TABLE['CF']) || { otRate: 0, nightRate: 0, holidayType: 'flat', holidayHours: 0, holidayFlat: 0, name: 'Unspecified' };
+const _rCtx = _getEffectiveRateCtx(typeof currentMonth !== 'undefined' ? currentMonth : '', null);
+const _rt = _rCtx.rateTable || RATE_TABLE;
+const r = (_rt && _rt[cat]) || (RATE_TABLE && RATE_TABLE[cat]) || (_rt && _rt['CF']) || (RATE_TABLE && RATE_TABLE['CF']) || { otRate: 0, nightRate: 0, holidayType: 'flat', holidayHours: 0, holidayFlat: 0, name: 'Unspecified' };
 const otAmount = otHours * r.otRate;
 let holidayAmount = 0;
 if (r.holidayType === "hourly") holidayAmount = holiday * r.holidayHours * r.otRate;

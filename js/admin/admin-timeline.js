@@ -47,11 +47,13 @@
     }
     const label = String(lblInp ? lblInp.value : '').trim() || ('Assessment Rates (' + ym + ')');
     const hist = Array.isArray(g.RATE_HISTORY) ? g.RATE_HISTORY.slice() : [];
+    const liveRt = (typeof RATE_TABLE !== 'undefined' && RATE_TABLE && Object.keys(RATE_TABLE).length > 0) ? RATE_TABLE : (g.RATE_TABLE || {});
+    const liveDr = (typeof DESIG_RATES !== 'undefined' && DESIG_RATES) ? DESIG_RATES : (g.DESIG_RATES || {});
     const snap = {
       effectiveFrom: ym,
       label: label,
-      rateTable: JSON.parse(JSON.stringify(g.RATE_TABLE || {})),
-      designationRates: JSON.parse(JSON.stringify(g.DESIG_RATES || {}))
+      rateTable: JSON.parse(JSON.stringify(liveRt)),
+      designationRates: JSON.parse(JSON.stringify(liveDr))
     };
     const existIdx = hist.findIndex(h => h.effectiveFrom === ym);
     if (existIdx >= 0) hist[existIdx] = snap;

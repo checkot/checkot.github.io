@@ -546,10 +546,14 @@ function renderInstantEmployeeRecord(emp, month, searchId) {
   emp.requisitionProblemCount = emp.requisitionProblems.length;
   window._rptCtx = { emp, month, id: searchId, prevNight };
   if (window._rptReset) _rptReset();
-  applyTypeOverride(emp);
-  const rc = getRateCategory(emp);
+  applyTypeOverride(emp, month);
+  const rc = getRateCategory(emp, month);
   const cat = emp.category || rc.cat || 'JO';
-  const r = RATE_TABLE[cat] || RATE_TABLE.JO;
+  const _rtCtx = (typeof window !== 'undefined' && window.RppfTimeline && typeof window.RppfTimeline.getRateContextForMonth === 'function')
+    ? window.RppfTimeline.getRateContextForMonth(month)
+    : null;
+  const _rt = (_rtCtx && _rtCtx.rateTable && Object.keys(_rtCtx.rateTable).length > 0) ? _rtCtx.rateTable : RATE_TABLE;
+  const r = _rt[cat] || RATE_TABLE[cat] || RATE_TABLE.JO;
   const otHours = Number(emp.otHours) || 0;
   const holidayCount = Number(emp.holidayCount != null ? emp.holidayCount : emp.holiday) || 0;
   const nightCount = Number(emp.nightCount != null ? emp.nightCount : emp.night) || 0;

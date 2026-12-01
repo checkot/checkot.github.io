@@ -64,10 +64,42 @@
     }
   }
 
+  function resolveLiveRateTable() {
+    try {
+      if (typeof RATE_TABLE !== 'undefined' && RATE_TABLE && typeof RATE_TABLE === 'object' && Object.keys(RATE_TABLE).length > 0) {
+        return RATE_TABLE;
+      }
+    } catch (e) {}
+    if (g.RATE_TABLE && typeof g.RATE_TABLE === 'object' && Object.keys(g.RATE_TABLE).length > 0) {
+      return g.RATE_TABLE;
+    }
+    try {
+      if (typeof DEFAULT_RATE_TABLE !== 'undefined' && DEFAULT_RATE_TABLE && typeof DEFAULT_RATE_TABLE === 'object') {
+        return DEFAULT_RATE_TABLE;
+      }
+    } catch (e) {}
+    if (g.DEFAULT_RATE_TABLE && typeof g.DEFAULT_RATE_TABLE === 'object') {
+      return g.DEFAULT_RATE_TABLE;
+    }
+    return {};
+  }
+
+  function resolveLiveDesigRates() {
+    try {
+      if (typeof DESIG_RATES !== 'undefined' && DESIG_RATES && typeof DESIG_RATES === 'object') {
+        return DESIG_RATES;
+      }
+    } catch (e) {}
+    if (g.DESIG_RATES && typeof g.DESIG_RATES === 'object') {
+      return g.DESIG_RATES;
+    }
+    return {};
+  }
+
   // Returns { rateTable, designationRates, effectiveFrom, label } for a given YYYY-MM
   function getRateContextForMonth(ym) {
-    const fallbackRt = (typeof g.RATE_TABLE !== 'undefined' && g.RATE_TABLE) ? g.RATE_TABLE : (g.DEFAULT_RATE_TABLE || {});
-    const fallbackDr = (typeof g.DESIG_RATES !== 'undefined' && g.DESIG_RATES) ? g.DESIG_RATES : {};
+    const fallbackRt = resolveLiveRateTable();
+    const fallbackDr = resolveLiveDesigRates();
     const targetYm = normYm(ym);
     const hist = getRateHistory();
     if (!hist.length || !targetYm) {
@@ -80,7 +112,7 @@
     if (!chosen) chosen = hist[0];
     return {
       rateTable: Object.assign({}, fallbackRt, chosen.rateTable || {}),
-      designationRates: chosen.designationRates || fallbackDr,
+      designationRates: (chosen.designationRates && Object.keys(chosen.designationRates).length > 0) ? chosen.designationRates : fallbackDr,
       effectiveFrom: chosen.effectiveFrom,
       label: chosen.label || chosen.effectiveFrom
     };

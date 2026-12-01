@@ -1295,7 +1295,7 @@ if (currentDept === 'QA') {
   });
 }
 
-normalized.forEach(applyTypeOverride);
+normalized.forEach(e => applyTypeOverride(e, month));
 monthIndexMemoryCache[month] = normalized;
 getMonthDatasetMeta(month);
 if (persist) { _monthPersisted[month] = true; persistMonthCache(month, normalized); }
@@ -1313,7 +1313,7 @@ parsed.employees.forEach(e => {
   const u = String(e.id || '').toUpperCase().trim();
   const d = (typeof AREA_DETAILS !== 'undefined' && AREA_DETAILS && AREA_DETAILS[u]) || (typeof getEmpMeta === 'function' ? { s: getEmpMeta(u).sub } : {});
   if (!e.sub) { e.sub = d.s || ''; e.subsection = e.sub; }
-  applyTypeOverride(e);
+  applyTypeOverride(e, month);
 });
 monthIndexMemoryCache[month] = parsed.employees;
 return parsed.employees;
@@ -1373,7 +1373,7 @@ Object.keys(monthIndexMemoryCache).forEach(m => (monthIndexMemoryCache[m] || [])
   e.area = getAreaForId(e.id, true);
   e.sub = d.s || e.sub || e.subsection || '';
   e.subsection = e.sub;
-  applyTypeOverride(e);
+  applyTypeOverride(e, m);
 }));
 }
 function isExecHiddenFor(e) {
@@ -6811,7 +6811,7 @@ async function autoLoad() {
         isRppf: e.isRppf !== false,
         area: (typeof AREA_MAP !== 'undefined' && AREA_MAP && AREA_MAP[String(e.id || '').toUpperCase().trim()]) ? AREA_MAP[String(e.id || '').toUpperCase().trim()] : (e.area && e.area !== 'Not on the list' ? e.area : ((e.isRppf !== false) ? getAreaForId(e.id, true) : (e.area || 'Other facility')))
       }));
-      normalized.forEach(applyTypeOverride);
+      normalized.forEach(e => applyTypeOverride(e, j.month));
       normalized.forEach(e => { getEmpOtDays(e); });
       monthIndexMemoryCache[j.month] = normalized;
 

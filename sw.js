@@ -1,5 +1,5 @@
 // RENATA Overtime App — Service Worker (Offline PWA + Stale-While-Revalidate)
-const CACHE_NAME = 'checkot-pwa-v20261201-tl1';
+const CACHE_NAME = 'checkot-pwa-v20261201-tl2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -37,6 +37,7 @@ const PRECACHE_ASSETS = [
   'js/core/state.js',
   'js/core/storage.js',
   'js/core/utils.js',
+  'js/core/timeline-engine.js',
   'js/calculations/rates.js',
   'js/calculations/early-exit.js',
   'js/calculations/night-issues.js',
@@ -65,6 +66,7 @@ const PRECACHE_ASSETS = [
   'js/components/telemetry.js',
   'js/components/presence-board.js',
   'js/patches/manager-ux.js',
+  'js/admin/admin-timeline.js',
   'js/admin/admin-core.js',
   'js/admin/admin-tools.js',
   'js/admin/admin-github.js',
