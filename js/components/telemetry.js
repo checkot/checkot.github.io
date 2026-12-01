@@ -57,25 +57,49 @@
   }
   let _lastCheckin = 0, _cleaned = false, _telDb = null;
   const _otCheckMemo = {};
+  const _monthlyTouchedMemo = {};
   function touchMonthlyUser(id, dept, mode) {
     try {
       if (!_telDb || !id) return;
+      const ym = dhakaMonth();
+      const memoKey = ym + '_' + id;
       const now = Date.now();
-      const mRef = _telDb.ref(`telemetry/monthly_users/${dhakaMonth()}/${id}`);
-      mRef.child('first').transaction((v) => v || now);
-      mRef.update({ last: firebase.database.ServerValue.TIMESTAMP, dept: String(dept || 'PR').slice(0, 4), mode: String(mode || 'employee').slice(0, 12) });
+      if (_monthlyTouchedMemo[memoKey] && (now - _monthlyTouchedMemo[memoKey] < 3 * 60 * 1000)) return;
+      _monthlyTouchedMemo[memoKey] = now;
+      const mRef = _telDb.ref(`telemetry/monthly_users/${ym}/${id}`);
+      const firstKey = 'rppf_mu_first_' + memoKey;
+      let hasFirst = false;
+      try { hasFirst = localStorage.getItem(firstKey) === '1'; } catch (e) {}
+      const payload = {
+        id: id,
+        last: firebase.database.ServerValue.TIMESTAMP,
+        dept: String(dept || 'PR').slice(0, 4),
+        mode: String(mode || 'employee').slice(0, 12)
+      };
+      if (!hasFirst) payload.first = now;
+      mRef.update(payload, (err) => {
+        if (err) {
+          console.warn('[Telemetry] monthly_users write blocked:', err.code || err.message);
+        } else if (!hasFirst) {
+          try { localStorage.setItem(firstKey, '1'); } catch (e) {}
+        }
+      });
     } catch (e) {}
   }
   function touchCheckin(who) {
     try {
       if (!_telDb || !who.id) return;
+      touchMonthlyUser(who.id, who.dept, who.mode);
       const now = Date.now();
       if (now - _lastCheckin < 5 * 60 * 1000) return;
       _lastCheckin = now;
       const ref = _telDb.ref(`telemetry/checkins/${dhakaDay(0)}/${who.id}`);
-      ref.child('first').transaction((v) => v || now);
-      ref.update({ last: firebase.database.ServerValue.TIMESTAMP, dept: who.dept, mode: who.mode });
-      touchMonthlyUser(who.id, who.dept, who.mode);
+      ref.update({
+        first: now,
+        last: firebase.database.ServerValue.TIMESTAMP,
+        dept: who.dept,
+        mode: who.mode
+      });
       if (!_cleaned) { _cleaned = true; _telDb.ref(`telemetry/checkins/${dhakaDay(8)}`).remove(); }
     } catch (e) {}
   }
@@ -93,14 +117,19 @@
       try { if (typeof getClientDepartment === 'function') dept = getClientDepartment() || 'PR'; } catch (e) {}
       try { if (typeof getAppMode === 'function') mode = getAppMode() || 'employee'; } catch (e) {}
       const mRef = _telDb.ref(`telemetry/monthly_users/${ym}/${id}`);
-      mRef.child('first').transaction((v) => v || now);
-      mRef.child('otChecks').transaction((v) => (Number(v) || 0) + 1);
       mRef.update({
+        id: id,
         checkedOt: true,
         lastOtCheck: firebase.database.ServerValue.TIMESTAMP,
         last: firebase.database.ServerValue.TIMESTAMP,
         dept: String(dept).slice(0, 4),
         mode: String(mode).slice(0, 12)
+      }, (err) => {
+        if (!err) {
+          try { mRef.child('otChecks').transaction((v) => (Number(v) || 0) + 1); } catch (e) {}
+        } else {
+          console.warn('[Telemetry] monthly_users OT check write blocked:', err.code || err.message);
+        }
       });
     } catch (e) {}
   }
@@ -238,12 +267,51 @@
         }
       });
 
-      // Listen to total live connections
+      // Listen to live connections: Developer (RF20850) sees combined PR+QA; others see their dept count
+      let _rawSocketCount = 1;
+      let _latestPresenceIds = null;
+      function recomputeLiveCount() {
+        const scope = (typeof window.getAllowedPresenceDeptScope === 'function' && typeof window.isDeveloperPresenceAllowed === 'function' && window.isDeveloperPresenceAllowed())
+          ? window.getAllowedPresenceDeptScope()
+          : ((typeof getClientDepartment === 'function' && getClientDepartment()) || 'PR').toUpperCase();
+        if (scope === 'ALL') {
+          let idCount = 0;
+          if (_latestPresenceIds) {
+            const now = Date.now();
+            const uniq = {};
+            Object.keys(_latestPresenceIds).forEach((k) => {
+              const r = _latestPresenceIds[k];
+              if (r && r.id && (now - (r.t || 0)) < 3 * 60 * 1000) uniq[r.id] = 1;
+            });
+            idCount = Object.keys(uniq).length;
+          }
+          updateOnlineDisplay(Math.max(1, _rawSocketCount, idCount));
+        } else if (_latestPresenceIds) {
+          const now = Date.now();
+          const uniq = {};
+          Object.keys(_latestPresenceIds).forEach((k) => {
+            const r = _latestPresenceIds[k];
+            if (!r || !r.id || (now - (r.t || 0)) >= 3 * 60 * 1000) return;
+            const d = String(r.dept || 'PR').toUpperCase() === 'QA' ? 'QA' : 'PR';
+            if (d === scope) uniq[r.id] = 1;
+          });
+          updateOnlineDisplay(Math.max(1, Object.keys(uniq).length));
+        } else {
+          updateOnlineDisplay(Math.max(1, _rawSocketCount));
+        }
+      }
+      window.telemetryRefreshCounts = recomputeLiveCount;
+
       const allPresenceRef = db.ref('telemetry/presence');
       allPresenceRef.on('value', (snap) => {
-        const count = snap.numChildren ? snap.numChildren() : 1;
-        updateOnlineDisplay(Math.max(1, count));
+        _rawSocketCount = snap.numChildren ? snap.numChildren() : 1;
+        recomputeLiveCount();
       });
+      const allPresenceIdsRef = db.ref('telemetry/presence_ids');
+      allPresenceIdsRef.on('value', (snap) => {
+        _latestPresenceIds = snap.val() || {};
+        recomputeLiveCount();
+      }, () => { _latestPresenceIds = null; });
 
       // 2. Monthly Active Users tracking (MAU)
       const myMonthRef = db.ref(`telemetry/monthly/${curMonth}/${devId}`);
