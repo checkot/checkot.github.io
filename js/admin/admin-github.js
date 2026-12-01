@@ -188,16 +188,40 @@ window.adminHandleZipUpload = adminHandleZipUpload;
 
 
 /* ==========================================================================
-   EMPRESS AUTO-COLLECT WORKFLOW DISPATCH (PR DEPARTMENT ONLY)
-   Triggers empress-daily-fetch.yml (This Month) or empress-prev-month-fetch.yml (Previous Month)
+   EMPRESS AUTO-COLLECT WORKFLOW DISPATCH (PR & QA DEPARTMENTS)
+   - This Month: empress-daily-fetch.yml (PR) / empress-qa-fetch.yml (QA)
+   - Previous Month: empress-prev-month-fetch.yml (syncs both PR & QA via EMPRESS_ACCOUNTS + EMPRESS_QA_ACCOUNTS)
    ========================================================================== */
 let _admEmpressPollTimer = null;
+
+function _getAdmEmpressDept(dept) {
+  const raw = String(dept || document.getElementById('adminExcelDeptSelect')?.value || 'PR').toUpperCase();
+  return raw === 'QA' ? 'QA' : 'PR';
+}
 
 function syncAdminEmpressCardVisibility(dept) {
   const card = document.getElementById('admEmpressFetchCard');
   if (!card) return;
-  const d = String(dept || document.getElementById('adminExcelDeptSelect')?.value || 'PR').toUpperCase();
-  card.style.display = (d === 'QA') ? 'none' : '';
+  card.style.display = '';
+  const d = _getAdmEmpressDept(dept);
+  const isQA = d === 'QA';
+  const badge = document.getElementById('admEmpressDeptBadge');
+  if (badge) {
+    badge.textContent = isQA ? 'QA Department' : 'PR Department';
+    badge.style.background = isQA ? '#ccfbf1' : 'var(--brand-soft, #eff6ff)';
+    badge.style.color = isQA ? '#0f766e' : 'var(--brand-text, #1d4ed8)';
+    badge.style.borderColor = isQA ? '#99f6e4' : 'var(--brand-soft-border, #bfdbfe)';
+  }
+  const desc = document.getElementById('admEmpressDeptDesc');
+  if (desc) {
+    desc.innerHTML = isQA
+      ? 'Directly trigger GitHub Actions to fetch and convert <strong>Quality Assurance (QA)</strong> data from Empress without manual Excel upload. Previous month sync updates <code>data/qa/{month}.json</code> and keeps current <code>latest.json</code> untouched.'
+      : 'Directly trigger GitHub Actions to fetch and convert <strong>Production (PR)</strong> data from Empress without manual Excel upload. Previous month sync keeps current <code>latest.json</code> untouched.';
+  }
+  const btnCurr = document.getElementById('admTriggerCurrMonthBtn');
+  if (btnCurr) btnCurr.textContent = isQA ? '⚡ Fetch This Month (QA)' : '⚡ Fetch This Month (PR)';
+  const btnPrev = document.getElementById('admTriggerPrevMonthBtn');
+  if (btnPrev) btnPrev.textContent = isQA ? '↺ Fetch Previous Month (QA)' : '↺ Fetch Previous Month (PR)';
 }
 window.syncAdminEmpressCardVisibility = syncAdminEmpressCardVisibility;
 
@@ -209,11 +233,8 @@ function _setEmpressStatusHtml(html, color) {
 }
 
 async function adminTriggerEmpressWorkflow(mode) {
-  const activeDept = String(document.getElementById('adminExcelDeptSelect')?.value || 'PR').toUpperCase();
-  if (activeDept === 'QA') {
-    if (typeof showToast === 'function') showToast('Empress auto-collect is only available for Production (PR) department.', 'warn');
-    return;
-  }
+  const activeDept = _getAdmEmpressDept();
+  const isQA = activeDept === 'QA';
 
   const token = getGhToken();
   if (!token) {
@@ -225,8 +246,12 @@ async function adminTriggerEmpressWorkflow(mode) {
   }
 
   const isPrev = mode === 'previous';
-  const wfFile = isPrev ? 'empress-prev-month-fetch.yml' : 'empress-daily-fetch.yml';
-  const label = isPrev ? 'Previous Month (PR)' : 'This Month (PR)';
+  const wfFile = isPrev
+    ? 'empress-prev-month-fetch.yml'
+    : (isQA ? 'empress-qa-fetch.yml' : 'empress-daily-fetch.yml');
+  const label = isPrev
+    ? `Previous Month (${activeDept})`
+    : `This Month (${activeDept})`;
   const btnCurr = document.getElementById('admTriggerCurrMonthBtn');
   const btnPrev = document.getElementById('admTriggerPrevMonthBtn');
   if (btnCurr) btnCurr.disabled = true;
@@ -315,16 +340,19 @@ async function adminPollEmpressRun(wfFile, label, attempt) {
 }
 
 async function adminCheckEmpressStatus() {
+  const activeDept = _getAdmEmpressDept();
+  const isQA = activeDept === 'QA';
+  const currWf = isQA ? 'empress-qa-fetch.yml' : 'empress-daily-fetch.yml';
   const token = getGhToken();
   if (!token) {
     _setEmpressStatusHtml('Save your Server Access Key in "Server & Deploy" first to check status.', 'var(--muted)');
     return;
   }
-  _setEmpressStatusHtml('Checking latest PR workflow runs...', 'var(--brand-text)');
+  _setEmpressStatusHtml(`Checking latest ${activeDept} workflow runs...`, 'var(--brand-text)');
   try {
     const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' };
     const [rCurr, rPrev] = await Promise.all([
-      fetch(`https://api.github.com/repos/${GITHUB_USERNAME}/${REPO_NAME}/actions/workflows/empress-daily-fetch.yml/runs?per_page=1`, { headers, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch(`https://api.github.com/repos/${GITHUB_USERNAME}/${REPO_NAME}/actions/workflows/${currWf}/runs?per_page=1`, { headers, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch(`https://api.github.com/repos/${GITHUB_USERNAME}/${REPO_NAME}/actions/workflows/empress-prev-month-fetch.yml/runs?per_page=1`, { headers, cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
     const fmtRun = (title, d) => {
@@ -335,7 +363,7 @@ async function adminCheckEmpressStatus() {
       const link = run.html_url ? ` <a href="${run.html_url}" target="_blank" rel="noopener" style="color:var(--brand-text);text-decoration:underline;">View ↗</a>` : '';
       return `<strong>${title}:</strong> ${st}${dt ? ' (' + dt + ')' : ''}${link}`;
     };
-    _setEmpressStatusHtml(`${fmtRun('This Month', rCurr)} &nbsp;·&nbsp; ${fmtRun('Prev Month', rPrev)}`, 'var(--text)');
+    _setEmpressStatusHtml(`${fmtRun(`This Month (${activeDept})`, rCurr)} &nbsp;·&nbsp; ${fmtRun('Prev Month (PR+QA)', rPrev)}`, 'var(--text)');
   } catch (err) {
     _setEmpressStatusHtml(`Could not check status: ${err.message}`, 'var(--danger)');
   }
