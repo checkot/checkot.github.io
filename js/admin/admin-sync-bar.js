@@ -233,6 +233,8 @@
     subsections: AREA_SUBS,
     designationRates: DESIG_RATES,
     rateTable: RATE_TABLE,
+    idTransitions: (window.ID_TRANSITIONS || []),
+    rateHistory: (window.RATE_HISTORY || []),
     holidays: (typeof PLANT_HOLIDAYS !== 'undefined' && PLANT_HOLIDAYS) ? PLANT_HOLIDAYS : ((typeof getPlantHolidaysConfig === 'function' && getPlantHolidaysConfig()) || {})
   });
   const cur = () => { try { return JSON.stringify(payloadObj()); } catch (e) { return ''; } };
@@ -269,7 +271,7 @@
       const o = JSON.parse(t); remoteObj = JSON.parse(t); remoteStr = JSON.stringify(o);
       if (baseline == null || cur() === baseline) {            // no unsaved edits -> take the fresh server copy
         takeServerHolidays(o.holidays || {});
-        applyPayload({ areas: o.areas || {}, details: o.details || {}, subsections: o.subsections || {}, designationRates: o.designationRates || {}, rateTable: o.rateTable });
+        applyPayload({ areas: o.areas || {}, details: o.details || {}, subsections: o.subsections || {}, designationRates: o.designationRates || {}, rateTable: o.rateTable, idTransitions: o.idTransitions, rateHistory: o.rateHistory });
         if (baseline == null) finishInit(); else baseline = cur();
       }
     } catch (e) {}
@@ -286,6 +288,9 @@
   function applyPayload(p) {
     AREA_MAP = p.areas || {}; AREA_DETAILS = p.details || {}; AREA_SUBS = p.subsections || {}; DESIG_RATES = p.designationRates || {};
     if (p.rateTable) RATE_TABLE = Object.assign(JSON.parse(JSON.stringify(DEFAULT_RATE_TABLE)), p.rateTable);
+    if (window.RppfTimeline && (p.idTransitions || p.rateHistory)) window.RppfTimeline.setTimelineData(p.idTransitions, p.rateHistory);
+    if (typeof renderAdminRateHistoryList === 'function') renderAdminRateHistoryList();
+    if (typeof renderAdminTransitionsList === 'function') renderAdminTransitionsList();
     try { saveAreaCache(); } catch (e) {}
     try { _masterDirLastBuildTs = 0; } catch (e) {}
     try { updateAdminAreaStats(); renderAdminAreaPreview(); } catch (e) {}
@@ -362,6 +367,8 @@
       subsections: resSubs,
       designationRates: mine.designationRates || theirs.designationRates,
       rateTable: mine.rateTable || theirs.rateTable,
+      idTransitions: mine.idTransitions || theirs.idTransitions || [],
+      rateHistory: mine.rateHistory || theirs.rateHistory || [],
       holidays: window.RppfHolidayMerge.merge(baseHol, mine.holidays, theirs.holidays)
     };
   }
@@ -449,7 +456,7 @@
     if (!confirm('Load this older version of areas.json into the panel? Nothing is overwritten until it is saved (auto-save will send it).')) return;
     try {
       const t = await fetchRemoteRaw('areas.json', sha); const o = JSON.parse(t);
-      applyPayload({ areas: o.areas, details: o.details, subsections: o.subsections, designationRates: o.designationRates, rateTable: o.rateTable });
+      applyPayload({ areas: o.areas, details: o.details, subsections: o.subsections, designationRates: o.designationRates, rateTable: o.rateTable, idTransitions: o.idTransitions, rateHistory: o.rateHistory });
       try { showToast('Older version loaded - saving...', 'info'); } catch (e) {}
       check();
     } catch (e) { try { showToast('Could not load that version: ' + e.message, 'error'); } catch (x) {} }

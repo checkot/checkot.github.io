@@ -631,6 +631,48 @@ document.documentElement.setAttribute('data-theme', t);
             </div>
           </details>
         </div>
+      
+        <div class="ax-card" id="admRateHistoryCard" style="margin-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <h3 class="ax-card-title" style="margin:0;">Rate Schedule History (Effective From)</h3>
+              <p class="ax-muted" style="margin:4px 0 0;">Lock older months on their original rates while applying new assessment rates only from a future month (e.g. 2027-01).</p>
+            </div>
+          </div>
+          <div id="admRateHistoryList" style="margin-top:10px;"></div>
+          <div class="ax-grid ax-grid--2" style="margin-top:10px;">
+            <div class="ax-field"><label for="admNewRateEffYm">Effective From (YYYY-MM)</label><input type="month" id="admNewRateEffYm" value="2027-01"></div>
+            <div class="ax-field"><label for="admNewRateLabel">Schedule Label</label><input type="text" id="admNewRateLabel" placeholder="e.g. Jan 2027 Assessment"></div>
+          </div>
+          <div class="ax-actions ax-actions--start" style="margin-top:8px;">
+            <button type="button" class="ax-btn ax-btn--primary" onclick="adminAddRateScheduleSnapshot()">+ Snapshot Current Rates as Schedule</button>
+          </div>
+        </div>
+
+        <div class="ax-card" id="admIdTransitionsCard" style="margin-top:14px;">
+          <h3 class="ax-card-title" style="margin:0;">Employee ID Transitions (CL &rarr; CF / CF &rarr; RF)</h3>
+          <p class="ax-muted" style="margin:4px 0 10px;">Link old &amp; new IDs with an effective date. Copies area automatically, keeps previous months intact, and prevents duplicate Absent entries.</p>
+          <div id="admIdTransitionsList"></div>
+          <div class="ax-grid ax-grid--2" style="margin-top:10px;">
+            <div class="ax-field"><label for="admTransOldId">Old ID</label><input type="text" id="admTransOldId" placeholder="e.g. 556523" autocapitalize="characters"></div>
+            <div class="ax-field"><label for="admTransNewId">New ID</label><input type="text" id="admTransNewId" placeholder="e.g. CF10717" autocapitalize="characters"></div>
+            <div class="ax-field"><label for="admTransEffDate">Effective Date</label><input type="date" id="admTransEffDate" value="2026-12-01"></div>
+            <div class="ax-field"><label for="admTransName">Employee Name (optional)</label><input type="text" id="admTransName" placeholder="e.g. Joyodroto Roy"></div>
+          </div>
+          <div class="ax-field" style="margin-top:8px;max-width:260px;">
+            <label for="admTransNewRate">New Rate Category (optional)</label>
+            <select id="admTransNewRate">
+              <option value="">Auto-detect from ID / Grade</option>
+              <option value="CF">CF — Contractual</option>
+              <option value="JO">JO — Junior Officer C–F</option>
+              <option value="JO_B">JO_B — Junior Officer A/B</option>
+              <option value="R_55">R_55 — Officer A</option>
+            </select>
+          </div>
+          <div class="ax-actions ax-actions--start" style="margin-top:10px;">
+            <button type="button" class="ax-btn ax-btn--primary" onclick="adminAddIdTransition()">+ Add Transition &amp; Copy Area</button>
+          </div>
+        </div>
       </section>
 
       <!-- ======================= MONTHLY DATA ======================= -->
@@ -1015,12 +1057,13 @@ document.documentElement.setAttribute('data-theme', t);
 <script src="js/calculations/early-exit.js?v=20261113ee3"></script>
 <script src="js/admin/admin-compat.js?v=20261110em"></script>
 
-<script src="js/admin/admin-github.js?v=20261201-qa1"></script>
+<script src="js/admin/admin-timeline.js?v=20261201-tl1"></script>
+  <script src="js/admin/admin-github.js?v=20261201-tl1"></script>
 <script src="js/admin/admin-deploy.js?v=20261115d2"></script>
-<script src="js/admin/admin-core.js?v=20261129adm1"></script>
+<script src="js/admin/admin-core.js?v=20261201-tl1"></script>
 <script src="js/admin/admin-holiday-merge.js?v=20261115h1"></script>
 <script src="js/admin/admin-tools.js?v=20261115h1"></script>
-<script src="js/admin/admin-sync-bar.js?v=20261115h1"></script>
+<script src="js/admin/admin-sync-bar.js?v=20261201-tl1"></script>
 <script src="js/admin/admin-shift.js?v=20261113ee3"></script>
 <script src="js/admin/admin-employees.js?v=20261111ac"></script>
 <script src="js/core/access-crypto.js?v=20261111ac"></script>

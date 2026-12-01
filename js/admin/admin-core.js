@@ -1302,6 +1302,7 @@ setDepartmentsConfig(parsed.departments);
 if (parsed.rateTable && typeof parsed.rateTable === 'object') {
 RATE_TABLE = Object.assign(JSON.parse(JSON.stringify(DEFAULT_RATE_TABLE)), parsed.rateTable);
 }
+if (window.RppfTimeline) window.RppfTimeline.setTimelineData(parsed.idTransitions, parsed.rateHistory);
 if (parsed.holidays && typeof parsed.holidays === 'object') {
 window.PLANT_HOLIDAYS = parsed.holidays;
 }
@@ -1320,6 +1321,9 @@ setDepartmentsConfig(data.departments);
 if (data && data.rateTable && typeof data.rateTable === 'object') {
 RATE_TABLE = Object.assign(JSON.parse(JSON.stringify(DEFAULT_RATE_TABLE)), data.rateTable);
 }
+if (window.RppfTimeline) window.RppfTimeline.setTimelineData(data && data.idTransitions, data && data.rateHistory);
+if (typeof renderAdminRateHistoryList === 'function') renderAdminRateHistoryList();
+if (typeof renderAdminTransitionsList === 'function') renderAdminTransitionsList();
 if (data && data.holidays && typeof data.holidays === 'object') {
 window.PLANT_HOLIDAYS = data.holidays;
 try {
@@ -1354,6 +1358,8 @@ details: AREA_DETAILS,
 subs: AREA_SUBS,
 rates: DESIG_RATES,
 rateTable: RATE_TABLE,
+idTransitions: (window.ID_TRANSITIONS || []),
+rateHistory: (window.RATE_HISTORY || []),
 holidays: (typeof PLANT_HOLIDAYS !== 'undefined' && PLANT_HOLIDAYS) ? PLANT_HOLIDAYS : (typeof window !== 'undefined' ? window.PLANT_HOLIDAYS : null)
 }));
 } catch (e) {}

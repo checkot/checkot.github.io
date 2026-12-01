@@ -1480,6 +1480,7 @@ RATE_TABLE = Object.assign(JSON.parse(JSON.stringify(DEFAULT_RATE_TABLE)), parse
 if (parsed.holidays && typeof parsed.holidays === 'object') {
 window.PLANT_HOLIDAYS = parsed.holidays;
 }
+if (window.RppfTimeline) window.RppfTimeline.setTimelineData(parsed.idTransitions, parsed.rateHistory);
 }
 }
 } catch (e) {}
@@ -1501,6 +1502,7 @@ try {
   localStorage.setItem(typeof PLANT_HOLIDAYS_KEY !== 'undefined' ? PLANT_HOLIDAYS_KEY : 'rppf_plant_holidays_v1', JSON.stringify(data.holidays));
 } catch (e) {}
 }
+if (window.RppfTimeline) window.RppfTimeline.setTimelineData(data && data.idTransitions, data && data.rateHistory);
 AREA_MAP_LOADED = true;
 saveAreaCache();
 syncRateDropdownOptions();
@@ -1527,6 +1529,8 @@ details: AREA_DETAILS,
 subs: AREA_SUBS,
 rates: DESIG_RATES,
 rateTable: RATE_TABLE,
+idTransitions: (window.ID_TRANSITIONS || []),
+rateHistory: (window.RATE_HISTORY || []),
 holidays: (typeof PLANT_HOLIDAYS !== 'undefined' && PLANT_HOLIDAYS) ? PLANT_HOLIDAYS : (typeof window !== 'undefined' ? window.PLANT_HOLIDAYS : null)
 }));
 } catch (e) {}

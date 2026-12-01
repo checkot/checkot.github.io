@@ -32,10 +32,15 @@ function getDefaultRateCat(e) {
   return 'JO';
 }
 
-function getRateCategory(e) {
-  if (typeof DESIG_RATES !== 'undefined' && DESIG_RATES && typeof desigKey === 'function') {
-    const o = DESIG_RATES[desigKey(e.grade)];
-    if (o && typeof RATE_TABLE !== 'undefined' && RATE_TABLE[o]) return { cat: o, src: 'admin' };
+function getRateCategory(e, ym) {
+  const ctx = (typeof window !== 'undefined' && window.RppfTimeline)
+    ? window.RppfTimeline.getRateContextForMonth(ym || (e && e.month) || (typeof currentMonth !== 'undefined' ? currentMonth : ''))
+    : { rateTable: (typeof RATE_TABLE !== 'undefined' ? RATE_TABLE : {}), designationRates: (typeof DESIG_RATES !== 'undefined' ? DESIG_RATES : {}) };
+  const dr = ctx.designationRates || (typeof DESIG_RATES !== 'undefined' ? DESIG_RATES : {});
+  const rt = ctx.rateTable || (typeof RATE_TABLE !== 'undefined' ? RATE_TABLE : {});
+  if (dr && typeof desigKey === 'function') {
+    const o = dr[desigKey(e.grade)];
+    if (o && rt && rt[o]) return { cat: o, src: 'admin' };
   }
   return { cat: getDefaultRateCat(e), src: '' };
 }
@@ -57,20 +62,25 @@ function deriveEmpKind(e) {
   return '';
 }
 
-function applyTypeOverride(e) {
+function applyTypeOverride(e, ym) {
   if (!e) return e;
   repairLegacyEmployee(e);
   e.kind = deriveEmpKind(e);
+  const targetYm = ym || e.month || (typeof currentMonth !== 'undefined' ? currentMonth : '');
+  const ctx = (typeof window !== 'undefined' && window.RppfTimeline)
+    ? window.RppfTimeline.getRateContextForMonth(targetYm)
+    : { rateTable: RATE_TABLE };
+  const rt = (ctx && ctx.rateTable) || RATE_TABLE;
   const assigned = Boolean(AREA_MAP && AREA_MAP[e.id]);
   const type = assigned ? getEmpMeta(e.id).type : '';
   const kindActive = (e.kind === 'CAS' || e.kind === 'EXEC') && assigned && type === e.kind;
-  const rc = getRateCategory(e);
+  const rc = getRateCategory(e, targetYm);
   const active = e.kind === '' || kindActive || rc.cat !== 'UNSPEC';
   if (!active) {
     e.category = null; e.valid = false; e.rateSource = ''; e.otAmount = 0; e.holidayAmount = 0; e.nightAmount = 0; e.totalEarned = 0;
     return e;
   }
-  const r = RATE_TABLE[rc.cat] || RATE_TABLE.JO;
+  const r = rt[rc.cat] || rt.JO || RATE_TABLE.JO;
   const ot = Number(e.otHours) || 0, hc = Number(e.holidayCount) || 0, nc = Number(e.nightCount) || 0;
   e.category = rc.cat; e.valid = true; e.rateSource = rc.src;
   e.otAmount = Number((ot * r.otRate).toFixed(2));
