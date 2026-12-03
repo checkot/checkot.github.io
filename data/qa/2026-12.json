@@ -2,7 +2,7 @@
   "department": "QA",
   "departmentName": "Quality Assurance",
   "month": "2026-12",
-  "updatedAt": "2026-12-03T03:26:07.358994Z",
+  "updatedAt": "2026-12-03T14:30:14.888001Z",
   "employees": [
     {
       "valid": true,
@@ -16,12 +16,12 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.69,
+      "totalDuty": 35.36,
       "otHours": 6.0,
       "holidayCount": 1,
       "nightCount": 0,
-      "regularDaysCount": 1,
-      "plainDaysCount": 0,
+      "regularDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "01-DEC-2026",
@@ -34,11 +34,21 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:52",
+          "out": "19:32",
+          "duty": 11.67,
+          "elapsed": 11.67,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -72,8 +82,8 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
-          0.0,
+          "19:32",
+          11.67,
           0.0,
           0.0,
           0.0,
@@ -102,11 +112,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 20.8,
-      "otHours": 0.0,
+      "otHours": 3.0,
       "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "01-DEC-2026",
@@ -122,20 +132,8 @@
       "punchProblems": [
         "03-DEC-2026"
       ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:44",
-          "out": "19:39",
-          "duty": 11.92,
-          "elapsed": 11.92,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -156,8 +154,8 @@
           "Wed",
           "07:44",
           "19:39",
-          11.92,
-          0.0,
+          8.92,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -180,10 +178,10 @@
           "G"
         ]
       ],
-      "otAmount": 0.0,
+      "otAmount": 114.0,
       "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 304.0,
+      "totalEarned": 418.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -198,33 +196,21 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 25.71,
-      "otHours": 3.0,
+      "totalDuty": 36.31,
+      "otHours": 10.0,
       "holidayCount": 0,
-      "nightCount": 0,
+      "nightCount": 1,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "plainDaysCount": 0,
       "holidayDays": [],
-      "nightDays": [],
+      "nightDays": [
+        "02-DEC-2026"
+      ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:04",
-          "out": "22:03",
-          "duty": 13.98,
-          "elapsed": 13.98,
-          "isNight": false,
-          "expectedOt": "5.0h (04:30 - 09:30 PM)",
-          "reason": "5h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -244,35 +230,21 @@
           "02-DEC-2026",
           "Wed",
           "08:04",
-          "22:03",
-          13.98,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
-        ],
-        [
-          "03-DEC-2026",
-          "Thu",
           "08:39",
-          "",
+          17.5833333333333,
+          7.0,
           0.0,
           0.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
+          1,
+          "DN"
         ]
       ],
-      "otAmount": 114.0,
+      "otAmount": 380.0,
       "holidayAmount": 0,
-      "nightAmount": 0,
-      "totalEarned": 114.0,
+      "nightAmount": 300,
+      "totalEarned": 680.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -288,11 +260,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 23.16,
-      "otHours": 3.0,
+      "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "plainDaysCount": 0,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
@@ -300,20 +272,8 @@
       "punchProblems": [
         "03-DEC-2026"
       ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:02",
-          "out": "19:34",
-          "duty": 11.53,
-          "elapsed": 11.53,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -334,8 +294,8 @@
           "Wed",
           "08:02",
           "19:34",
-          11.53,
-          0.0,
+          8.53,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -358,10 +318,10 @@
           "G"
         ]
       ],
-      "otAmount": 114.0,
+      "otAmount": 228.0,
       "holidayAmount": 0,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 228.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -376,21 +336,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 24.55,
-      "otHours": 7.0,
-      "holidayCount": 0,
+      "totalDuty": 36.62,
+      "otHours": 10.0,
+      "holidayCount": 1,
       "nightCount": 1,
       "regularDaysCount": 1,
       "plainDaysCount": 0,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.07,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [
         "01-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -412,21 +378,21 @@
           "03-DEC-2026",
           "Thu",
           "07:43",
-          "",
+          "19:47",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          9.07,
+          3.0,
           0.0,
           0.0,
           0,
           "G"
         ]
       ],
-      "otAmount": 266.0,
-      "holidayAmount": 0,
+      "otAmount": 380.0,
+      "holidayAmount": 304,
       "nightAmount": 300,
-      "totalEarned": 566.0,
+      "totalEarned": 984.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -441,67 +407,41 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 14.68,
-      "otHours": 0.0,
+      "totalDuty": 25.1,
+      "otHours": 7.0,
       "holidayCount": 0,
-      "nightCount": 0,
+      "nightCount": 1,
       "regularDaysCount": 1,
-      "plainDaysCount": 1,
+      "plainDaysCount": 0,
       "holidayDays": [],
-      "nightDays": [],
+      "nightDays": [
+        "02-DEC-2026"
+      ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:33",
-          "out": "22:14",
-          "duty": 14.68,
-          "elapsed": 14.68,
-          "isNight": false,
-          "expectedOt": "5.0h (04:30 - 09:30 PM)",
-          "reason": "5h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "02-DEC-2026",
           "Wed",
           "07:33",
-          "22:14",
-          14.68,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
-        ],
-        [
-          "03-DEC-2026",
-          "Thu",
           "08:39",
-          "",
+          18.1,
+          7.0,
           0.0,
           0.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
+          1,
+          "DN"
         ]
       ],
-      "otAmount": 0.0,
+      "otAmount": 266.0,
       "holidayAmount": 0,
-      "nightAmount": 0,
-      "totalEarned": 0.0,
+      "nightAmount": 300,
+      "totalEarned": 566.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -593,21 +533,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.01,
+      "totalDuty": 34.64,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:00",
+          "out": "19:38",
+          "duty": 11.63,
+          "elapsed": 11.63,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -641,8 +591,8 @@
           "03-DEC-2026",
           "Thu",
           "08:00",
-          "",
-          0.0,
+          "19:38",
+          11.63,
           0.0,
           0.0,
           0.0,
@@ -796,21 +746,39 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 11.35,
+      "totalDuty": 23.42,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 12.07,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:30",
+          "out": "19:34",
+          "duty": 12.07,
+          "elapsed": 12.07,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "02-DEC-2026",
@@ -830,10 +798,10 @@
           "03-DEC-2026",
           "Thu",
           "07:30",
-          "",
+          "19:34",
           0.0,
           0.0,
-          0.0,
+          12.07,
           0.0,
           0.0,
           0.0,
@@ -842,9 +810,9 @@
         ]
       ],
       "otAmount": 114.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 418.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -924,22 +892,33 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 0.0,
+      "totalDuty": 11.72,
       "otHours": 0.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 0,
-      "plainDaysCount": 0,
+      "regularDaysCount": 1,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
-        "02-DEC-2026",
-        "03-DEC-2026"
+        "02-DEC-2026"
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:05",
+          "out": "19:48",
+          "duty": 11.72,
+          "elapsed": 11.72,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
+      ],
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "02-DEC-2026",
@@ -959,8 +938,8 @@
           "03-DEC-2026",
           "Thu",
           "08:05",
-          "",
-          0.0,
+          "19:48",
+          11.72,
           0.0,
           0.0,
           0.0,
@@ -1266,19 +1245,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.15,
+      "totalDuty": 34.7,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 11.55,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [
         {
           "date": "01-DEC-2026",
@@ -1290,9 +1275,20 @@
           "isNight": false,
           "expectedOt": "3.0h (04:30 - 07:30 PM)",
           "reason": "3h Evening OT Missing"
+        },
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:04",
+          "out": "19:37",
+          "duty": 11.55,
+          "elapsed": 11.55,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
         }
       ],
-      "requisitionProblemCount": 1,
+      "requisitionProblemCount": 2,
       "daily": [
         [
           "01-DEC-2026",
@@ -1326,10 +1322,10 @@
           "03-DEC-2026",
           "Thu",
           "08:04",
-          "",
+          "19:37",
           0.0,
           0.0,
-          0.0,
+          11.55,
           0.0,
           0.0,
           0.0,
@@ -1338,9 +1334,9 @@
         ]
       ],
       "otAmount": 114.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 418.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -1355,12 +1351,12 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 41.43,
+      "totalDuty": 44.27,
       "otHours": 7.0,
       "holidayCount": 2,
       "nightCount": 1,
       "regularDaysCount": 1,
-      "plainDaysCount": 1,
+      "plainDaysCount": 2,
       "holidayDays": [
         {
           "date": "02-DEC-2026",
@@ -1371,7 +1367,7 @@
         },
         {
           "date": "03-DEC-2026",
-          "doDuty": 8.93,
+          "doDuty": 11.77,
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
@@ -1382,11 +1378,21 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:52",
+          "out": "19:38",
+          "duty": 11.77,
+          "elapsed": 11.77,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -1420,10 +1426,10 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
+          "19:38",
           0.0,
           0.0,
-          8.93,
+          11.77,
           0.0,
           0.0,
           0.0,
@@ -1526,21 +1532,39 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.95,
+      "totalDuty": 34.48,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 11.53,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:05",
+          "out": "19:37",
+          "duty": 11.53,
+          "elapsed": 11.53,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -1574,10 +1598,10 @@
           "03-DEC-2026",
           "Thu",
           "08:05",
-          "",
+          "19:37",
           0.0,
           0.0,
-          0.0,
+          11.53,
           0.0,
           0.0,
           0.0,
@@ -1586,9 +1610,9 @@
         ]
       ],
       "otAmount": 228.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 228.0,
+      "totalEarned": 532.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -1603,19 +1627,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.78,
+      "totalDuty": 32.75,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.97,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -1651,10 +1681,10 @@
           "03-DEC-2026",
           "Thu",
           "07:45",
-          "",
+          "16:43",
           0.0,
           0.0,
-          0.0,
+          8.97,
           0.0,
           0.0,
           0.0,
@@ -1663,9 +1693,9 @@
         ]
       ],
       "otAmount": 228.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 228.0,
+      "totalEarned": 532.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -1757,12 +1787,12 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 32.82,
+      "totalDuty": 44.57,
       "otHours": 7.0,
       "holidayCount": 1,
       "nightCount": 1,
-      "regularDaysCount": 1,
-      "plainDaysCount": 1,
+      "regularDaysCount": 2,
+      "plainDaysCount": 2,
       "holidayDays": [
         {
           "date": "02-DEC-2026",
@@ -1777,11 +1807,21 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:53",
+          "out": "19:38",
+          "duty": 11.75,
+          "elapsed": 11.75,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -1815,8 +1855,8 @@
           "03-DEC-2026",
           "Thu",
           "07:53",
-          "",
-          0.0,
+          "19:38",
+          11.75,
           0.0,
           0.0,
           0.0,
@@ -2006,21 +2046,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.2,
+      "totalDuty": 34.75,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:58",
+          "out": "19:31",
+          "duty": 11.55,
+          "elapsed": 11.55,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -2054,8 +2104,8 @@
           "03-DEC-2026",
           "Thu",
           "07:58",
-          "",
-          0.0,
+          "19:31",
+          11.55,
           0.0,
           0.0,
           0.0,
@@ -2237,23 +2287,33 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 21.57,
+      "totalDuty": 33.25,
       "otHours": 5.0,
       "holidayCount": 0,
       "nightCount": 1,
-      "regularDaysCount": 1,
-      "plainDaysCount": 0,
+      "regularDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [
         "01-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:00",
+          "out": "19:41",
+          "duty": 11.68,
+          "elapsed": 11.68,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -2273,8 +2333,8 @@
           "03-DEC-2026",
           "Thu",
           "08:00",
-          "",
-          0.0,
+          "19:41",
+          11.68,
           0.0,
           0.0,
           0.0,
@@ -2444,19 +2504,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.99,
+      "totalDuty": 28.52,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.53,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -2492,10 +2558,10 @@
           "03-DEC-2026",
           "Thu",
           "08:04",
-          "",
+          "16:36",
           0.0,
           0.0,
-          0.0,
+          8.53,
           0.0,
           0.0,
           0.0,
@@ -2504,9 +2570,9 @@
         ]
       ],
       "otAmount": 114.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 418.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -2521,12 +2587,12 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.35,
+      "totalDuty": 34.92,
       "otHours": 6.0,
-      "holidayCount": 1,
+      "holidayCount": 2,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 0,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "01-DEC-2026",
@@ -2534,16 +2600,33 @@
           "doExtra": 3.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 11.57,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:52",
+          "out": "19:26",
+          "duty": 11.57,
+          "elapsed": 11.57,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -2577,10 +2660,10 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
+          "19:26",
           0.0,
           0.0,
-          0.0,
+          11.57,
           0.0,
           0.0,
           0.0,
@@ -2589,9 +2672,9 @@
         ]
       ],
       "otAmount": 228.0,
-      "holidayAmount": 304,
+      "holidayAmount": 608,
       "nightAmount": 0,
-      "totalEarned": 532.0,
+      "totalEarned": 836.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -2606,19 +2689,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.75,
+      "totalDuty": 32.92,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.17,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -2654,10 +2743,10 @@
           "03-DEC-2026",
           "Thu",
           "07:34",
-          "",
+          "16:44",
           0.0,
           0.0,
-          0.0,
+          9.17,
           0.0,
           0.0,
           0.0,
@@ -2666,9 +2755,9 @@
         ]
       ],
       "otAmount": 228.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 228.0,
+      "totalEarned": 532.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -2770,33 +2859,21 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 25.72,
-      "otHours": 3.0,
+      "totalDuty": 36.32,
+      "otHours": 10.0,
       "holidayCount": 0,
-      "nightCount": 0,
+      "nightCount": 1,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "plainDaysCount": 0,
       "holidayDays": [],
-      "nightDays": [],
+      "nightDays": [
+        "02-DEC-2026"
+      ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:57",
-          "out": "22:03",
-          "duty": 14.1,
-          "elapsed": 14.1,
-          "isNight": false,
-          "expectedOt": "5.0h (04:30 - 09:30 PM)",
-          "reason": "5h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -2816,35 +2893,21 @@
           "02-DEC-2026",
           "Wed",
           "07:57",
-          "22:03",
-          14.1,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
-        ],
-        [
-          "03-DEC-2026",
-          "Thu",
           "08:39",
-          "",
+          17.7,
+          7.0,
           0.0,
           0.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
+          1,
+          "DN"
         ]
       ],
-      "otAmount": 114.0,
+      "otAmount": 380.0,
       "holidayAmount": 0,
-      "nightAmount": 0,
-      "totalEarned": 114.0,
+      "nightAmount": 300,
+      "totalEarned": 680.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -2859,21 +2922,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.35,
+      "totalDuty": 34.98,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:51",
+          "out": "19:29",
+          "duty": 11.63,
+          "elapsed": 11.63,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -2907,8 +2980,8 @@
           "03-DEC-2026",
           "Thu",
           "07:51",
-          "",
-          0.0,
+          "19:29",
+          11.63,
           0.0,
           0.0,
           0.0,
@@ -2936,12 +3009,12 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 35.78,
+      "totalDuty": 47.33,
       "otHours": 10.0,
       "holidayCount": 1,
       "nightCount": 1,
-      "regularDaysCount": 1,
-      "plainDaysCount": 0,
+      "regularDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "02-DEC-2026",
@@ -2956,11 +3029,21 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:59",
+          "out": "19:32",
+          "duty": 11.55,
+          "elapsed": 11.55,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -2994,8 +3077,8 @@
           "03-DEC-2026",
           "Thu",
           "07:59",
-          "",
-          0.0,
+          "19:32",
+          11.55,
           0.0,
           0.0,
           0.0,
@@ -3023,12 +3106,12 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 40.57,
+      "totalDuty": 35.65,
       "otHours": 7.0,
       "holidayCount": 2,
       "nightCount": 1,
       "regularDaysCount": 0,
-      "plainDaysCount": 0,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "01-DEC-2026",
@@ -3039,7 +3122,7 @@
         },
         {
           "date": "03-DEC-2026",
-          "doDuty": 16.7833333333333,
+          "doDuty": 11.87,
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
@@ -3048,24 +3131,23 @@
       "nightDays": [
         "01-DEC-2026"
       ],
-      "nightSuspects": [
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
+      "requisitionProblems": [
         {
           "date": "03-DEC-2026",
           "day": "Thu",
           "in": "07:49",
-          "out": "",
-          "duty": 16.78,
-          "elapsed": 0.0,
-          "shift": "G",
-          "reason": "Very long duty (16.8h) but Night is not marked YES in Empress"
+          "out": "19:41",
+          "duty": 11.87,
+          "elapsed": 11.87,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
         }
       ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -3085,10 +3167,10 @@
           "03-DEC-2026",
           "Thu",
           "07:49",
-          "",
+          "19:41",
           0.0,
           0.0,
-          16.7833333333333,
+          11.87,
           0.0,
           0.0,
           0.0,
@@ -3114,21 +3196,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 24.55,
-      "otHours": 7.0,
-      "holidayCount": 0,
+      "totalDuty": 36.3,
+      "otHours": 10.0,
+      "holidayCount": 1,
       "nightCount": 1,
       "regularDaysCount": 1,
       "plainDaysCount": 0,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.75,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [
         "01-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -3150,21 +3238,21 @@
           "03-DEC-2026",
           "Thu",
           "08:02",
-          "",
+          "19:47",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.75,
+          3.0,
           0.0,
           0.0,
           0,
           "G"
         ]
       ],
-      "otAmount": 266.0,
-      "holidayAmount": 0,
+      "otAmount": 380.0,
+      "holidayAmount": 304,
       "nightAmount": 300,
-      "totalEarned": 566.0,
+      "totalEarned": 984.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -3179,12 +3267,12 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 35.95,
+      "totalDuty": 47.77,
       "otHours": 10.0,
       "holidayCount": 1,
       "nightCount": 1,
-      "regularDaysCount": 1,
-      "plainDaysCount": 0,
+      "regularDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "02-DEC-2026",
@@ -3199,11 +3287,21 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:50",
+          "out": "19:39",
+          "duty": 11.82,
+          "elapsed": 11.82,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -3237,8 +3335,8 @@
           "03-DEC-2026",
           "Thu",
           "07:50",
-          "",
-          0.0,
+          "19:39",
+          11.82,
           0.0,
           0.0,
           0.0,
@@ -3266,12 +3364,12 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 32.57,
+      "totalDuty": 44.22,
       "otHours": 7.0,
       "holidayCount": 1,
       "nightCount": 1,
-      "regularDaysCount": 1,
-      "plainDaysCount": 1,
+      "regularDaysCount": 2,
+      "plainDaysCount": 2,
       "holidayDays": [
         {
           "date": "02-DEC-2026",
@@ -3286,11 +3384,21 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:58",
+          "out": "19:37",
+          "duty": 11.65,
+          "elapsed": 11.65,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -3324,8 +3432,8 @@
           "03-DEC-2026",
           "Thu",
           "07:58",
-          "",
-          0.0,
+          "19:37",
+          11.65,
           0.0,
           0.0,
           0.0,
@@ -3414,21 +3522,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 24.73,
-      "otHours": 7.0,
-      "holidayCount": 0,
+      "totalDuty": 36.4,
+      "otHours": 10.0,
+      "holidayCount": 1,
       "nightCount": 1,
       "regularDaysCount": 1,
       "plainDaysCount": 0,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.67,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [
         "01-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -3450,21 +3564,21 @@
           "03-DEC-2026",
           "Thu",
           "07:53",
-          "",
+          "19:33",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.67,
+          3.0,
           0.0,
           0.0,
           0,
           "G"
         ]
       ],
-      "otAmount": 266.0,
-      "holidayAmount": 0,
+      "otAmount": 380.0,
+      "holidayAmount": 304,
       "nightAmount": 300,
-      "totalEarned": 566.0,
+      "totalEarned": 984.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -3674,41 +3788,35 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 11.83,
-      "otHours": 0.0,
-      "holidayCount": 0,
+      "totalDuty": 23.56,
+      "otHours": 6.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 0,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.73,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:44",
-          "out": "19:34",
-          "duty": 11.83,
-          "elapsed": 11.83,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "02-DEC-2026",
           "Wed",
           "07:44",
           "19:34",
-          11.83,
-          0.0,
+          8.83,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -3720,21 +3828,21 @@
           "03-DEC-2026",
           "Thu",
           "07:49",
-          "",
+          "19:33",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.73,
+          3.0,
           0.0,
           0.0,
           0,
           "G"
         ]
       ],
-      "otAmount": 0.0,
-      "holidayAmount": 0,
+      "otAmount": 228.0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 0.0,
+      "totalEarned": 532.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -3889,21 +3997,28 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 24.05,
+      "totalDuty": 34.65,
       "otHours": 7.0,
-      "holidayCount": 0,
-      "nightCount": 1,
+      "holidayCount": 1,
+      "nightCount": 2,
       "regularDaysCount": 1,
       "plainDaysCount": 0,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "02-DEC-2026",
+          "doDuty": 10.6,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [
-        "01-DEC-2026"
+        "01-DEC-2026",
+        "02-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -3922,24 +4037,24 @@
           "DN"
         ],
         [
-          "03-DEC-2026",
-          "Thu",
+          "02-DEC-2026",
+          "Wed",
+          "22:03",
           "08:39",
-          "",
+          0.0,
+          0.0,
+          10.6,
           0.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
+          1,
+          "DN"
         ]
       ],
       "otAmount": 266.0,
-      "holidayAmount": 0,
-      "nightAmount": 300,
-      "totalEarned": 566.0,
+      "holidayAmount": 304,
+      "nightAmount": 600,
+      "totalEarned": 1170.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -3954,19 +4069,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.43,
+      "totalDuty": 29.3,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.87,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -4002,10 +4123,10 @@
           "03-DEC-2026",
           "Thu",
           "07:51",
-          "",
+          "16:43",
           0.0,
           0.0,
-          0.0,
+          8.87,
           0.0,
           0.0,
           0.0,
@@ -4014,9 +4135,9 @@
         ]
       ],
       "otAmount": 114.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 418.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -4031,19 +4152,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.83,
+      "totalDuty": 31.38,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.55,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -4079,10 +4206,10 @@
           "03-DEC-2026",
           "Thu",
           "08:04",
-          "",
+          "16:37",
           0.0,
           0.0,
-          0.0,
+          8.55,
           0.0,
           0.0,
           0.0,
@@ -4091,9 +4218,9 @@
         ]
       ],
       "otAmount": 228.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 228.0,
+      "totalEarned": 532.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -4108,19 +4235,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.98,
+      "totalDuty": 34.5,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 11.52,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [
         {
           "date": "01-DEC-2026",
@@ -4132,9 +4265,20 @@
           "isNight": false,
           "expectedOt": "3.0h (04:30 - 07:30 PM)",
           "reason": "3h Evening OT Missing"
+        },
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:03",
+          "out": "19:34",
+          "duty": 11.52,
+          "elapsed": 11.52,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
         }
       ],
-      "requisitionProblemCount": 1,
+      "requisitionProblemCount": 2,
       "daily": [
         [
           "01-DEC-2026",
@@ -4168,10 +4312,10 @@
           "03-DEC-2026",
           "Thu",
           "08:03",
-          "",
+          "19:34",
           0.0,
           0.0,
-          0.0,
+          11.52,
           0.0,
           0.0,
           0.0,
@@ -4180,9 +4324,9 @@
         ]
       ],
       "otAmount": 114.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 418.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -4388,19 +4532,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 11.52,
+      "totalDuty": 20.32,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.8,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -4422,10 +4572,10 @@
           "03-DEC-2026",
           "Thu",
           "07:58",
-          "",
+          "16:46",
           0.0,
           0.0,
-          0.0,
+          8.8,
           0.0,
           0.0,
           0.0,
@@ -4434,9 +4584,9 @@
         ]
       ],
       "otAmount": 114.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 418.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -4451,21 +4601,39 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 11.68,
+      "totalDuty": 23.56,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 11.88,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:48",
+          "out": "19:41",
+          "duty": 11.88,
+          "elapsed": 11.88,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "02-DEC-2026",
@@ -4485,10 +4653,10 @@
           "03-DEC-2026",
           "Thu",
           "07:48",
-          "",
+          "19:41",
           0.0,
           0.0,
-          0.0,
+          11.88,
           0.0,
           0.0,
           0.0,
@@ -4497,9 +4665,9 @@
         ]
       ],
       "otAmount": 114.0,
-      "holidayAmount": 0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 418.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -4514,33 +4682,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.24,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 32.06,
+      "otHours": 6.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
       "plainDaysCount": 1,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.82,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:43",
-          "out": "19:35",
-          "duty": 11.87,
-          "elapsed": 11.87,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -4561,8 +4723,8 @@
           "Wed",
           "07:43",
           "19:35",
-          11.87,
-          0.0,
+          8.87,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -4574,10 +4736,10 @@
           "03-DEC-2026",
           "Thu",
           "07:59",
-          "",
+          "16:48",
           0.0,
           0.0,
-          0.0,
+          8.82,
           0.0,
           0.0,
           0.0,
@@ -4585,10 +4747,10 @@
           "G"
         ]
       ],
-      "otAmount": 114.0,
-      "holidayAmount": 0,
+      "otAmount": 228.0,
+      "holidayAmount": 304,
       "nightAmount": 0,
-      "totalEarned": 114.0,
+      "totalEarned": 532.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -4680,33 +4842,21 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 26.19,
-      "otHours": 3.0,
+      "totalDuty": 36.39,
+      "otHours": 10.0,
       "holidayCount": 0,
-      "nightCount": 0,
+      "nightCount": 1,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "plainDaysCount": 0,
       "holidayDays": [],
-      "nightDays": [],
+      "nightDays": [
+        "02-DEC-2026"
+      ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:01",
-          "out": "22:14",
-          "duty": 14.22,
-          "elapsed": 14.22,
-          "isNight": false,
-          "expectedOt": "5.0h (04:30 - 09:30 PM)",
-          "reason": "5h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -4726,35 +4876,21 @@
           "02-DEC-2026",
           "Wed",
           "08:01",
-          "22:14",
-          14.22,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
-        ],
-        [
-          "03-DEC-2026",
-          "Thu",
           "08:26",
-          "",
+          17.4166666666667,
+          7.0,
           0.0,
           0.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
+          1,
+          "DN"
         ]
       ],
-      "otAmount": 114.0,
+      "otAmount": 380.0,
       "holidayAmount": 0,
-      "nightAmount": 0,
-      "totalEarned": 114.0,
+      "nightAmount": 300,
+      "totalEarned": 680.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -4769,19 +4905,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 16.92,
+      "totalDuty": 25.49,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.57,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -4817,10 +4959,10 @@
           "03-DEC-2026",
           "Thu",
           "07:46",
-          "",
+          "16:20",
           0.0,
           0.0,
-          0.0,
+          8.57,
           0.0,
           0.0,
           0.0,
@@ -4846,12 +4988,12 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 35.93,
+      "totalDuty": 47.96,
       "otHours": 10.0,
       "holidayCount": 1,
       "nightCount": 1,
-      "regularDaysCount": 1,
-      "plainDaysCount": 0,
+      "regularDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "02-DEC-2026",
@@ -4866,11 +5008,21 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:37",
+          "out": "19:39",
+          "duty": 12.03,
+          "elapsed": 12.03,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -4904,8 +5056,8 @@
           "03-DEC-2026",
           "Thu",
           "07:37",
-          "",
-          0.0,
+          "19:39",
+          12.03,
           0.0,
           0.0,
           0.0,
@@ -5018,19 +5170,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.04,
+      "totalDuty": 28.56,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.52,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -5066,10 +5224,10 @@
           "03-DEC-2026",
           "Thu",
           "08:05",
-          "",
+          "16:36",
           0.0,
           0.0,
-          0.0,
+          8.52,
           0.0,
           0.0,
           0.0,
@@ -5078,9 +5236,9 @@
         ]
       ],
       "otAmount": 120.0,
-      "holidayAmount": 0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 120.0,
+      "totalEarned": 420.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -5172,21 +5330,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 8.85,
+      "totalDuty": 17.72,
       "otHours": 0.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 1,
-      "plainDaysCount": 1,
+      "regularDaysCount": 2,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:40",
+          "out": "16:32",
+          "duty": 8.87,
+          "elapsed": 8.87,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -5206,8 +5374,8 @@
           "03-DEC-2026",
           "Thu",
           "07:40",
-          "",
-          0.0,
+          "16:32",
+          8.87,
           0.0,
           0.0,
           0.0,
@@ -5235,21 +5403,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 19.78,
+      "totalDuty": 28.15,
       "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:10",
+          "out": "16:32",
+          "duty": 8.37,
+          "elapsed": 8.37,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -5283,8 +5461,8 @@
           "03-DEC-2026",
           "Thu",
           "08:10",
-          "",
-          0.0,
+          "16:32",
+          8.37,
           0.0,
           0.0,
           0.0,
@@ -5312,19 +5490,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.32,
+      "totalDuty": 28.22,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.9,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -5360,10 +5544,10 @@
           "03-DEC-2026",
           "Thu",
           "07:36",
-          "",
+          "16:30",
           0.0,
           0.0,
-          0.0,
+          8.9,
           0.0,
           0.0,
           0.0,
@@ -5389,19 +5573,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 17.65,
+      "totalDuty": 26.65,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.0,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -5437,10 +5627,10 @@
           "03-DEC-2026",
           "Thu",
           "07:30",
-          "",
+          "16:30",
           0.0,
           0.0,
-          0.0,
+          9.0,
           0.0,
           0.0,
           0.0,
@@ -5466,19 +5656,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.07,
+      "totalDuty": 28.45,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.38,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -5514,10 +5710,10 @@
           "03-DEC-2026",
           "Thu",
           "08:06",
-          "",
+          "16:29",
           0.0,
           0.0,
-          0.0,
+          8.38,
           0.0,
           0.0,
           0.0,
@@ -5543,19 +5739,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.5,
+      "totalDuty": 31.18,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.68,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -5591,10 +5793,10 @@
           "03-DEC-2026",
           "Thu",
           "07:36",
-          "",
+          "16:17",
           0.0,
           0.0,
-          0.0,
+          8.68,
           0.0,
           0.0,
           0.0,
@@ -5683,19 +5885,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.5,
+      "totalDuty": 28.78,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.28,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -5731,10 +5939,10 @@
           "03-DEC-2026",
           "Thu",
           "07:58",
-          "",
+          "17:15",
           0.0,
           0.0,
-          0.0,
+          9.28,
           0.0,
           0.0,
           0.0,
@@ -5760,19 +5968,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 17.95,
+      "totalDuty": 26.85,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.9,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -5808,10 +6022,10 @@
           "03-DEC-2026",
           "Thu",
           "07:30",
-          "",
+          "16:24",
           0.0,
           0.0,
-          0.0,
+          8.9,
           0.0,
           0.0,
           0.0,
@@ -5837,13 +6051,21 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.06,
+      "totalDuty": 26.74,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 6.68,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
@@ -5878,6 +6100,20 @@
           0.0,
           0,
           "G"
+        ],
+        [
+          "03-DEC-2026",
+          "Thu",
+          "09:50",
+          "16:31",
+          0.0,
+          0.0,
+          6.68,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
         ]
       ],
       "otAmount": 0.0,
@@ -5898,21 +6134,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.64,
+      "totalDuty": 35.44,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:31",
+          "out": "19:19",
+          "duty": 11.8,
+          "elapsed": 11.8,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -5946,8 +6192,8 @@
           "03-DEC-2026",
           "Thu",
           "07:31",
-          "",
-          0.0,
+          "19:19",
+          11.8,
           0.0,
           0.0,
           0.0,
@@ -5975,33 +6221,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.43,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 35.13,
+      "otHours": 9.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 0,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.7,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:51",
-          "out": "19:33",
-          "duty": 11.7,
-          "elapsed": 11.7,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -6022,8 +6262,8 @@
           "Wed",
           "07:51",
           "19:33",
-          11.7,
-          0.0,
+          8.7,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -6035,21 +6275,21 @@
           "03-DEC-2026",
           "Thu",
           "07:57",
-          "",
+          "19:39",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.7,
+          3.0,
           0.0,
           0.0,
           0,
           "G"
         ]
       ],
-      "otAmount": 120.0,
-      "holidayAmount": 0,
+      "otAmount": 360.0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 120.0,
+      "totalEarned": 660.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -6064,33 +6304,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.35,
-      "otHours": 0.0,
-      "holidayCount": 0,
+      "totalDuty": 29.15,
+      "otHours": 3.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
       "plainDaysCount": 2,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.8,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:01",
-          "out": "19:22",
-          "duty": 11.35,
-          "elapsed": 11.35,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -6111,8 +6345,8 @@
           "Wed",
           "08:01",
           "19:22",
-          11.35,
-          0.0,
+          8.35,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -6124,10 +6358,10 @@
           "03-DEC-2026",
           "Thu",
           "08:06",
-          "",
+          "16:54",
           0.0,
           0.0,
-          0.0,
+          8.8,
           0.0,
           0.0,
           0.0,
@@ -6214,21 +6448,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 16.98,
+      "totalDuty": 25.33,
       "otHours": 0.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 2,
+      "regularDaysCount": 3,
+      "plainDaysCount": 3,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:04",
+          "out": "16:25",
+          "duty": 8.35,
+          "elapsed": 8.35,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -6262,8 +6506,8 @@
           "03-DEC-2026",
           "Thu",
           "08:04",
-          "",
-          0.0,
+          "16:25",
+          8.35,
           0.0,
           0.0,
           0.0,
@@ -6292,11 +6536,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 23.05,
-      "otHours": 3.0,
+      "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "plainDaysCount": 0,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
@@ -6304,20 +6548,8 @@
       "punchProblems": [
         "03-DEC-2026"
       ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:50",
-          "out": "19:26",
-          "duty": 11.6,
-          "elapsed": 11.6,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -6338,8 +6570,8 @@
           "Wed",
           "07:50",
           "19:26",
-          11.6,
-          0.0,
+          8.6,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -6380,19 +6612,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.35,
+      "totalDuty": 28.93,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.58,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -6428,10 +6666,10 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
+          "16:27",
           0.0,
           0.0,
-          0.0,
+          8.58,
           0.0,
           0.0,
           0.0,
@@ -6457,19 +6695,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 18.49,
+      "totalDuty": 27.06,
       "otHours": 1.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.57,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -6505,10 +6749,10 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
+          "16:26",
           0.0,
           0.0,
-          0.0,
+          8.57,
           0.0,
           0.0,
           0.0,
@@ -6534,21 +6778,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.3,
+      "totalDuty": 34.97,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:04",
+          "out": "19:44",
+          "duty": 11.67,
+          "elapsed": 11.67,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -6582,8 +6836,8 @@
           "03-DEC-2026",
           "Thu",
           "08:04",
-          "",
-          0.0,
+          "19:44",
+          11.67,
           0.0,
           0.0,
           0.0,
@@ -6611,19 +6865,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.45,
+      "totalDuty": 29.08,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.63,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -6659,10 +6919,10 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
+          "16:30",
           0.0,
           0.0,
-          0.0,
+          8.63,
           0.0,
           0.0,
           0.0,
@@ -6688,19 +6948,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 18.1,
+      "totalDuty": 25.77,
       "otHours": 2.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 7.67,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -6736,10 +7002,10 @@
           "03-DEC-2026",
           "Thu",
           "08:25",
-          "",
+          "16:05",
           0.0,
           0.0,
-          0.0,
+          7.67,
           0.0,
           0.0,
           0.0,
@@ -6765,19 +7031,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.06,
+      "totalDuty": 32.24,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.18,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -6813,10 +7085,10 @@
           "03-DEC-2026",
           "Thu",
           "08:01",
-          "",
+          "17:12",
           0.0,
           0.0,
-          0.0,
+          9.18,
           0.0,
           0.0,
           0.0,
@@ -6842,16 +7114,23 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.22,
+      "totalDuty": 29.39,
       "otHours": 3.0,
-      "holidayCount": 1,
+      "holidayCount": 2,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 1,
+      "plainDaysCount": 2,
       "holidayDays": [
         {
           "date": "01-DEC-2026",
           "doDuty": 8.67,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        },
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.17,
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
@@ -6860,9 +7139,7 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -6898,10 +7175,10 @@
           "03-DEC-2026",
           "Thu",
           "07:57",
-          "",
+          "17:07",
           0.0,
           0.0,
-          0.0,
+          9.17,
           0.0,
           0.0,
           0.0,
@@ -6927,19 +7204,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 17.9,
+      "totalDuty": 26.9,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.0,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -6975,10 +7258,10 @@
           "03-DEC-2026",
           "Thu",
           "07:30",
-          "",
+          "16:30",
           0.0,
           0.0,
-          0.0,
+          9.0,
           0.0,
           0.0,
           0.0,
@@ -7004,21 +7287,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 13.32,
+      "totalDuty": 25.12,
       "otHours": 5.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 1,
-      "plainDaysCount": 0,
+      "regularDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:38",
+          "out": "19:26",
+          "duty": 11.8,
+          "elapsed": 11.8,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "02-DEC-2026",
@@ -7038,8 +7331,8 @@
           "03-DEC-2026",
           "Thu",
           "07:38",
-          "",
-          0.0,
+          "19:26",
+          11.8,
           0.0,
           0.0,
           0.0,
@@ -7128,33 +7421,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.02,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 31.27,
+      "otHours": 6.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
       "plainDaysCount": 1,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.25,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:51",
-          "out": "19:28",
-          "duty": 11.62,
-          "elapsed": 11.62,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -7175,8 +7462,8 @@
           "Wed",
           "07:51",
           "19:28",
-          11.62,
-          0.0,
+          8.62,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -7188,10 +7475,10 @@
           "03-DEC-2026",
           "Thu",
           "08:06",
-          "",
+          "16:21",
           0.0,
           0.0,
-          0.0,
+          8.25,
           0.0,
           0.0,
           0.0,
@@ -7217,21 +7504,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.7,
+      "totalDuty": 32.42,
       "otHours": 7.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 1,
       "regularDaysCount": 1,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.72,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [
         "01-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -7253,10 +7546,10 @@
           "03-DEC-2026",
           "Thu",
           "08:03",
-          "",
+          "16:46",
           0.0,
           0.0,
-          0.0,
+          8.72,
           0.0,
           0.0,
           0.0,
@@ -7282,19 +7575,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.8,
+      "totalDuty": 28.43,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.63,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -7330,10 +7629,10 @@
           "03-DEC-2026",
           "Thu",
           "07:46",
-          "",
+          "16:24",
           0.0,
           0.0,
-          0.0,
+          8.63,
           0.0,
           0.0,
           0.0,
@@ -7359,21 +7658,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.46,
+      "totalDuty": 32.23,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:40",
+          "out": "16:26",
+          "duty": 8.77,
+          "elapsed": 8.77,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -7407,8 +7716,8 @@
           "03-DEC-2026",
           "Thu",
           "07:40",
-          "",
-          0.0,
+          "16:26",
+          8.77,
           0.0,
           0.0,
           0.0,
@@ -7436,19 +7745,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.28,
+      "totalDuty": 28.48,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.2,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -7484,10 +7799,10 @@
           "03-DEC-2026",
           "Thu",
           "08:10",
-          "",
+          "16:22",
           0.0,
           0.0,
-          0.0,
+          8.2,
           0.0,
           0.0,
           0.0,
@@ -7513,21 +7828,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.13,
+      "totalDuty": 31.88,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:40",
+          "out": "16:25",
+          "duty": 8.75,
+          "elapsed": 8.75,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -7561,8 +7886,8 @@
           "03-DEC-2026",
           "Thu",
           "07:40",
-          "",
-          0.0,
+          "16:25",
+          8.75,
           0.0,
           0.0,
           0.0,
@@ -7591,30 +7916,18 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 20.63,
-      "otHours": 0.0,
+      "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:39",
-          "out": "19:33",
-          "duty": 11.9,
-          "elapsed": 11.9,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -7635,8 +7948,8 @@
           "Wed",
           "07:39",
           "19:33",
-          11.9,
-          0.0,
+          8.9,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -7663,21 +7976,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 21.44,
+      "totalDuty": 30.76,
       "otHours": 5.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:07",
+          "out": "17:26",
+          "duty": 9.32,
+          "elapsed": 9.32,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -7711,8 +8034,8 @@
           "03-DEC-2026",
           "Thu",
           "08:07",
-          "",
-          0.0,
+          "17:26",
+          9.32,
           0.0,
           0.0,
           0.0,
@@ -7740,19 +8063,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.37,
+      "totalDuty": 28.72,
       "otHours": 4.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.35,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -7788,10 +8117,10 @@
           "03-DEC-2026",
           "Thu",
           "07:59",
-          "",
+          "16:20",
           0.0,
           0.0,
-          0.0,
+          8.35,
           0.0,
           0.0,
           0.0,
@@ -7800,9 +8129,9 @@
         ]
       ],
       "otAmount": 160.0,
-      "holidayAmount": 0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 160.0,
+      "totalEarned": 460.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -7817,19 +8146,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.8,
+      "totalDuty": 28.03,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.23,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -7865,10 +8200,10 @@
           "03-DEC-2026",
           "Thu",
           "08:09",
-          "",
+          "16:23",
           0.0,
           0.0,
-          0.0,
+          8.23,
           0.0,
           0.0,
           0.0,
@@ -7894,21 +8229,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 22.93,
+      "totalDuty": 31.25,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:06",
+          "out": "16:25",
+          "duty": 8.32,
+          "elapsed": 8.32,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -7942,8 +8287,8 @@
           "03-DEC-2026",
           "Thu",
           "08:06",
-          "",
-          0.0,
+          "16:25",
+          8.32,
           0.0,
           0.0,
           0.0,
@@ -8048,21 +8393,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.5,
+      "totalDuty": 32.33,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:40",
+          "out": "16:30",
+          "duty": 8.83,
+          "elapsed": 8.83,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -8096,8 +8451,8 @@
           "03-DEC-2026",
           "Thu",
           "07:40",
-          "",
-          0.0,
+          "16:30",
+          8.83,
           0.0,
           0.0,
           0.0,
@@ -8279,19 +8634,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.99,
+      "totalDuty": 31.54,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.55,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8327,10 +8688,10 @@
           "03-DEC-2026",
           "Thu",
           "08:02",
-          "",
+          "16:35",
           0.0,
           0.0,
-          0.0,
+          8.55,
           0.0,
           0.0,
           0.0,
@@ -8339,9 +8700,9 @@
         ]
       ],
       "otAmount": 240.0,
-      "holidayAmount": 0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 240.0,
+      "totalEarned": 540.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -8356,19 +8717,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.17,
+      "totalDuty": 31.62,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.45,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8404,10 +8771,10 @@
           "03-DEC-2026",
           "Thu",
           "08:00",
-          "",
+          "16:27",
           0.0,
           0.0,
-          0.0,
+          8.45,
           0.0,
           0.0,
           0.0,
@@ -8433,19 +8800,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.85,
+      "totalDuty": 30.1,
       "otHours": 4.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.25,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8481,10 +8854,10 @@
           "03-DEC-2026",
           "Thu",
           "08:01",
-          "",
+          "17:16",
           0.0,
           0.0,
-          0.0,
+          9.25,
           0.0,
           0.0,
           0.0,
@@ -8510,19 +8883,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.47,
+      "totalDuty": 27.89,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.42,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8558,10 +8937,10 @@
           "03-DEC-2026",
           "Thu",
           "08:10",
-          "",
+          "16:35",
           0.0,
           0.0,
-          0.0,
+          8.42,
           0.0,
           0.0,
           0.0,
@@ -8587,19 +8966,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.71,
+      "totalDuty": 28.94,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.23,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8635,10 +9020,10 @@
           "03-DEC-2026",
           "Thu",
           "08:08",
-          "",
+          "16:22",
           0.0,
           0.0,
-          0.0,
+          8.23,
           0.0,
           0.0,
           0.0,
@@ -8664,19 +9049,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 0.0,
+      "totalDuty": 8.33,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 0,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.33,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8684,10 +9075,10 @@
           "03-DEC-2026",
           "Thu",
           "08:10",
-          "",
+          "16:30",
           0.0,
           0.0,
-          0.0,
+          8.33,
           0.0,
           0.0,
           0.0,
@@ -8713,19 +9104,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.23,
+      "totalDuty": 29.2,
       "otHours": 2.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.97,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8761,10 +9158,10 @@
           "03-DEC-2026",
           "Thu",
           "07:44",
-          "",
+          "16:42",
           0.0,
           0.0,
-          0.0,
+          8.97,
           0.0,
           0.0,
           0.0,
@@ -8790,19 +9187,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 17.93,
+      "totalDuty": 26.75,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.82,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8838,10 +9241,10 @@
           "03-DEC-2026",
           "Thu",
           "07:30",
-          "",
+          "16:19",
           0.0,
           0.0,
-          0.0,
+          8.82,
           0.0,
           0.0,
           0.0,
@@ -8867,21 +9270,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.57,
+      "totalDuty": 31.95,
       "otHours": 7.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 1,
       "regularDaysCount": 1,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.38,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [
         "01-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8903,10 +9312,10 @@
           "03-DEC-2026",
           "Thu",
           "08:12",
-          "",
+          "16:35",
           0.0,
           0.0,
-          0.0,
+          8.38,
           0.0,
           0.0,
           0.0,
@@ -9009,33 +9418,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.54,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 35.26,
+      "otHours": 9.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 0,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.72,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:46",
-          "out": "19:35",
-          "duty": 11.82,
-          "elapsed": 11.82,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -9056,8 +9459,8 @@
           "Wed",
           "07:46",
           "19:35",
-          11.82,
-          0.0,
+          8.82,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -9069,11 +9472,11 @@
           "03-DEC-2026",
           "Thu",
           "07:50",
-          "",
+          "19:33",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.72,
+          3.0,
           0.0,
           0.0,
           0,
@@ -9098,33 +9501,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.59,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 32.94,
+      "otHours": 8.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 0,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.35,
+          "doExtra": 2.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:06",
-          "out": "19:19",
-          "duty": 11.22,
-          "elapsed": 11.22,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -9145,8 +9542,8 @@
           "Wed",
           "08:06",
           "19:19",
-          11.22,
-          0.0,
+          8.22,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -9158,11 +9555,11 @@
           "03-DEC-2026",
           "Thu",
           "08:03",
-          "",
+          "18:24",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.35,
+          2.0,
           0.0,
           0.0,
           0,
@@ -9187,21 +9584,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 19.99,
+      "totalDuty": 28.51,
       "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:57",
+          "out": "16:28",
+          "duty": 8.52,
+          "elapsed": 8.52,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -9235,8 +9642,8 @@
           "03-DEC-2026",
           "Thu",
           "07:57",
-          "",
-          0.0,
+          "16:28",
+          8.52,
           0.0,
           0.0,
           0.0,
@@ -9264,19 +9671,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 18.03,
+      "totalDuty": 27.01,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.98,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -9312,10 +9725,10 @@
           "03-DEC-2026",
           "Thu",
           "07:43",
-          "",
+          "16:42",
           0.0,
           0.0,
-          0.0,
+          8.98,
           0.0,
           0.0,
           0.0,
@@ -9324,9 +9737,9 @@
         ]
       ],
       "otAmount": 0.0,
-      "holidayAmount": 0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 0.0,
+      "totalEarned": 300.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -9341,19 +9754,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.85,
+      "totalDuty": 31.62,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.77,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -9389,10 +9808,10 @@
           "03-DEC-2026",
           "Thu",
           "08:08",
-          "",
+          "16:54",
           0.0,
           0.0,
-          0.0,
+          8.77,
           0.0,
           0.0,
           0.0,
@@ -9401,9 +9820,9 @@
         ]
       ],
       "otAmount": 240.0,
-      "holidayAmount": 0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 240.0,
+      "totalEarned": 540.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -9479,19 +9898,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.35,
+      "totalDuty": 29.6,
       "otHours": 4.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.25,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -9527,10 +9952,10 @@
           "03-DEC-2026",
           "Thu",
           "08:05",
-          "",
+          "17:20",
           0.0,
           0.0,
-          0.0,
+          9.25,
           0.0,
           0.0,
           0.0,
@@ -9539,9 +9964,9 @@
         ]
       ],
       "otAmount": 160.0,
-      "holidayAmount": 0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 160.0,
+      "totalEarned": 460.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -9556,21 +9981,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 21.01,
+      "totalDuty": 29.91,
       "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:31",
+          "out": "16:25",
+          "duty": 8.9,
+          "elapsed": 8.9,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -9604,8 +10039,8 @@
           "03-DEC-2026",
           "Thu",
           "07:31",
-          "",
-          0.0,
+          "16:25",
+          8.9,
           0.0,
           0.0,
           0.0,
@@ -9633,21 +10068,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 20.37,
+      "totalDuty": 28.69,
       "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:07",
+          "out": "16:26",
+          "duty": 8.32,
+          "elapsed": 8.32,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -9681,8 +10126,8 @@
           "03-DEC-2026",
           "Thu",
           "08:07",
-          "",
-          0.0,
+          "16:26",
+          8.32,
           0.0,
           0.0,
           0.0,
@@ -9710,19 +10155,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 18.02,
+      "totalDuty": 26.95,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.93,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -9758,10 +10209,10 @@
           "03-DEC-2026",
           "Thu",
           "07:36",
-          "",
+          "16:32",
           0.0,
           0.0,
-          0.0,
+          8.93,
           0.0,
           0.0,
           0.0,
@@ -9787,19 +10238,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.62,
+      "totalDuty": 28.97,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.35,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -9835,10 +10292,10 @@
           "03-DEC-2026",
           "Thu",
           "08:09",
-          "",
+          "16:30",
           0.0,
           0.0,
-          0.0,
+          8.35,
           0.0,
           0.0,
           0.0,
@@ -9864,21 +10321,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.04,
+      "totalDuty": 34.62,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:56",
+          "out": "19:31",
+          "duty": 11.58,
+          "elapsed": 11.58,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -9912,8 +10379,8 @@
           "03-DEC-2026",
           "Thu",
           "07:56",
-          "",
-          0.0,
+          "19:31",
+          11.58,
           0.0,
           0.0,
           0.0,
@@ -9941,19 +10408,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 21.98,
+      "totalDuty": 30.48,
       "otHours": 4.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.5,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -9989,10 +10462,10 @@
           "03-DEC-2026",
           "Thu",
           "08:00",
-          "",
+          "16:30",
           0.0,
           0.0,
-          0.0,
+          8.5,
           0.0,
           0.0,
           0.0,
@@ -10018,19 +10491,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.73,
+      "totalDuty": 28.1,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.37,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -10066,10 +10545,10 @@
           "03-DEC-2026",
           "Thu",
           "07:57",
-          "",
+          "16:19",
           0.0,
           0.0,
-          0.0,
+          8.37,
           0.0,
           0.0,
           0.0,
@@ -10095,12 +10574,12 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 40.97,
+      "totalDuty": 32.68,
       "otHours": 7.0,
       "holidayCount": 2,
       "nightCount": 1,
       "regularDaysCount": 0,
-      "plainDaysCount": 0,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "01-DEC-2026",
@@ -10111,7 +10590,7 @@
         },
         {
           "date": "03-DEC-2026",
-          "doDuty": 16.9833333333333,
+          "doDuty": 8.7,
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
@@ -10120,22 +10599,9 @@
       "nightDays": [
         "01-DEC-2026"
       ],
-      "nightSuspects": [
-        {
-          "date": "03-DEC-2026",
-          "day": "Thu",
-          "in": "07:46",
-          "out": "",
-          "duty": 16.98,
-          "elapsed": 0.0,
-          "shift": "G",
-          "reason": "Very long duty (17.0h) but Night is not marked YES in Empress"
-        }
-      ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -10157,10 +10623,10 @@
           "03-DEC-2026",
           "Thu",
           "07:46",
-          "",
+          "16:28",
           0.0,
           0.0,
-          16.9833333333333,
+          8.7,
           0.0,
           0.0,
           0.0,
@@ -10186,12 +10652,12 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 40.47,
+      "totalDuty": 33.8,
       "otHours": 7.0,
       "holidayCount": 2,
       "nightCount": 1,
       "regularDaysCount": 0,
-      "plainDaysCount": 0,
+      "plainDaysCount": 1,
       "holidayDays": [
         {
           "date": "01-DEC-2026",
@@ -10202,7 +10668,7 @@
         },
         {
           "date": "03-DEC-2026",
-          "doDuty": 16.7333333333333,
+          "doDuty": 10.07,
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
@@ -10211,24 +10677,23 @@
       "nightDays": [
         "01-DEC-2026"
       ],
-      "nightSuspects": [
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
+      "requisitionProblems": [
         {
           "date": "03-DEC-2026",
           "day": "Thu",
           "in": "08:01",
-          "out": "",
-          "duty": 16.73,
-          "elapsed": 0.0,
-          "shift": "G",
-          "reason": "Very long duty (16.7h) but Night is not marked YES in Empress"
+          "out": "18:05",
+          "duty": 10.07,
+          "elapsed": 10.07,
+          "isNight": false,
+          "expectedOt": "1.6h Extended OT",
+          "reason": "Day OT Missing"
         }
       ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -10248,10 +10713,10 @@
           "03-DEC-2026",
           "Thu",
           "08:01",
-          "",
+          "18:05",
           0.0,
           0.0,
-          16.7333333333333,
+          10.07,
           0.0,
           0.0,
           0.0,
@@ -10277,19 +10742,26 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 11.83,
+      "totalDuty": 20.58,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.75,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
-        "02-DEC-2026",
-        "03-DEC-2026"
+        "02-DEC-2026"
       ],
       "requisitionProblems": [
         {
@@ -10338,10 +10810,10 @@
           "03-DEC-2026",
           "Thu",
           "08:01",
-          "",
+          "16:46",
           0.0,
           0.0,
-          0.0,
+          8.75,
           0.0,
           0.0,
           0.0,
@@ -10367,19 +10839,19 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 11.57,
-      "otHours": 3.0,
+      "totalDuty": 43.9,
+      "otHours": 10.0,
       "holidayCount": 0,
-      "nightCount": 0,
-      "regularDaysCount": 1,
+      "nightCount": 1,
+      "regularDaysCount": 2,
       "plainDaysCount": 0,
       "holidayDays": [],
-      "nightDays": [],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [
+      "nightDays": [
         "02-DEC-2026"
       ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -10401,15 +10873,15 @@
           "02-DEC-2026",
           "Wed",
           "07:50",
-          "",
+          "16:10",
+          25.3333333333333,
+          7.0,
           0.0,
           0.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
+          1,
+          "DN"
         ]
       ],
       "otAmount": 0.0,
@@ -10430,21 +10902,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 24.73,
-      "otHours": 7.0,
-      "holidayCount": 0,
+      "totalDuty": 36.48,
+      "otHours": 10.0,
+      "holidayCount": 1,
       "nightCount": 1,
       "regularDaysCount": 1,
       "plainDaysCount": 0,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.75,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [
         "01-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -10466,11 +10944,11 @@
           "03-DEC-2026",
           "Thu",
           "08:00",
-          "",
+          "19:45",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.75,
+          3.0,
           0.0,
           0.0,
           0,
@@ -10495,19 +10973,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.19,
+      "totalDuty": 27.76,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.57,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [
         {
           "date": "01-DEC-2026",
@@ -10555,10 +11039,10 @@
           "03-DEC-2026",
           "Thu",
           "08:08",
-          "",
+          "16:42",
           0.0,
           0.0,
-          0.0,
+          8.57,
           0.0,
           0.0,
           0.0,
@@ -10584,21 +11068,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 24.04,
+      "totalDuty": 35.96,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:31",
+          "out": "19:26",
+          "duty": 11.92,
+          "elapsed": 11.92,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -10632,8 +11126,8 @@
           "03-DEC-2026",
           "Thu",
           "07:31",
-          "",
-          0.0,
+          "19:26",
+          11.92,
           0.0,
           0.0,
           0.0,
@@ -10661,19 +11155,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.85,
+      "totalDuty": 28.23,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.38,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -10709,10 +11209,10 @@
           "03-DEC-2026",
           "Thu",
           "08:10",
-          "",
+          "16:33",
           0.0,
           0.0,
-          0.0,
+          8.38,
           0.0,
           0.0,
           0.0,
@@ -10738,19 +11238,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.95,
+      "totalDuty": 28.62,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.67,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -10786,10 +11292,10 @@
           "03-DEC-2026",
           "Thu",
           "07:46",
-          "",
+          "16:26",
           0.0,
           0.0,
-          0.0,
+          8.67,
           0.0,
           0.0,
           0.0,
@@ -10815,19 +11321,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.03,
+      "totalDuty": 32.23,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.2,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -10863,10 +11375,10 @@
           "03-DEC-2026",
           "Thu",
           "07:55",
-          "",
+          "17:07",
           0.0,
           0.0,
-          0.0,
+          9.2,
           0.0,
           0.0,
           0.0,
@@ -10892,19 +11404,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.96,
+      "totalDuty": 28.89,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.93,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -10940,10 +11458,10 @@
           "03-DEC-2026",
           "Thu",
           "08:03",
-          "",
+          "16:59",
           0.0,
           0.0,
-          0.0,
+          8.93,
           0.0,
           0.0,
           0.0,
@@ -10952,9 +11470,9 @@
         ]
       ],
       "otAmount": 120.0,
-      "holidayAmount": 0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 120.0,
+      "totalEarned": 420.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -10969,19 +11487,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.7,
+      "totalDuty": 31.37,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.67,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -11017,10 +11541,10 @@
           "03-DEC-2026",
           "Thu",
           "07:53",
-          "",
+          "16:33",
           0.0,
           0.0,
-          0.0,
+          8.67,
           0.0,
           0.0,
           0.0,
@@ -11046,21 +11570,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 22.8,
+      "totalDuty": 34.25,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:52",
+          "out": "19:19",
+          "duty": 11.45,
+          "elapsed": 11.45,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -11094,8 +11628,8 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
-          0.0,
+          "19:19",
+          11.45,
           0.0,
           0.0,
           0.0,
@@ -11123,19 +11657,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 17.9,
+      "totalDuty": 26.33,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.43,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -11171,10 +11711,10 @@
           "03-DEC-2026",
           "Thu",
           "08:02",
-          "",
+          "16:28",
           0.0,
           0.0,
-          0.0,
+          8.43,
           0.0,
           0.0,
           0.0,
@@ -11200,33 +11740,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.12,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 34.84,
+      "otHours": 9.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 0,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.72,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:01",
-          "out": "19:35",
-          "duty": 11.57,
-          "elapsed": 11.57,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -11247,8 +11781,8 @@
           "Wed",
           "08:01",
           "19:35",
-          11.57,
-          0.0,
+          8.57,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -11260,11 +11794,11 @@
           "03-DEC-2026",
           "Thu",
           "08:00",
-          "",
+          "19:43",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.72,
+          3.0,
           0.0,
           0.0,
           0,
@@ -11289,19 +11823,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.96,
+      "totalDuty": 28.69,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.73,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -11337,10 +11877,10 @@
           "03-DEC-2026",
           "Thu",
           "07:40",
-          "",
+          "16:24",
           0.0,
           0.0,
-          0.0,
+          8.73,
           0.0,
           0.0,
           0.0,
@@ -11366,19 +11906,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 17.62,
+      "totalDuty": 26.1,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.48,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -11414,10 +11960,10 @@
           "03-DEC-2026",
           "Thu",
           "07:53",
-          "",
+          "16:22",
           0.0,
           0.0,
-          0.0,
+          8.48,
           0.0,
           0.0,
           0.0,
@@ -11443,21 +11989,39 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 21.35,
+      "totalDuty": 31.4,
       "otHours": 4.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 10.05,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:03",
+          "out": "18:06",
+          "duty": 10.05,
+          "elapsed": 10.05,
+          "isNight": false,
+          "expectedOt": "1.6h Extended OT",
+          "reason": "Day OT Missing"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -11491,10 +12055,10 @@
           "03-DEC-2026",
           "Thu",
           "08:03",
-          "",
+          "18:06",
           0.0,
           0.0,
-          0.0,
+          10.05,
           0.0,
           0.0,
           0.0,
@@ -11520,21 +12084,39 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.72,
+      "totalDuty": 30.84,
       "otHours": 4.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 10.12,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:00",
+          "out": "18:07",
+          "duty": 10.12,
+          "elapsed": 10.12,
+          "isNight": false,
+          "expectedOt": "1.6h Extended OT",
+          "reason": "Day OT Missing"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -11568,10 +12150,10 @@
           "03-DEC-2026",
           "Thu",
           "08:00",
-          "",
+          "18:07",
           0.0,
           0.0,
-          0.0,
+          10.12,
           0.0,
           0.0,
           0.0,
@@ -11597,21 +12179,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 18.37,
+      "totalDuty": 26.39,
       "otHours": 2.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:08",
+          "out": "16:09",
+          "duty": 8.02,
+          "elapsed": 8.02,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -11645,8 +12237,8 @@
           "03-DEC-2026",
           "Thu",
           "08:08",
-          "",
-          0.0,
+          "16:09",
+          8.02,
           0.0,
           0.0,
           0.0,
@@ -11674,33 +12266,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 25.95,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 37.52,
+      "otHours": 9.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 0,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.57,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:03",
-          "out": "20:24",
-          "duty": 12.35,
-          "elapsed": 12.35,
-          "isNight": false,
-          "expectedOt": "5.0h (04:30 - 09:30 PM)",
-          "reason": "5h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -11721,8 +12307,8 @@
           "Wed",
           "08:03",
           "20:24",
-          12.35,
-          0.0,
+          9.35,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -11734,11 +12320,11 @@
           "03-DEC-2026",
           "Thu",
           "08:09",
-          "",
+          "19:43",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.57,
+          3.0,
           0.0,
           0.0,
           0,
@@ -11763,21 +12349,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 21.02,
+      "totalDuty": 29.9,
       "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:30",
+          "out": "16:23",
+          "duty": 8.88,
+          "elapsed": 8.88,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -11811,8 +12407,8 @@
           "03-DEC-2026",
           "Thu",
           "07:30",
-          "",
-          0.0,
+          "16:23",
+          8.88,
           0.0,
           0.0,
           0.0,
@@ -11840,21 +12436,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 17.95,
+      "totalDuty": 27.53,
       "otHours": 0.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 2,
+      "regularDaysCount": 3,
+      "plainDaysCount": 3,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:52",
+          "out": "17:27",
+          "duty": 9.58,
+          "elapsed": 9.58,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -11888,8 +12494,8 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
-          0.0,
+          "17:27",
+          9.58,
           0.0,
           0.0,
           0.0,
@@ -11994,33 +12600,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.85,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 31.37,
+      "otHours": 6.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
       "plainDaysCount": 1,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.52,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:05",
-          "out": "19:32",
-          "duty": 11.45,
-          "elapsed": 11.45,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -12041,8 +12641,8 @@
           "Wed",
           "08:05",
           "19:32",
-          11.45,
-          0.0,
+          8.45,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -12054,10 +12654,10 @@
           "03-DEC-2026",
           "Thu",
           "08:03",
-          "",
+          "16:34",
           0.0,
           0.0,
-          0.0,
+          8.52,
           0.0,
           0.0,
           0.0,
@@ -12083,23 +12683,33 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 24.27,
+      "totalDuty": 36.0,
       "otHours": 7.0,
       "holidayCount": 0,
       "nightCount": 1,
-      "regularDaysCount": 1,
-      "plainDaysCount": 0,
+      "regularDaysCount": 2,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [
         "01-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:42",
+          "out": "19:26",
+          "duty": 11.73,
+          "elapsed": 11.73,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -12119,8 +12729,8 @@
           "03-DEC-2026",
           "Thu",
           "07:42",
-          "",
-          0.0,
+          "19:26",
+          11.73,
           0.0,
           0.0,
           0.0,
@@ -12148,19 +12758,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.06,
+      "totalDuty": 32.41,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.35,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -12196,10 +12812,10 @@
           "03-DEC-2026",
           "Thu",
           "07:53",
-          "",
+          "17:14",
           0.0,
           0.0,
-          0.0,
+          9.35,
           0.0,
           0.0,
           0.0,
@@ -12225,19 +12841,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.1,
+      "totalDuty": 32.32,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.22,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -12273,10 +12895,10 @@
           "03-DEC-2026",
           "Thu",
           "08:01",
-          "",
+          "17:14",
           0.0,
           0.0,
-          0.0,
+          9.22,
           0.0,
           0.0,
           0.0,
@@ -12302,19 +12924,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 22.87,
+      "totalDuty": 31.19,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.32,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [
         {
           "date": "01-DEC-2026",
@@ -12362,10 +12990,10 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
+          "16:11",
           0.0,
           0.0,
-          0.0,
+          8.32,
           0.0,
           0.0,
           0.0,
@@ -12391,19 +13019,17 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 20.98,
+      "totalDuty": 29.65,
       "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [
         {
           "date": "02-DEC-2026",
@@ -12415,9 +13041,20 @@
           "isNight": false,
           "expectedOt": "1.2h Extended OT",
           "reason": "Day OT Missing"
+        },
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "08:01",
+          "out": "16:41",
+          "duty": 8.67,
+          "elapsed": 8.67,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
         }
       ],
-      "requisitionProblemCount": 1,
+      "requisitionProblemCount": 2,
       "daily": [
         [
           "01-DEC-2026",
@@ -12451,8 +13088,8 @@
           "03-DEC-2026",
           "Thu",
           "08:01",
-          "",
-          0.0,
+          "16:41",
+          8.67,
           0.0,
           0.0,
           0.0,
@@ -12480,31 +13117,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 19.8,
-      "otHours": 0.0,
-      "holidayCount": 0,
+      "totalDuty": 26.68,
+      "otHours": 3.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
       "plainDaysCount": 2,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 6.88,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "08:16",
-          "out": "19:27",
-          "duty": 11.18,
-          "elapsed": 11.18,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -12525,9 +13158,23 @@
           "Wed",
           "08:16",
           "19:27",
-          11.18,
+          8.18,
+          3.0,
           0.0,
           0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
+        [
+          "03-DEC-2026",
+          "Thu",
+          "09:37",
+          "16:30",
+          0.0,
+          0.0,
+          6.88,
           0.0,
           0.0,
           0.0,
@@ -12553,33 +13200,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.23,
-      "otHours": 0.0,
-      "holidayCount": 0,
+      "totalDuty": 28.71,
+      "otHours": 3.0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
       "plainDaysCount": 2,
-      "holidayDays": [],
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.48,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:54",
-          "out": "19:35",
-          "duty": 11.68,
-          "elapsed": 11.68,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "punchProblems": [],
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -12600,8 +13241,8 @@
           "Wed",
           "07:54",
           "19:35",
-          11.68,
-          0.0,
+          8.68,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -12613,10 +13254,10 @@
           "03-DEC-2026",
           "Thu",
           "07:59",
-          "",
+          "16:28",
           0.0,
           0.0,
-          0.0,
+          8.48,
           0.0,
           0.0,
           0.0,
@@ -12642,42 +13283,27 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 25.95,
-      "otHours": 3.0,
-      "holidayCount": 0,
+      "totalDuty": 35.03,
+      "otHours": 6.0,
+      "holidayCount": 1,
       "nightCount": 0,
-      "regularDaysCount": 3,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "regularDaysCount": 2,
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 9.13,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "02-DEC-2026",
-          "day": "Wed",
-          "in": "07:57",
-          "out": "22:03",
-          "duty": 14.1,
-          "elapsed": 14.1,
-          "isNight": false,
-          "expectedOt": "5.0h (04:30 - 09:30 PM)",
-          "reason": "5h Evening OT Missing"
-        },
-        {
-          "date": "03-DEC-2026",
-          "day": "Thu",
-          "in": "07:35",
-          "out": "07:38",
-          "duty": 0.05,
-          "elapsed": 0.05,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 2,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -12698,8 +13324,8 @@
           "Wed",
           "07:57",
           "22:03",
-          14.1,
-          0.0,
+          11.1,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -12711,10 +13337,10 @@
           "03-DEC-2026",
           "Thu",
           "07:35",
-          "07:38",
-          0.05,
+          "16:43",
           0.0,
           0.0,
+          9.13,
           0.0,
           0.0,
           0.0,
@@ -12740,19 +13366,26 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 8.78,
+      "totalDuty": 17.45,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.67,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
-        "01-DEC-2026",
-        "03-DEC-2026"
+        "01-DEC-2026"
       ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
@@ -12789,10 +13422,10 @@
           "03-DEC-2026",
           "Thu",
           "07:51",
-          "",
+          "16:31",
           0.0,
           0.0,
-          0.0,
+          8.67,
           0.0,
           0.0,
           0.0,
@@ -12818,19 +13451,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 17.5,
+      "totalDuty": 23.55,
       "otHours": 0.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 2,
+      "regularDaysCount": 3,
+      "plainDaysCount": 3,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "10:20",
+          "out": "16:23",
+          "duty": 6.05,
+          "elapsed": 6.05,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
+      ],
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -12859,6 +13504,20 @@
           0.0,
           0,
           "G"
+        ],
+        [
+          "03-DEC-2026",
+          "Thu",
+          "10:20",
+          "16:23",
+          6.05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
         ]
       ],
       "otAmount": 0.0,
@@ -12879,21 +13538,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 14.4,
+      "totalDuty": 25.85,
       "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:59",
+          "out": "19:26",
+          "duty": 11.45,
+          "elapsed": 11.45,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -12927,8 +13596,8 @@
           "03-DEC-2026",
           "Thu",
           "07:59",
-          "",
-          0.0,
+          "19:26",
+          11.45,
           0.0,
           0.0,
           0.0,
@@ -12956,21 +13625,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 23.83,
+      "totalDuty": 35.86,
       "otHours": 6.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 0,
+      "regularDaysCount": 3,
+      "plainDaysCount": 1,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:38",
+          "out": "19:40",
+          "duty": 12.03,
+          "elapsed": 12.03,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -13004,8 +13683,8 @@
           "03-DEC-2026",
           "Thu",
           "07:38",
-          "",
-          0.0,
+          "19:40",
+          12.03,
           0.0,
           0.0,
           0.0,
@@ -13033,19 +13712,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.11,
+      "totalDuty": 31.76,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.65,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -13081,10 +13766,10 @@
           "03-DEC-2026",
           "Thu",
           "07:55",
-          "",
+          "16:34",
           0.0,
           0.0,
-          0.0,
+          8.65,
           0.0,
           0.0,
           0.0,
@@ -13093,9 +13778,9 @@
         ]
       ],
       "otAmount": 270.0,
-      "holidayAmount": 0,
+      "holidayAmount": 350,
       "nightAmount": 0,
-      "totalEarned": 270.0,
+      "totalEarned": 620.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -13110,19 +13795,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.49,
+      "totalDuty": 29.14,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.65,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -13158,10 +13849,10 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
+          "16:31",
           0.0,
           0.0,
-          0.0,
+          8.65,
           0.0,
           0.0,
           0.0,
@@ -13187,19 +13878,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 20.1,
+      "totalDuty": 28.75,
       "otHours": 3.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.65,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -13235,10 +13932,10 @@
           "03-DEC-2026",
           "Thu",
           "07:52",
-          "",
+          "16:31",
           0.0,
           0.0,
-          0.0,
+          8.65,
           0.0,
           0.0,
           0.0,
@@ -13264,19 +13961,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 8.72,
+      "totalDuty": 16.94,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 1,
-      "plainDaysCount": 1,
-      "holidayDays": [],
+      "plainDaysCount": 2,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.22,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -13298,10 +14001,10 @@
           "03-DEC-2026",
           "Thu",
           "08:09",
-          "",
+          "16:22",
           0.0,
           0.0,
-          0.0,
+          8.22,
           0.0,
           0.0,
           0.0,
@@ -13327,19 +14030,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 17.64,
+      "totalDuty": 25.97,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.33,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -13375,10 +14084,10 @@
           "03-DEC-2026",
           "Thu",
           "08:06",
-          "",
+          "16:26",
           0.0,
           0.0,
-          0.0,
+          8.33,
           0.0,
           0.0,
           0.0,
@@ -13387,9 +14096,9 @@
         ]
       ],
       "otAmount": 0.0,
-      "holidayAmount": 0,
+      "holidayAmount": 300,
       "nightAmount": 0,
-      "totalEarned": 0.0,
+      "totalEarned": 300.0,
       "fileName": "qa_rppf.xlsx"
     },
     {
@@ -13404,21 +14113,31 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 21.12,
+      "totalDuty": 30.05,
       "otHours": 3.0,
       "holidayCount": 0,
       "nightCount": 0,
-      "regularDaysCount": 2,
-      "plainDaysCount": 1,
+      "regularDaysCount": 3,
+      "plainDaysCount": 2,
       "holidayDays": [],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "03-DEC-2026",
+          "day": "Thu",
+          "in": "07:35",
+          "out": "16:31",
+          "duty": 8.93,
+          "elapsed": 8.93,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
       ],
-      "requisitionProblems": [],
-      "requisitionProblemCount": 0,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -13452,8 +14171,8 @@
           "03-DEC-2026",
           "Thu",
           "07:35",
-          "",
-          0.0,
+          "16:31",
+          8.93,
           0.0,
           0.0,
           0.0,
@@ -13481,19 +14200,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 17.38,
+      "totalDuty": 25.93,
       "otHours": 0.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 2,
-      "holidayDays": [],
+      "plainDaysCount": 3,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.55,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -13529,10 +14254,10 @@
           "03-DEC-2026",
           "Thu",
           "07:58",
-          "",
+          "16:31",
           0.0,
           0.0,
-          0.0,
+          8.55,
           0.0,
           0.0,
           0.0,
@@ -13558,19 +14283,25 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 23.43,
+      "totalDuty": 32.36,
       "otHours": 6.0,
-      "holidayCount": 0,
+      "holidayCount": 1,
       "nightCount": 0,
       "regularDaysCount": 2,
-      "plainDaysCount": 0,
-      "holidayDays": [],
+      "plainDaysCount": 1,
+      "holidayDays": [
+        {
+          "date": "03-DEC-2026",
+          "doDuty": 8.93,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        }
+      ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "03-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -13606,10 +14337,10 @@
           "03-DEC-2026",
           "Thu",
           "07:31",
-          "",
+          "16:27",
           0.0,
           0.0,
-          0.0,
+          8.93,
           0.0,
           0.0,
           0.0,
