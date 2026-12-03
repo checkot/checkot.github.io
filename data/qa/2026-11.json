@@ -2,7 +2,7 @@
   "department": "QA",
   "departmentName": "Quality Assurance",
   "month": "2026-11",
-  "updatedAt": "2026-12-01T22:18:08.878217Z",
+  "updatedAt": "2026-12-03T03:30:58.811639Z",
   "employees": [
     {
       "valid": true,
@@ -8839,9 +8839,9 @@
       "listed": false,
       "totalDuty": 342.47,
       "otHours": 78.0,
-      "holidayCount": 10,
+      "holidayCount": 11,
       "nightCount": 5,
-      "regularDaysCount": 16,
+      "regularDaysCount": 15,
       "plainDaysCount": 8,
       "holidayDays": [
         {
@@ -8862,6 +8862,13 @@
           "date": "05-NOV-2026",
           "doDuty": 8.55,
           "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        },
+        {
+          "date": "07-NOV-2026",
+          "doDuty": 16.75,
+          "doExtra": 7.0,
           "holDuty": 0.0,
           "holExtra": 0.0
         },
@@ -8925,20 +8932,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "07-NOV-2026",
-          "day": "Sat",
-          "in": "08:05",
-          "out": "07:50",
-          "duty": 16.75,
-          "elapsed": 23.75,
-          "isNight": true,
-          "expectedOt": "Govt Holiday Requisition Missing",
-          "reason": "Worked on Govt Holiday, but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-NOV-2026",
@@ -9015,10 +9010,10 @@
           "Sat",
           "08:05",
           "07:50",
+          0.0,
+          0.0,
           16.75,
           7.0,
-          0.0,
-          0.0,
           0.0,
           0.0,
           1,
@@ -9306,9 +9301,9 @@
         ]
       ],
       "otAmount": 2964.0,
-      "holidayAmount": 3040,
+      "holidayAmount": 3344,
       "nightAmount": 1500,
-      "totalEarned": 7504.0,
+      "totalEarned": 7808.0,
       "fileName": "qa_rppf_2026-11.xlsx"
     },
     {
@@ -14352,11 +14347,11 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 307.94,
-      "otHours": 62.0,
-      "holidayCount": 10,
+      "totalDuty": 319.84,
+      "otHours": 65.0,
+      "holidayCount": 12,
       "nightCount": 5,
-      "regularDaysCount": 14,
+      "regularDaysCount": 13,
       "plainDaysCount": 10,
       "holidayDays": [
         {
@@ -14377,6 +14372,13 @@
           "date": "06-NOV-2026",
           "doDuty": 8.65,
           "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        },
+        {
+          "date": "07-NOV-2026",
+          "doDuty": 16.6,
+          "doExtra": 7.0,
           "holDuty": 0.0,
           "holExtra": 0.0
         },
@@ -14428,6 +14430,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "30-NOV-2026",
+          "doDuty": 8.95,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -14440,20 +14449,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "07-NOV-2026",
-          "day": "Sat",
-          "in": "08:03",
-          "out": "07:39",
-          "duty": 16.6,
-          "elapsed": 23.6,
-          "isNight": true,
-          "expectedOt": "Govt Holiday Requisition Missing",
-          "reason": "Worked on Govt Holiday, but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-NOV-2026",
@@ -14544,10 +14541,10 @@
           "Sat",
           "08:03",
           "07:39",
+          0.0,
+          0.0,
           16.6,
           7.0,
-          0.0,
-          0.0,
           0.0,
           0.0,
           1,
@@ -14781,8 +14778,8 @@
           "29-NOV-2026",
           "Sun",
           "08:05",
-          "07:37",
-          16.5333333333333,
+          "07:34",
+          16.4833333333333,
           7.0,
           0.0,
           0.0,
@@ -14790,12 +14787,26 @@
           0.0,
           1,
           "DN"
+        ],
+        [
+          "30-NOV-2026",
+          "Mon",
+          "07:37",
+          "19:34",
+          0.0,
+          0.0,
+          8.95,
+          3.0,
+          0.0,
+          0.0,
+          0,
+          "G"
         ]
       ],
-      "otAmount": 2356.0,
-      "holidayAmount": 3040,
+      "otAmount": 2470.0,
+      "holidayAmount": 3648,
       "nightAmount": 1500,
-      "totalEarned": 6896.0,
+      "totalEarned": 7618.0,
       "fileName": "qa_rppf_2026-11.xlsx"
     },
     {
@@ -19259,9 +19270,9 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 308.48,
-      "otHours": 57.0,
-      "holidayCount": 9,
+      "totalDuty": 320.25,
+      "otHours": 60.0,
+      "holidayCount": 10,
       "nightCount": 6,
       "regularDaysCount": 14,
       "plainDaysCount": 12,
@@ -19326,6 +19337,13 @@
           "date": "26-NOV-2026",
           "doDuty": 8.63,
           "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        },
+        {
+          "date": "30-NOV-2026",
+          "doDuty": 8.82,
+          "doExtra": 3.0,
           "holDuty": 0.0,
           "holExtra": 0.0
         }
@@ -19668,8 +19686,8 @@
           "29-NOV-2026",
           "Sun",
           "07:52",
-          "07:45",
-          16.8833333333333,
+          "07:42",
+          16.8333333333333,
           7.0,
           0.0,
           0.0,
@@ -19677,12 +19695,26 @@
           0.0,
           1,
           "DN"
+        ],
+        [
+          "30-NOV-2026",
+          "Mon",
+          "07:45",
+          "19:34",
+          0.0,
+          0.0,
+          8.82,
+          3.0,
+          0.0,
+          0.0,
+          0,
+          "G"
         ]
       ],
-      "otAmount": 2166.0,
-      "holidayAmount": 2736,
+      "otAmount": 2280.0,
+      "holidayAmount": 3040,
       "nightAmount": 1800,
-      "totalEarned": 6702.0,
+      "totalEarned": 7120.0,
       "fileName": "qa_rppf_2026-11.xlsx"
     },
     {
@@ -26172,9 +26204,9 @@
       "listed": false,
       "totalDuty": 329.69,
       "otHours": 81.0,
-      "holidayCount": 11,
+      "holidayCount": 12,
       "nightCount": 6,
-      "regularDaysCount": 12,
+      "regularDaysCount": 11,
       "plainDaysCount": 4,
       "holidayDays": [
         {
@@ -26195,6 +26227,13 @@
           "date": "05-NOV-2026",
           "doDuty": 8.98,
           "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        },
+        {
+          "date": "07-NOV-2026",
+          "doDuty": 16.8,
+          "doExtra": 7.0,
           "holDuty": 0.0,
           "holExtra": 0.0
         },
@@ -26266,20 +26305,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "07-NOV-2026",
-          "day": "Sat",
-          "in": "07:50",
-          "out": "07:38",
-          "duty": 16.8,
-          "elapsed": 23.8,
-          "isNight": true,
-          "expectedOt": "Govt Holiday Requisition Missing",
-          "reason": "Worked on Govt Holiday, but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-NOV-2026",
@@ -26356,10 +26383,10 @@
           "Sat",
           "07:50",
           "07:38",
+          0.0,
+          0.0,
           16.8,
           7.0,
-          0.0,
-          0.0,
           0.0,
           0.0,
           1,
@@ -26605,9 +26632,9 @@
         ]
       ],
       "otAmount": 3078.0,
-      "holidayAmount": 3344,
+      "holidayAmount": 3648,
       "nightAmount": 1800,
-      "totalEarned": 8222.0,
+      "totalEarned": 8526.0,
       "fileName": "qa_rppf_2026-11.xlsx"
     },
     {
@@ -49202,11 +49229,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 247.02,
-      "otHours": 34.0,
+      "otHours": 37.0,
       "holidayCount": 3,
       "nightCount": 0,
       "regularDaysCount": 21,
-      "plainDaysCount": 12,
+      "plainDaysCount": 11,
       "holidayDays": [
         {
           "date": "06-NOV-2026",
@@ -49234,20 +49261,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "24-NOV-2026",
-          "day": "Tue",
-          "in": "07:45",
-          "out": "19:42",
-          "duty": 11.95,
-          "elapsed": 11.95,
-          "isNight": false,
-          "expectedOt": "3.0h (04:30 - 07:30 PM)",
-          "reason": "3h Evening OT Missing"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-NOV-2026",
@@ -49506,8 +49521,8 @@
           "Tue",
           "07:45",
           "19:42",
-          11.95,
-          0.0,
+          8.95,
+          3.0,
           0.0,
           0.0,
           0.0,
@@ -49983,14 +49998,21 @@
       "listed": true,
       "totalDuty": 230.26,
       "otHours": 38.0,
-      "holidayCount": 1,
+      "holidayCount": 2,
       "nightCount": 1,
-      "regularDaysCount": 21,
+      "regularDaysCount": 20,
       "plainDaysCount": 9,
       "holidayDays": [
         {
           "date": "22-NOV-2026",
           "doDuty": 8.78,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
+        },
+        {
+          "date": "26-NOV-2026",
+          "doDuty": 8.43,
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
@@ -50002,20 +50024,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "26-NOV-2026",
-          "day": "Thu",
-          "in": "07:52",
-          "out": "16:18",
-          "duty": 8.43,
-          "elapsed": 8.43,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-NOV-2026",
@@ -50274,9 +50284,9 @@
           "Thu",
           "07:52",
           "16:18",
+          0.0,
+          0.0,
           8.43,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
