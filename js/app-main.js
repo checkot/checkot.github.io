@@ -3245,7 +3245,6 @@ maxDutyEl.textContent = `${maxDuty.toFixed(1)} hr`;
 avgOtEl.textContent = `${avgOt.toFixed(1)} hr`;
 maxEarnedEl.textContent = `৳ ${Math.round(maxEarned)}`;
 if (punchKpiEl) punchKpiEl.textContent = hasPunch ? 'View list' : 'None';
-try { updateRankHubCards(filteredList); } catch (e) {}
 }
 function renderPunchIssueList(punchList) {
 const box = document.getElementById('lbTopPunch');
@@ -3986,6 +3985,9 @@ body.style.opacity = '1';
 }
 function selectIccArea(areaVal) {
 const areaSel = document.getElementById('areaFilter');
+document.querySelectorAll('.icc-area-btn').forEach(btn => {
+btn.classList.toggle('active', btn.getAttribute('data-icc-area') === areaVal);
+});
 if (areaSel) {
 if (![...areaSel.options].some(o => o.value === areaVal)) {
 const opt = document.createElement('option');
@@ -3995,11 +3997,9 @@ areaSel.appendChild(opt);
 }
 areaSel.value = areaVal;
 onAreaFilterChange();
-}
-document.querySelectorAll('.icc-area-btn').forEach(btn => {
-btn.classList.toggle('active', btn.getAttribute('data-icc-area') === areaVal);
-});
+} else if (typeof iccDrillOpen !== 'undefined' && iccDrillOpen) {
 renderIccDrillList();
+}
 }
 /* function openRankDrillDown_1 moved to js/pages/leaderboard.js */
 
@@ -4007,73 +4007,31 @@ renderIccDrillList();
 
 function getCriterionListFromSource(f, crit) {
 if (!f) return [];
-if (crit === 'duty') {
-if (!f.sortedByDuty || !f.sortedByDuty.length) {
-const base = f._rawFiltered || f.allEmployees || [];
-ensureEmpAvgStats(base);
-f.sortedByDuty = [...base].sort((a,b) => ((b.adjustedDuty ?? b.totalDuty) - (a.adjustedDuty ?? a.totalDuty)) || (b.totalDuty - a.totalDuty));
-}
-return f.sortedByDuty || [];
-}
-if (crit === 'ot') return f.sortedByOT || [];
-if (crit === 'earned') return f.sortedByEarned || [];
-if (crit === 'plain') return f.sortedByPlain || [];
-if (crit === 'lessDuty') return f.sortedByLessDuty || [];
-if (crit === 'lessOt') return f.sortedByLessOT || [];
-if (crit === 'avgDuty') {
-if (!f.sortedByAvgDuty || !f.sortedByAvgDuty.length) {
-const base = f._rawFiltered || f.allEmployees || f.sortedByDuty || [];
-ensureEmpAvgStats(base);
-f.sortedByAvgDuty = [...base].sort((a,b) => ((b.adjustedAvgDuty ?? b.avgDutyPerDay ?? 0) - (a.adjustedAvgDuty ?? a.avgDutyPerDay ?? 0)) || (b.totalDuty - a.totalDuty));
-}
-return f.sortedByAvgDuty;
-}
-if (crit === 'avgInOut') {
-if (!f.sortedByAvgInOut || !f.sortedByAvgInOut.length) {
-const base = f._rawFiltered || f.allEmployees || f.sortedByDuty || [];
-ensureEmpAvgStats(base);
-f.sortedByAvgInOut = [...base].sort((a,b) => (((a.avgInMins && a.avgInMins > 0) ? a.avgInMins : 9999) - ((b.avgInMins && b.avgInMins > 0) ? b.avgInMins : 9999)) || ((b.totalDuty || 0) - (a.totalDuty || 0)));
-}
-return f.sortedByAvgInOut;
-}
-if (crit === 'punch') return f.sortedByPunch || [];
 if (crit === 'earlyExit') {
-  // Private to In-Charge / Admin. Rebuilt every time so edited shift rules apply immediately.
-  
+  // Always recompute so live shift-rule edits apply immediately
   const base = f._rawFiltered || f.allEmployees || [];
   return [...base].filter(e => getEarlyExitCount(e) > 0).sort((a,b) => (getEarlyExitCount(b) - getEarlyExitCount(a)) || (String(a.name || '').localeCompare(String(b.name || ''))));
 }
-if (crit === 'absent') {
-  if (Array.isArray(f.sortedByAbsent)) return f.sortedByAbsent;
-  const mStr = (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.month) || (typeof getCurrentMonth === 'function' ? getCurrentMonth() : '');
-  const base = f._rawFiltered || f.allEmployees || [];
-  return [...base].sort((a,b) => (getGeneralAbsentCount(b, mStr) - getGeneralAbsentCount(a, mStr)) || ((b.totalDuty || 0) - (a.totalDuty || 0)) || ((b.otHours || 0) - (a.otHours || 0)));
-}
-if (crit === 'requisition') {
-  if (Array.isArray(f.sortedByRequisition)) return f.sortedByRequisition;
-  const base = f._rawFiltered || f.allEmployees || [];
-  return [...base].filter(e => getOtRequisitionCount(e) > 0).sort((a,b) => (getOtRequisitionCount(b) - getOtRequisitionCount(a)) || (b.totalDuty - a.totalDuty));
-}
-if (crit === 'nightIssue') {
-  if (Array.isArray(f.sortedByNightIssue)) return f.sortedByNightIssue;
-  const base = f._rawFiltered || f.allEmployees || [];
-  return [...base].filter(e => getNightIssueCount(e) > 0).sort((a,b) => (getNightIssueCount(b) - getNightIssueCount(a)) || (b.totalDuty - a.totalDuty));
-}
-if (crit === 'holidayReq') {
-  if (Array.isArray(f.sortedByHolidayReq)) return f.sortedByHolidayReq;
-  const base = f._rawFiltered || f.allEmployees || [];
-  return [...base].filter(e => getHolidayReqCount(e) > 0).sort((a,b) => (getHolidayReqCount(b) - getHolidayReqCount(a)) || (b.totalDuty - a.totalDuty));
-}
-if (crit === 'otDays' || crit === 'holiday' || crit === 'night') {
-  const cKey = '_crit_' + crit;
-  if (f._lazySortCache && f._lazySortCache[cKey]) return f._lazySortCache[cKey];
-  const cntOf = crit === 'otDays' ? (e => getEmpOtDays(e)) : crit === 'holiday' ? (e => Number(e.holidayCount || 0)) : (e => Number(e.nightCount || 0));
-  const base = f._rawFiltered || f.allEmployees || [];
-  const res = [...base].sort((a,b) => (cntOf(b) - cntOf(a)) || (crit === 'otDays' ? ((b.otHours || 0) - (a.otHours || 0)) : 0) || ((b.totalDuty || 0) - (a.totalDuty || 0)));
-  if (f._lazySortCache) f._lazySortCache[cKey] = res;
-  return res;
-}
-return f.sortedByDuty || [];
+const map = {
+  duty: 'sortedByDuty',
+  ot: 'sortedByOT',
+  earned: 'sortedByEarned',
+  plain: 'sortedByPlain',
+  lessDuty: 'sortedByLessDuty',
+  lessOt: 'sortedByLessOT',
+  avgDuty: 'sortedByAvgDuty',
+  avgInOut: 'sortedByAvgInOut',
+  punch: 'sortedByPunch',
+  absent: 'sortedByAbsent',
+  requisition: 'sortedByRequisition',
+  nightIssue: 'sortedByNightIssue',
+  holidayReq: 'sortedByHolidayReq',
+  otDays: 'sortedByOtDays',
+  holiday: 'sortedByHoliday',
+  night: 'sortedByNight'
+};
+const prop = map[crit] || 'sortedByDuty';
+return f[prop] || f.sortedByDuty || [];
 }
 function formatIccMainMetric(e, crit) {
 if (crit === 'otDays') return `${getEmpOtDays(e)}d`;

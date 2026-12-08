@@ -214,6 +214,7 @@ return m;
 }
 
 async function initLeaderboardPage() {
+if (currentLbTimeMode === '1y' || currentLbTimeMode === 'alltime') currentLbTimeMode = 'monthly';
 syncLbMonthSelectors(); updateModeUI();
 const dept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
 const effMonth = _getLbEffectiveMonth(currentLbTimeMode, getCurrentMonth());
@@ -223,12 +224,14 @@ subLbl.innerText = currentLbTimeMode === 'monthly' ? effMonth
 : currentLbTimeMode === '3m' ? `Last 3 Months (upto ${effMonth})`
 : currentLbTimeMode === '6m' ? `Last 6 Months (upto ${effMonth})`
 : currentLbTimeMode === 'ytd' ? `This Year So Far (Jan – ${(typeof getYearToDateMonths === 'function' ? getYearToDateMonths(effMonth).slice(-1)[0] : effMonth)})`
-: currentLbTimeMode === '1y' ? `Last 12 Months (upto ${effMonth})`
-: `All-Time Best (${effMonth.split('-')[0]})`;
+: effMonth;
 }
 if (currentLeaderboardResult && (currentLeaderboardResult.dept || 'PR') === dept && currentLeaderboardResult.month === effMonth && (currentLeaderboardResult.timeMode || 'monthly') === currentLbTimeMode) {
-updateRankHubCards(currentLeaderboardResult.filtered ? (currentLeaderboardResult.filtered._rawFiltered || currentLeaderboardResult.filtered.sortedByDuty) : currentLeaderboardResult.allEmployees);
-if (iccDrillOpen) renderIccDrillList();
+if (iccDrillOpen) {
+  renderIccDrillList();
+} else {
+  updateRankHubCards(currentLeaderboardResult.filtered ? (currentLeaderboardResult.filtered._rawFiltered || currentLeaderboardResult.filtered.sortedByDuty) : currentLeaderboardResult.allEmployees);
+}
 return;
 }
 await startLeaderboardScan(false);
@@ -270,7 +273,6 @@ _lbLastError = null;
 if (typeof window !== 'undefined') window._lbLastError = null;
 document.getElementById('lbInitialCard').style.display = "none";
 document.getElementById('lbScanCard').style.display = (typeof iccDrillOpen !== 'undefined' && iccDrillOpen) ? "none" : "block";
-document.getElementById('lbResultCard').style.display = "none";
 const counter = document.getElementById('lbScanCounter');
 const fill = document.getElementById('lbScanFill');
 const hint = document.getElementById('lbScanHint');
@@ -293,15 +295,13 @@ if (!hasRealAreaMap) {
   err.lbErrorType = 'network';
   throw err;
 }
-populateAreaDropdown();
 const subLbl = document.getElementById('lbSubtitle');
 if (subLbl) {
 subLbl.innerText = timeMode === 'monthly' ? month
 : timeMode === '3m' ? `Last 3 Months (upto ${month})`
 : timeMode === '6m' ? `Last 6 Months (upto ${month})`
 : timeMode === 'ytd' ? `This Year So Far (Jan – ${(typeof getYearToDateMonths === 'function' ? getYearToDateMonths(month).slice(-1)[0] : month)})`
-: timeMode === '1y' ? `Last 12 Months (upto ${month})`
-: `All-Time Best (${month.split('-')[0]})`;
+: month;
 }
 const onBatchProgress = (done, total) => {
   const pct = total > 0 ? Math.round(20 + (done / total) * 75) : 50;
@@ -333,7 +333,6 @@ if (startIso && endIso && typeof aggregateCustomDateRangeEmployees === 'function
     _setProgress(100, "Ranking ready");
     renderLeaderboardResult(lbPayload);
     document.getElementById('lbScanCard').style.display = "none";
-    document.getElementById('lbResultCard').style.display = "none";
     return;
   }
   const err = new Error('No data found for the selected date range.');
@@ -344,9 +343,7 @@ if (startIso && endIso && typeof aggregateCustomDateRangeEmployees === 'function
 if (timeMode !== 'monthly') {
 const monthsToLoad = timeMode === '3m' ? getPreviousMonthStrings(month, 3)
 : timeMode === '6m' ? getPreviousMonthStrings(month, 6)
-: timeMode === 'ytd' ? getYearToDateMonths(month)
-: timeMode === '1y' ? getPreviousMonthStrings(month, 12)
-: getAllTime2026Months(month);
+: getYearToDateMonths(month);
 const aggRes = await aggregateMultiMonthEmployees(monthsToLoad, forceRescan, { retries: 2, concurrency: 2, onProgress: onBatchProgress });
 if (mySeq !== _lbScanSeq) return;
 if (aggRes && aggRes.incomplete && Array.isArray(aggRes.failedMonths) && aggRes.failedMonths.length > 0) {
@@ -364,7 +361,6 @@ currentLeaderboardResult = lbPayload;
 _setProgress(100, "Ranking ready");
 renderLeaderboardResult(lbPayload);
 document.getElementById('lbScanCard').style.display = "none";
-document.getElementById('lbResultCard').style.display = "none";
 return;
 }
 const err = new Error('No ranking data found for this period.');
@@ -404,7 +400,6 @@ currentLeaderboardResult = lbPayload;
 _setProgress(100, "Ranking ready");
 renderLeaderboardResult(lbPayload);
 document.getElementById('lbScanCard').style.display = "none";
-document.getElementById('lbResultCard').style.display = "none";
 return;
 }
 const notFoundErr = new Error(`${month} data was not found on the server.`);
@@ -496,20 +491,22 @@ if (typeof attachLazyCriterionGetters === 'function' && !result._lazySortCache) 
 }
 const areaFilter = document.getElementById('areaFilter');
 if (areaFilter) {
-const currentArea = areaFilter.value;
-const preferredArea = getAppMode() === 'incharge' ? getInchargeDefaultArea() : (getMyId() ? getAreaForId(getMyId(), true) : 'all');
-populateAreaDropdown();
-const hasCurrentArea = currentArea && currentArea !== '' && [...areaFilter.options].some(o => o.value === currentArea);
-const hasPrefArea = [...areaFilter.options].some(o => o.value === preferredArea);
-areaFilter.value = hasCurrentArea ? currentArea : (hasPrefArea ? preferredArea : 'all');
-if (typeof renderIccAreaSegBar === 'function') renderIccAreaSegBar(areaFilter.value);
-else document.querySelectorAll('.icc-area-btn').forEach(btn => {
-  btn.classList.toggle('active', btn.getAttribute('data-icc-area') === areaFilter.value);
-});
-enrichLbEmployees(allEmpsGlobal);
+  const currentArea = areaFilter.value;
+  const preferredArea = getAppMode() === 'incharge' ? getInchargeDefaultArea() : (getMyId() ? getAreaForId(getMyId(), true) : 'all');
+  populateAreaDropdown();
+  const hasCurrentArea = currentArea && currentArea !== '' && [...areaFilter.options].some(o => o.value === currentArea);
+  const hasPrefArea = [...areaFilter.options].some(o => o.value === preferredArea);
+  areaFilter.value = hasCurrentArea ? currentArea : (hasPrefArea ? preferredArea : 'all');
+  document.querySelectorAll('.icc-area-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-icc-area') === areaFilter.value);
+  });
+}
+if (!result._enriched) {
+  enrichLbEmployees(allEmpsGlobal);
+  result._enriched = true;
+}
 const hasGenderData = allEmpsGlobal.some(e => e.gender);
 if (typeof refreshTypeFilterOptions === 'function') refreshTypeFilterOptions(allEmpsGlobal);
-// Preserve valid gender/type/customCat selections across period switches
 ['genderFilter', 'typeFilter', 'customCatFilter'].forEach(id => {
   const el = document.getElementById(id);
   if (el && ![...el.options].some(o => o.value === el.value)) el.value = 'all';
@@ -518,20 +515,12 @@ if (typeof syncIccGenderBtn === 'function') syncIccGenderBtn(hasGenderData);
 refreshSubFilter();
 applyAreaFilter();
 updateModeUI();
-return;
-}
-updateLbSummaryMetrics(allEmpsGlobal);
-renderTop3('lbTopDuty', result.sortedByDuty.slice(0, 3), 'duty');
-renderTop3('lbTopOT', result.sortedByOT.slice(0, 3), 'ot');
-renderTop3('lbTopEarned', result.sortedByEarned.slice(0, 3), 'earned');
-updateMyRankNotes(); updateAreaFilterCount();
 } catch (e) { console.error("renderLeaderboardResult error:", e); }
 }
 
 function updateRankHubCards(filteredList) {
 const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
 const inc = getAppMode() === 'incharge' || isAdminLoggedIn();
-if (typeof renderIccAreaSegBar === 'function') renderIccAreaSegBar();
 ['inchargeHubUpcomingDivider', 'hubBtnAvgDuty', 'hubBtnAvgInOut', 'iccCritTabAvgDuty', 'iccCritTabAvgInOut'].forEach(id => {
 const el = document.getElementById(id);
 if (el) el.style.display = inc ? '' : 'none';
@@ -564,7 +553,6 @@ setTxt('hubSubAvgInOut', 'Average In-Time (Punch In)');
 const eeCount = (filteredList || []).filter(e => (typeof getEarlyExitCount === 'function' ? getEarlyExitCount(e) : 0) > 0).length;
 setTxt('hubValEarlyExit', eeCount > 0 ? `${eeCount} pers` : 'None');
 setTxt('hubSubEarlyExit', eeCount > 0 ? 'Left before shift end' : 'No early exits');
-if (iccDrillOpen) renderIccDrillList();
 }
 
 function getLbFilterState() {
@@ -612,6 +600,14 @@ secs.forEach(sec => {
   const lbl = shortMap[sec.area] || sec.short || sec.label || sec.area;
   btns.push({ area: sec.area, label: lbl, idAttr: sec.exec ? ' id="iccAreaExecBtn"' : '' });
 });
+const sig = dept + '|' + btns.map(b => b.area + ':' + b.label).join(',');
+if (segBar.dataset.renderedSig === sig && segBar.children.length === btns.length) {
+  segBar.querySelectorAll('.icc-area-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-icc-area') === curArea);
+  });
+  return;
+}
+segBar.dataset.renderedSig = sig;
 segBar.innerHTML = btns.map(b =>
   `<button type="button" class="icc-area-btn${b.area === curArea ? ' active' : ''}"${b.idAttr} data-icc-area="${esc(b.area)}" onclick="selectIccArea('${String(b.area).replace(/'/g, "\\'")}')">${esc(b.label)}</button>`
 ).join('');
@@ -651,7 +647,6 @@ function cycleIccGenderFilter() {
   gSel.value = next;
   syncIccGenderBtn();
   applyAreaFilter();
-  if (typeof renderIccDrillList === 'function') renderIccDrillList();
 }
 
 if (typeof window !== 'undefined') {
@@ -665,7 +660,11 @@ if (!currentLeaderboardResult) return;
 const st = getLbFilterState();
 const area = st.area;
 if (getAppMode() === 'incharge') { try { localStorage.setItem(INCHARGE_AREA_KEY, area); } catch (e) {} }
-const allEmps = enrichLbEmployees((currentLeaderboardResult.allEmployees || []).filter(e => isRankableEmployee(e) && isAreaVisibleToViewer(getAreaForId(e.id, true))));
+if (!currentLeaderboardResult._enriched) {
+  enrichLbEmployees(currentLeaderboardResult.allEmployees || []);
+  currentLeaderboardResult._enriched = true;
+}
+const allEmps = (currentLeaderboardResult.allEmployees || []).filter(e => isRankableEmployee(e) && isAreaVisibleToViewer(e.area || getAreaForId(e.id, true)));
 const filtered = allEmps.filter(e =>
 !isExecHiddenFor(e) &&
 (area === 'all' || e.area === area) &&
@@ -682,13 +681,10 @@ if (typeof attachLazyCriterionGetters === 'function') {
   filteredObj.sortedByDuty = [...filtered].sort((a,b) => ((b.adjustedDuty ?? b.totalDuty) - (a.adjustedDuty ?? a.totalDuty)) || (b.totalDuty - a.totalDuty));
 }
 currentLeaderboardResult.filtered = filteredObj;
-updateLbSummaryMetrics(filtered);
-if (!iccDrillOpen) {
-  renderTop3('lbTopDuty', filteredObj.sortedByDuty.slice(0, 5), 'duty');
-  renderTop3('lbTopOT', filteredObj.sortedByOT.slice(0, 5), 'ot');
-  renderTop3('lbTopEarned', filteredObj.sortedByEarned.slice(0, 5), 'earned');
-  renderPunchIssueList(filteredObj.sortedByPunch);
-  updateMyRankNotes();
+if (iccDrillOpen) {
+  renderIccDrillList();
+} else {
+  updateRankHubCards(filtered);
 }
 updateAreaFilterCount(); updateAreaHint();
 }
@@ -746,52 +742,12 @@ document.body.style.overflow = ''; document.body.style.position = ''; document.b
 currentLbListType = null;
 }
 
-/* ==========================================================================
-   CONTEXT-AWARE RANKING DETAILS MODAL ENGINE
-   ========================================================================== */
-function closeIccContextModal() {
-  const modal = document.getElementById('iccContextModal');
-  if (modal) modal.classList.remove('open');
-  if (typeof iccDrillOpen === 'undefined' || !iccDrillOpen) {
-    if (!document.getElementById('lbFullListModal')?.classList.contains('open')) {
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-    }
-  }
-}
-
-function iccContextModalBackdropClick(e) {
-  if (e && e.target && e.target.id === 'iccContextModal') {
-    closeIccContextModal();
-  }
-}
-
-async function openFullEmployeeReport(empId, targetMonth) {
-  closeIccContextModal();
-  if (document.getElementById('lbFullListModal')?.classList.contains('open')) closeLbFullList();
-  const m = targetMonth || (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.month) || (typeof getCurrentMonth === 'function' ? getCurrentMonth() : '');
-  const mClean = String(m).includes(' - ') ? m.split(' - ')[1].trim() : String(m).split(' ')[0];
-  const [year, mon] = (mClean.includes('-') ? mClean : (typeof getCurrentMonth === 'function' ? getCurrentMonth() : '2026-10')).split('-');
-  const ySel = document.getElementById('yearSelect');
-  const mSel = document.getElementById('monthSelect');
-  if (ySel) ySel.value = year;
-  if (mSel) mSel.value = mon;
-  const empInp = document.getElementById('employeeId');
-  if (empInp) empInp.value = empId;
-  if (typeof toggleClearIdBtn === 'function') toggleClearIdBtn();
-  const backBtn = document.getElementById('backToLbBtn');
-  if (backBtn) backBtn.style.display = "block";
-  _lbView = true;
-  if (typeof switchPage === 'function') switchPage('search');
-  setTimeout(() => { if (typeof findReport === 'function') findReport(); }, 100);
-}
-
+/* Context-aware Ranking Details Modal is owned by js/components/rank-details.js */
 function openEmployeeProfileFromLeaderboard(empId) {
   const cleanId = String(empId || '').trim().toUpperCase();
   if (!cleanId) return;
-  closeIccContextModal();
-  if (document.getElementById('lbFullListModal')?.classList.contains('open')) closeLbFullList();
+  if (typeof closeIccContextModal === 'function') closeIccContextModal();
+  if (document.getElementById('lbFullListModal')?.classList.contains('open') && typeof closeLbFullList === 'function') closeLbFullList();
   window._profileRouteParams = { id: cleanId };
   if (typeof switchPage === 'function') {
     switchPage('profile');
@@ -800,481 +756,6 @@ function openEmployeeProfileFromLeaderboard(empId) {
   }
 }
 if (typeof window !== 'undefined') window.openEmployeeProfileFromLeaderboard = openEmployeeProfileFromLeaderboard;
-
-function openIccContextModal(empId, optCrit, optMonth) {
-  if (!empId) return;
-  const modal = document.getElementById('iccContextModal');
-  if (!modal) return;
-
-  const curM = optMonth || (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.month) || (typeof getCurrentMonth === 'function' ? getCurrentMonth() : '');
-  const cleanM = String(curM).includes(' - ') ? curM.split(' - ')[1].trim() : String(curM).split(' ')[0];
-  const crit = optCrit || (typeof activeIccCriterion !== 'undefined' && activeIccCriterion) || (typeof currentLbListType !== 'undefined' && currentLbListType) || 'duty';
-  const isMultiTime = (typeof currentLbTimeMode !== 'undefined' && currentLbTimeMode !== 'monthly') || Boolean(typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.timeMode && currentLeaderboardResult.timeMode !== 'monthly');
-  const incMode = typeof getAppMode === 'function' && getAppMode() === 'incharge';
-
-  // Find employee in active result or cache
-  let emp = null;
-  if (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && Array.isArray(currentLeaderboardResult.allEmployees)) {
-    emp = currentLeaderboardResult.allEmployees.find(e => e.id === empId || (typeof resolveEmpAliasId === 'function' && resolveEmpAliasId(e.id) === resolveEmpAliasId(empId)));
-  }
-  if (!emp && typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.filtered && Array.isArray(currentLeaderboardResult.filtered._rawFiltered)) {
-    emp = currentLeaderboardResult.filtered._rawFiltered.find(e => e.id === empId || (typeof resolveEmpAliasId === 'function' && resolveEmpAliasId(e.id) === resolveEmpAliasId(empId)));
-  }
-  if (!emp && typeof monthIndexMemoryCache !== 'undefined') {
-    const list = monthIndexMemoryCache[cleanM] || monthIndexMemoryCache[typeof getCurrentMonth === 'function' ? getCurrentMonth() : ''];
-    if (Array.isArray(list)) {
-      emp = list.find(e => e.id === empId || (typeof resolveEmpAliasId === 'function' && resolveEmpAliasId(e.id) === resolveEmpAliasId(empId)));
-    }
-  }
-  if (!emp) {
-    const meta = typeof getEmpMeta === 'function' ? getEmpMeta(empId) : {};
-    emp = {
-      id: empId,
-      name: meta.name || empId,
-      area: typeof getAreaForId === 'function' ? getAreaForId(empId, true) : 'RPPF',
-      grade: meta.grade || '',
-      sub: meta.sub || '',
-      totalDuty: 0,
-      otHours: 0,
-      holidayCount: 0,
-      nightCount: 0,
-      plainDaysCount: 0,
-      totalEarned: 0
-    };
-  }
-
-  const titleEl = document.getElementById('iccCtxTitle');
-  const subEl = document.getElementById('iccCtxSubtitle');
-  const bodyEl = document.getElementById('iccCtxBody');
-  const footerEl = document.getElementById('iccCtxFooter');
-  if (!bodyEl || !footerEl) return;
-
-  const areaShort = (a) => a === 'Packing Hall' ? 'Packing' : a === 'Solid Production' ? 'Solid' : a === 'Softgel Production' ? 'Softgel' : (typeof OVERALL_AREA !== 'undefined' && a === OVERALL_AREA) ? 'Executives' : (a || 'RPPF');
-  const desig = typeof getDesignation === 'function' ? getDesignation(emp) : (emp.grade || '');
-  const subName = emp.sub || (typeof getEmpMeta === 'function' ? getEmpMeta(emp.id).sub : '') || '';
-  const areaName = typeof getAreaForId === 'function' ? getAreaForId(emp.id, true) : (emp.area || 'RPPF');
-
-  let periodLabel = cleanM;
-  if (isMultiTime) {
-    const mc = emp.monthsCount || (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && currentLeaderboardResult.loadedMonths ? currentLeaderboardResult.loadedMonths.length : (typeof currentLbTimeMode !== 'undefined' && currentLbTimeMode === '3m' ? 3 : (typeof currentLbTimeMode !== 'undefined' && currentLbTimeMode === '6m' ? 6 : 'Multi')));
-    const modeName = typeof currentLbTimeMode !== 'undefined' ? (currentLbTimeMode === '3m' ? '3 Months' : (currentLbTimeMode === '6m' ? '6 Months' : (currentLbTimeMode === 'ytd' ? 'YTD' : (currentLbTimeMode === '1y' ? '1 Year' : 'All-Time')))) : 'Multi-Month';
-    periodLabel = `${modeName} (${mc}m)`;
-  } else {
-    const mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const pts = cleanM.split('-');
-    if (pts.length === 2) {
-      const mi = parseInt(pts[1], 10) - 1;
-      periodLabel = `${mons[mi] || pts[1]} ${pts[0]}`;
-    }
-  }
-
-  if (titleEl) titleEl.innerHTML = `${esc(emp.name || emp.id)} <span style="font-weight:600;font-size:13px;opacity:0.85;">(${esc(emp.id)})</span>`;
-  if (subEl) {
-    const subBadge = subName ? `<span class="badge" style="background:var(--brand-soft);color:var(--brand-text);border:1px solid var(--brand-soft-border);font-size:11px;padding:2px 6px;border-radius:4px;margin-right:4px;">${esc(subName)}</span>` : '';
-    subEl.innerHTML = `${subBadge}${esc(areaShort(areaName))}${desig ? ' • ' + esc(desig) : ''} • <span style="font-weight:700;color:var(--text);">${esc(periodLabel)}</span>`;
-  }
-
-  const prevSet = typeof getPrevMonthNightSet === 'function' ? getPrevMonthNightSet(cleanM) : new Set();
-  const prevHas = prevSet.has(String(emp.id).toUpperCase()) || (typeof resolveEmpAliasId === 'function' && prevSet.has(resolveEmpAliasId(emp.id)));
-
-  let loadedMonthsList = [];
-  if (typeof currentLeaderboardResult !== 'undefined' && currentLeaderboardResult && Array.isArray(currentLeaderboardResult.loadedMonths)) {
-    loadedMonthsList = [...currentLeaderboardResult.loadedMonths];
-  } else if (typeof monthIndexMemoryCache !== 'undefined') {
-    loadedMonthsList = Object.keys(monthIndexMemoryCache).filter(m => Array.isArray(monthIndexMemoryCache[m]) && monthIndexMemoryCache[m].length > 0).sort();
-  }
-  if (!loadedMonthsList.length) loadedMonthsList = [cleanM];
-
-  let bodyHtml = '';
-
-  // -------------------------------------------------------------
-  // CONTEXT 1: ABSENT CRITERION
-  // -------------------------------------------------------------
-  if (crit === 'absent') {
-    let absCount = 0;
-    if (isMultiTime) {
-      absCount = emp.generalAbsentCount != null ? emp.generalAbsentCount : (Array.isArray(emp.generalAbsentDays) ? emp.generalAbsentDays.length : 0);
-    } else {
-      const absRes = typeof computeEmpGeneralAbsents === 'function' ? computeEmpGeneralAbsents(emp, cleanM, prevHas) : { count: emp.generalAbsentCount || 0, dates: emp.generalAbsentDays || [] };
-      absCount = absRes.count || (absRes.dates ? absRes.dates.length : 0);
-    }
-
-    bodyHtml += `
-      <div class="icc-ctx-banner absent">
-        <div>
-          <div class="icc-ctx-banner-title">
-            <span>🔴</span><span>${isMultiTime ? 'Total Period Absent' : 'Monthly Absent'}: <b>${absCount} Days</b></span>
-          </div>
-          <div class="icc-ctx-banner-sub">General absent dates (excludes holidays & scheduled off-days)</div>
-        </div>
-        <div>
-          <span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:700;padding:4px 8px;border-radius:6px;font-size:11px;">${esc(periodLabel)}</span>
-        </div>
-      </div>
-    `;
-
-    if (!isMultiTime) {
-      const absRes = typeof computeEmpGeneralAbsents === 'function' ? computeEmpGeneralAbsents(emp, cleanM, prevHas) : { dates: (emp.generalAbsentDays || []), count: (emp.generalAbsentCount || 0) };
-      const dList = absRes.dates || [];
-      if (!dList.length) {
-        bodyHtml += `<div class="empty-msg" style="padding:20px;text-align:center;color:#059669;font-weight:700;background:var(--surface-2);border-radius:8px;border:1px solid var(--border);">✓ আলহামদুলিল্লাহ, ${esc(periodLabel)} মাসে কোনো অ্যাবসেন্ট নেই (0 Days Absent - 100% Attendance).</div>`;
-      } else {
-        bodyHtml += `
-          <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">
-            Specific Absent Calendar Dates (${dList.length} Days)
-          </div>
-          <div class="icc-ctx-date-grid">
-            ${dList.map(d => `<div class="icc-ctx-date-item"><span>📅</span><span>${esc(d)}</span></div>`).join('')}
-          </div>
-        `;
-      }
-
-      bodyHtml += `
-        <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-top:14px;margin-bottom:8px;">
-          Monthly Duty Summary
-        </div>
-        <div class="icc-ctx-grid">
-          <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Duty Hours</span><span class="icc-ctx-kpi-val">${Math.round((Number(emp.totalDuty)||0)*10)/10}h</span></div>
-          <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Overtime</span><span class="icc-ctx-kpi-val">${Math.round((Number(emp.otHours)||0)*10)/10}h</span></div>
-          <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Holidays</span><span class="icc-ctx-kpi-val">${emp.holidayCount || 0}d</span></div>
-          <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Nights</span><span class="icc-ctx-kpi-val">${emp.nightCount || 0}n</span></div>
-          <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">4:30pm Days</span><span class="icc-ctx-kpi-val">${emp.plainDaysCount || 0}d</span></div>
-          <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Punch Miss</span><span class="icc-ctx-kpi-val">${getPunchProblemCount(emp)}d</span></div>
-        </div>
-      `;
-    } else {
-      // Multi-month absent breakdown
-      bodyHtml += `
-        <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">
-          Month-by-Month Absent Breakdown
-        </div>
-      `;
-
-      const monthBlocksHtml = loadedMonthsList.map(mStr => {
-        const mEmp = (typeof monthIndexMemoryCache !== 'undefined' && monthIndexMemoryCache && monthIndexMemoryCache[mStr])
-          ? monthIndexMemoryCache[mStr].find(x => x.id === emp.id || (typeof resolveEmpAliasId === 'function' && resolveEmpAliasId(x.id) === resolveEmpAliasId(emp.id)))
-          : null;
-        if (!mEmp) return '';
-        const mPrevSet = typeof getPrevMonthNightSet === 'function' ? getPrevMonthNightSet(mStr) : new Set();
-        const mPrevHas = mPrevSet.has(String(emp.id).toUpperCase()) || (typeof resolveEmpAliasId === 'function' && mPrevSet.has(resolveEmpAliasId(emp.id)));
-        const mAbs = typeof computeEmpGeneralAbsents === 'function' ? computeEmpGeneralAbsents(mEmp, mStr, mPrevHas) : { dates: (mEmp.generalAbsentDays || []), count: (mEmp.generalAbsentCount || 0) };
-        const dArr = mAbs.dates || [];
-
-        const mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        const mParts = mStr.split('-');
-        const mLbl = mParts.length === 2 ? `${mons[parseInt(mParts[1], 10)-1] || mParts[1]} ${mParts[0]}` : mStr;
-
-        return `
-          <div class="icc-ctx-month-card">
-            <div class="icc-ctx-month-header">
-              <div class="icc-ctx-month-title">${esc(mLbl)} <span style="font-size:12px;font-weight:700;color:${dArr.length > 0 ? '#dc2626' : '#059669'};">(${dArr.length} days absent)</span></div>
-              <button type="button" class="btn-secondary" style="min-height:28px;padding:2px 8px;font-size:11px;" onclick="openFullEmployeeReport('${esc(emp.id)}', '${esc(mStr)}')">View ${esc(mLbl.split(' ')[0])} Report →</button>
-            </div>
-            ${dArr.length > 0
-              ? `<div class="icc-ctx-date-grid" style="margin-bottom:0;">${dArr.map(d => `<div class="icc-ctx-date-item"><span>📅</span><span>${esc(d)}</span></div>`).join('')}</div>`
-              : `<div style="font-size:11.5px;color:#059669;font-weight:600;">✓ 100% Attendance (0 days absent)</div>`
-            }
-          </div>
-        `;
-      }).filter(Boolean).join('');
-
-      bodyHtml += monthBlocksHtml || `<div class="empty-msg" style="padding:16px;text-align:center;">No monthly records found.</div>`;
-    }
-  }
-
-  // -------------------------------------------------------------
-  // CONTEXT 2: PUNCH PROBLEM CRITERION
-  // -------------------------------------------------------------
-  else if (crit === 'punch') {
-    const pCount = getPunchProblemCount(emp);
-    bodyHtml += `
-      <div class="icc-ctx-banner punch">
-        <div>
-          <div class="icc-ctx-banner-title">
-            <span>⚠️</span><span>Missing In/Out Punches: <b>${pCount} Days</b></span>
-          </div>
-          <div class="icc-ctx-banner-sub">Punch missing dates requiring ERP attendance punch adjustment</div>
-        </div>
-        <div>
-          <span class="badge" style="background:#fef3c7;color:#92400e;font-weight:700;padding:4px 8px;border-radius:6px;font-size:11px;">${esc(periodLabel)}</span>
-        </div>
-      </div>
-    `;
-
-    const punchRows = [];
-    const monthsToScan = isMultiTime ? loadedMonthsList : [cleanM];
-    monthsToScan.forEach(mStr => {
-      const mEmp = (isMultiTime && typeof monthIndexMemoryCache !== 'undefined' && monthIndexMemoryCache && monthIndexMemoryCache[mStr])
-        ? monthIndexMemoryCache[mStr].find(x => x.id === emp.id || (typeof resolveEmpAliasId === 'function' && resolveEmpAliasId(x.id) === resolveEmpAliasId(emp.id)))
-        : emp;
-      if (!mEmp || !Array.isArray(mEmp.daily)) return;
-      mEmp.daily.forEach(row => {
-        if (!Array.isArray(row) || row.length < 4) return;
-        const [dt, day, inn, out] = row;
-        // Day not closed yet (before D+1 09:00 BD): missing punch is pending, not a problem
-        const _dm = String(dt || '').trim().match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})/);
-        if (_dm && typeof rptIsDayClosed === 'function') {
-          const _mi = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'].indexOf(_dm[2].toUpperCase()) + 1;
-          if (_mi > 0 && !rptIsDayClosed(+_dm[3], _mi, +_dm[1])) return;
-        }
-        const inMiss = typeof isPunchMissing === 'function' ? isPunchMissing(inn) : (!inn || inn === '--:--');
-        const outMiss = typeof isPunchMissing === 'function' ? isPunchMissing(out) : (!out || out === '--:--');
-        if (inMiss || outMiss) {
-          punchRows.push({
-            date: dt,
-            day: day || '',
-            in: inMiss ? '--:--' : inn,
-            out: outMiss ? '--:--' : out,
-            inMiss,
-            outMiss,
-            type: inMiss && outMiss ? 'In & Out Missing' : (inMiss ? 'In Punch Missing' : 'Out Punch Missing'),
-            month: mStr
-          });
-        }
-      });
-    });
-
-    if (!punchRows.length) {
-      bodyHtml += `<div class="empty-msg" style="padding:20px;text-align:center;color:#059669;font-weight:700;background:var(--surface-2);border-radius:8px;border:1px solid var(--border);">✓ আলহামদুলিল্লাহ, কোনো পাঞ্চ মিসিং সমস্যা নেই (All Punches OK).</div>`;
-    } else {
-      bodyHtml += `
-        <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">
-          Missing Punch Records (${punchRows.length} Days)
-        </div>
-        <div class="icc-ctx-table-wrap">
-          <table class="icc-ctx-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Day</th>
-                <th>In Punch</th>
-                <th>Out Punch</th>
-                <th>Missing Type</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${punchRows.map(p => `
-                <tr>
-                  <td style="font-weight:700;">${esc(p.date)}</td>
-                  <td style="color:var(--muted);">${esc(p.day)}</td>
-                  <td style="color:${p.inMiss ? '#dc2626' : 'var(--text)'};font-weight:${p.inMiss ? '800' : '600'};">${esc(p.in)}</td>
-                  <td style="color:${p.outMiss ? '#dc2626' : 'var(--text)'};font-weight:${p.outMiss ? '800' : '600'};">${esc(p.out)}</td>
-                  <td><span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:700;padding:2px 6px;border-radius:4px;font-size:11px;">${esc(p.type)}</span></td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-  }
-
-  // -------------------------------------------------------------
-  // CONTEXT 3: REQUISITION CRITERION
-  // -------------------------------------------------------------
-  else if (crit === 'requisition' || crit === 'nightIssue' || crit === 'holidayReq') {
-    const isNightView = crit === 'nightIssue';
-    const isHolView = crit === 'holidayReq';
-    const allReq = typeof computeEmpRequisitionProblems === 'function' ? computeEmpRequisitionProblems(emp) : (emp.requisitionProblems || []);
-    const _sp = typeof splitRequisitionIssues === 'function' ? splitRequisitionIssues(allReq) : { ot: allReq.filter(p => !(p && (p.isNightIssue || p.isHolidayReq))), night: allReq.filter(p => p && p.isNightIssue), holiday: allReq.filter(p => p && !p.isNightIssue && p.isHolidayReq) };
-    const reqProbs = isNightView ? _sp.night : (isHolView ? _sp.holiday : _sp.ot);
-    const accent = isNightView ? '#4f46e5' : (isHolView ? '#0f766e' : '#d97706');
-    const holType = p => p.kind === 'weekend-do' ? `Weekend DO${p.day ? ' (' + p.day + ')' : ''}` : 'Govt holiday';
-    bodyHtml += `
-      <div class="icc-ctx-banner req">
-        <div>
-          <div class="icc-ctx-banner-title">
-            <span>${isNightView ? '🌙' : (isHolView ? '🏖️' : '📋')}</span><span>${isNightView ? 'Night Issue' : (isHolView ? 'Holiday Requisition' : 'OT Missing')}: <b>${reqProbs.length} Days</b></span>
-          </div>
-          <div class="icc-ctx-banner-sub">${isNightView
-            ? 'Night Requisition = DN shift / night punch found but Empress Night is not YES (not counted as a night until ERP fixes it)'
-            : (isHolView
-              ? 'Holiday Requisition = worked on a Govt holiday / weekly off (Thu, Fri) but Empress booked it as Regular duty (holiday / DO duty missing)'
-              : 'OT Requisition = worked overtime but Empress shows 0 OT (requisition pending)')}</div>
-        </div>
-        <div>
-          <span class="badge" style="background:${isNightView ? '#e0e7ff' : (isHolView ? '#ccfbf1' : '#fef3c7')};color:${isNightView ? '#3730a3' : (isHolView ? '#115e59' : '#92400e')};font-weight:700;padding:4px 8px;border-radius:6px;font-size:11px;">${esc(periodLabel)}</span>
-        </div>
-      </div>
-    `;
-
-    if (!reqProbs.length) {
-      bodyHtml += `<div class="empty-msg" style="padding:20px;text-align:center;color:#059669;font-weight:700;background:var(--surface-2);border-radius:8px;border:1px solid var(--border);">${isNightView ? '✓ আলহামদুলিল্লাহ, কারো নাইট রিকুইজিশন সমস্যা নেই (All Night Requisitions OK).' : (isHolView ? '✓ আলহামদুলিল্লাহ, কারো হলিডে রিকুইজিশন সমস্যা নেই (All Holiday Requisitions OK).' : '✓ আলহামদুলিল্লাহ, কারো ওটি রিকুইজিশন পেন্ডিং নেই (All OT Requisitions OK).')}</div>`;
-    } else {
-      bodyHtml += `
-        <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">
-          ${isNightView ? 'Night Issue Dates' : (isHolView ? 'Holiday Requisition Dates' : 'Pending Requisition Dates')} (${reqProbs.length} Days)
-        </div>
-        <div class="icc-ctx-table-wrap">
-          <table class="icc-ctx-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                ${isHolView ? '<th>Day</th>' : ''}
-                <th>Punch In/Out</th>
-                <th>Duty</th>
-                ${isNightView ? '' : (isHolView ? '<th>Type</th>' : '<th>Expected OT</th>')}
-                <th>Reason</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${reqProbs.map(p => `
-                <tr>
-                  <td style="font-weight:700;">${esc(p.date)}</td>
-                  ${isHolView ? `<td style="color:var(--muted);">${esc(p.day || '')}</td>` : ''}
-                  <td style="color:var(--text-2);font-size:11.5px;">${esc(p.in)} - ${esc(p.out)}</td>
-                  <td>${esc(p.duty || p.elapsed)}h</td>
-                  ${isNightView ? '' : (isHolView ? `<td style="font-weight:800;color:${accent};">${esc(holType(p))}</td>` : `<td style="font-weight:800;color:${accent};">${esc(p.expectedOt)}</td>`)}
-                  <td style="font-size:11.5px;color:var(--muted);">${isNightView ? '<b style="color:#4f46e5;">Night Issue:</b> ' : ''}${esc(p.reason || 'Pending Requisition')}${p.fix ? `<br><i>${esc(p.fix)}</i>` : ''}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-  }
-
-  // -------------------------------------------------------------
-  // CONTEXT 4: MULTI-MONTH PERFORMANCE (Duty / OT / Earned / Plain / etc.)
-  // -------------------------------------------------------------
-  else if (isMultiTime) {
-    const mc = emp.monthsCount || loadedMonthsList.length || 1;
-    bodyHtml += `
-      <div class="icc-ctx-banner multi">
-        <div>
-          <div class="icc-ctx-banner-title">
-            <span>📈</span><span>Multi-Month Performance Summary (<b>${mc} Months</b>)</span>
-          </div>
-          <div class="icc-ctx-banner-sub">Aggregated performance across ${esc(periodLabel)}</div>
-        </div>
-        <div>
-          <span class="badge" style="background:var(--brand-soft);color:var(--brand-text);font-weight:700;padding:4px 8px;border-radius:6px;font-size:11px;">${esc(areaShort(areaName))}</span>
-        </div>
-      </div>
-
-      <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">
-        Multi-Month Total KPIs
-      </div>
-      <div class="icc-ctx-grid">
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Total Duty</span><span class="icc-ctx-kpi-val">${Math.round((Number(emp.totalDuty)||0)*10)/10}h</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Total Overtime</span><span class="icc-ctx-kpi-val">${Math.round((Number(emp.otHours)||0)*10)/10}h</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Avg Duty/Day</span><span class="icc-ctx-kpi-val">${emp.avgDutyPerDay ? emp.avgDutyPerDay + 'h' : '—'}</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Avg In Time</span><span class="icc-ctx-kpi-val">${emp.avgInTimeStr || '08:00'}</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">4:30pm Days</span><span class="icc-ctx-kpi-val">${emp.plainDaysCount || 0}d</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Holiday Duty</span><span class="icc-ctx-kpi-val">${emp.holidayCount || 0}d</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Night Shifts</span><span class="icc-ctx-kpi-val">${emp.nightCount || 0}n</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Total Absent</span><span class="icc-ctx-kpi-val" style="color:#dc2626;">${emp.generalAbsentCount || 0}d</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Punch Miss</span><span class="icc-ctx-kpi-val" style="color:#d97706;">${getPunchProblemCount(emp)}d</span></div>
-        ${!incMode ? `<div class="icc-ctx-kpi" style="border-color:var(--brand);"><span class="icc-ctx-kpi-label">Total Earned</span><span class="icc-ctx-kpi-val" style="color:var(--brand-text);">৳ ${Math.round(emp.totalEarned || 0)}</span></div>` : ''}
-      </div>
-
-      <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-top:14px;margin-bottom:8px;">
-        Month-by-Month Breakdown Table
-      </div>
-      <div class="icc-ctx-table-wrap">
-        <table class="icc-ctx-table">
-          <thead>
-            <tr>
-              <th>Month</th>
-              <th>Duty</th>
-              <th>OT</th>
-              ${!incMode ? '<th>Earned</th>' : ''}
-              <th>Absent</th>
-              <th>Punch</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${loadedMonthsList.map(mStr => {
-              const mEmp = (typeof monthIndexMemoryCache !== 'undefined' && monthIndexMemoryCache && monthIndexMemoryCache[mStr])
-                ? monthIndexMemoryCache[mStr].find(x => x.id === emp.id || (typeof resolveEmpAliasId === 'function' && resolveEmpAliasId(x.id) === resolveEmpAliasId(emp.id)))
-                : null;
-              const mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-              const mParts = mStr.split('-');
-              const mLbl = mParts.length === 2 ? `${mons[parseInt(mParts[1], 10)-1] || mParts[1]} ${mParts[0]}` : mStr;
-
-              if (!mEmp) {
-                return `<tr><td style="font-weight:700;">${esc(mLbl)}</td><td colspan="${incMode ? 5 : 6}" style="color:var(--muted);text-align:center;">No work record in this month</td></tr>`;
-              }
-              const mDuty = Math.round((Number(mEmp.totalDuty)||0)*10)/10;
-              const mOt = Math.round((Number(mEmp.otHours)||0)*10)/10;
-              const mAbs = typeof getGeneralAbsentCount === 'function' ? getGeneralAbsentCount(mEmp, mStr) : 0;
-              const mPunch = getPunchProblemCount(mEmp);
-              const mEarn = Math.round(Number(mEmp.totalEarned || 0));
-
-              return `
-                <tr>
-                  <td style="font-weight:700;">${esc(mLbl)}</td>
-                  <td>${mDuty}h</td>
-                  <td>${mOt}h</td>
-                  ${!incMode ? `<td style="font-weight:700;color:var(--brand-text);">৳ ${mEarn}</td>` : ''}
-                  <td style="color:${mAbs > 0 ? '#dc2626' : 'var(--text)'};font-weight:${mAbs > 0 ? '700' : '400'};">${mAbs}d</td>
-                  <td style="color:${mPunch > 0 ? '#d97706' : 'var(--text)'};font-weight:${mPunch > 0 ? '700' : '400'};">${mPunch}d</td>
-                  <td><button type="button" class="btn-secondary" style="min-height:26px;padding:2px 8px;font-size:11px;" onclick="openFullEmployeeReport('${esc(emp.id)}', '${esc(mStr)}')">View</button></td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
-    `;
-  }
-
-  // -------------------------------------------------------------
-  // CONTEXT 5: SINGLE MONTH STANDARD PERFORMANCE
-  // -------------------------------------------------------------
-  else {
-    const absCount = typeof getGeneralAbsentCount === 'function' ? getGeneralAbsentCount(emp, cleanM) : 0;
-    const punchCount = getPunchProblemCount(emp);
-    bodyHtml += `
-      <div class="icc-ctx-banner duty">
-        <div>
-          <div class="icc-ctx-banner-title">
-            <span>⏱️</span><span>Monthly Performance Summary (<b>${esc(periodLabel)}</b>)</span>
-          </div>
-          <div class="icc-ctx-banner-sub">${esc(areaShort(areaName))} • Regular & Overtime Duty Summary</div>
-        </div>
-        <div>
-          <span class="badge" style="background:var(--brand-soft);color:var(--brand-text);font-weight:700;padding:4px 8px;border-radius:6px;font-size:11px;">${esc(periodLabel)}</span>
-        </div>
-      </div>
-
-      <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:8px;">
-        Monthly Key Indicators
-      </div>
-      <div class="icc-ctx-grid">
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Total Duty</span><span class="icc-ctx-kpi-val">${Math.round((Number(emp.totalDuty)||0)*10)/10}h</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Overtime</span><span class="icc-ctx-kpi-val">${Math.round((Number(emp.otHours)||0)*10)/10}h</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Avg In Time</span><span class="icc-ctx-kpi-val">${emp.avgInTimeStr || '08:00'}</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">4:30pm Days</span><span class="icc-ctx-kpi-val">${emp.plainDaysCount || 0}d</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Holiday Duty</span><span class="icc-ctx-kpi-val">${emp.holidayCount || 0}d</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Night Shifts</span><span class="icc-ctx-kpi-val">${emp.nightCount || 0}n</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Absent Days</span><span class="icc-ctx-kpi-val" style="color:${absCount > 0 ? '#dc2626' : 'var(--text)'};">${absCount}d</span></div>
-        <div class="icc-ctx-kpi"><span class="icc-ctx-kpi-label">Punch Miss</span><span class="icc-ctx-kpi-val" style="color:${punchCount > 0 ? '#d97706' : 'var(--text)'};">${punchCount}d</span></div>
-        ${!incMode ? `<div class="icc-ctx-kpi" style="border-color:var(--brand);"><span class="icc-ctx-kpi-label">Total Earned</span><span class="icc-ctx-kpi-val" style="color:var(--brand-text);">৳ ${Math.round(emp.totalEarned || 0)}</span></div>` : ''}
-      </div>
-    `;
-  }
-
-  bodyEl.innerHTML = bodyHtml;
-
-  const targetReportMonth = isMultiTime && loadedMonthsList.length ? loadedMonthsList[loadedMonthsList.length - 1] : cleanM;
-  let reportBtnText = '📊 Full Monthly Report →';
-  if (!incMode && (crit === 'duty' || crit === 'ot' || crit === 'earned' || crit === 'plain')) {
-    reportBtnText = '💰 Payslip & Work Log →';
-  } else if (incMode) {
-    reportBtnText = '📋 Monthly Work Log →';
-  }
-
-  footerEl.innerHTML = `
-    <button type="button" class="btn-secondary icc-ctx-profile-btn" onclick="openEmployeeProfileFromLeaderboard('${esc(emp.id)}')">👤 View Profile</button>
-    <button type="button" class="btn-primary icc-ctx-report-btn" onclick="openFullEmployeeReport('${esc(emp.id)}', '${esc(targetReportMonth)}')">${reportBtnText}</button>
-  `;
-
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
 
 async function viewEmployeeFromLeaderboard(empId, forceReport = false) {
   if (forceReport) {
@@ -1368,8 +849,6 @@ opts.push({ key: `month:${curYear}-${mStr}`, label: shortMonths[m - 1], mode: 'm
 opts.push({ key: 'mode:3m', label: 'Last 3M', mode: '3m' });
 opts.push({ key: 'mode:6m', label: 'Last 6M', mode: '6m' });
 opts.push({ key: 'mode:ytd', label: 'This Year So Far', mode: 'ytd' });
-opts.push({ key: 'mode:1y', label: 'Last 1Y (12M)', mode: '1y' });
-opts.push({ key: 'mode:alltime', label: 'All-Time', mode: 'alltime' });
 const _customLbl = (_iccCustomDateRange.start && _iccCustomDateRange.end && typeof formatShortDateRangeLabel === 'function')
   ? `📅 ${formatShortDateRangeLabel(_iccCustomDateRange.start, _iccCustomDateRange.end)}`
   : '📅 Select Date';
@@ -1392,7 +871,7 @@ sel.value = String(newYear);
 currentLbTimeMode = 'monthly';
 clampLbMonthToCalendar();   // e.g. Dec 2025 -> 2026 lands on the latest started month, not a future December
 renderIccPeriodStrip();
-startLeaderboardScan(false).then(() => renderIccDrillList());
+startLeaderboardScan(false);
 }
 
 function renderIccPeriodStrip() {
@@ -1419,6 +898,18 @@ try { activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: '
 }
 
 function openRankDrillDown(criterion) {
+if (criterion === 'earlyExit' && !(typeof isEarlyExitAllowedView === 'function' && isEarlyExitAllowedView())) {
+  criterion = 'duty';
+}
+if (getAppMode() === 'incharge' && criterion === 'earned') {
+  criterion = 'duty';
+}
+if (!iccDrillOpen && currentSideDrawerPage !== 'leaderboard') {
+  window._drillDirectFromPermPage = (typeof currentPermanentPage !== 'undefined' && currentPermanentPage) ? currentPermanentPage : 'search';
+} else if (!iccDrillOpen && currentSideDrawerPage === 'leaderboard') {
+  window._drillDirectFromPermPage = null;
+}
+window._lastDrillOpenTs = Date.now();
 const wasAlreadyOpen = iccDrillOpen;
 activeIccCriterion = criterion || 'duty';
 iccDrillOpen = true;
@@ -1438,7 +929,6 @@ probeAvailableMonths();
 activateLbCriteriaTab(activeIccCriterion);
 const view = document.getElementById('iccRankDrillView');
 const hub = document.getElementById('lbHubMenuWrap');
-const resCard = document.getElementById('lbResultCard');
 const quickCard = document.getElementById('inchargeQuickCard');
 const appHdr = document.getElementById('lbMainAppHeader');
 const initCard = document.getElementById('lbInitialCard');
@@ -1448,7 +938,6 @@ view.classList.add('active');
 view.classList.remove('filters-scroll-hidden');
 }
 if (hub) hub.style.display = 'none';
-if (resCard) resCard.style.display = 'none';
 if (quickCard) quickCard.style.display = 'none';
 if (appHdr) appHdr.style.display = 'none';
 if (initCard) initCard.style.display = 'none';
@@ -1456,23 +945,23 @@ if (scanCard) scanCard.style.display = 'none';
 if (window.RankLoader) window.RankLoader.relocate();
 if (typeof renderIccAreaSegBar === 'function') renderIccAreaSegBar();
 const titles = {
-duty: 'Best Duty RPPF',
-ot: 'Best OT RPPF',
-earned: 'Best Earning RPPF',
-plain: 'Top 4:30pm RPPF',
-lessDuty: 'Less Duty RPPF',
-lessOt: 'Less OT RPPF',
-otDays: 'Most OT Days RPPF',
-holiday: 'Most Holiday Duty RPPF',
-night: 'Most Night Duty RPPF',
-avgDuty: 'Average Duty Hour RPPF',
-avgInOut: 'Avg In Time RPPF',
-punch: 'Punch Problem RPPF',
-requisition: 'OT Requisition RPPF',
-nightIssue: 'Night Requisition (DN, Night not YES) RPPF',
-holidayReq: 'Holiday Requisition RPPF',
-earlyExit: 'Gate Pass / Early Exit RPPF',
-absent: 'Highest Absent (General Days) RPPF'
+duty: 'Best Duty',
+ot: 'Best OT',
+earned: 'Best Earning',
+plain: 'Top 4:30pm',
+lessDuty: 'Less Duty',
+lessOt: 'Less OT',
+otDays: 'OT Days',
+holiday: 'Holiday Duty',
+night: 'Night Duty',
+avgDuty: 'Avg Duty Hr',
+avgInOut: 'Avg In Time',
+punch: 'Punch Problem',
+requisition: 'OT Requisition',
+nightIssue: 'Night Requisition',
+holidayReq: 'Holiday Requisition',
+earlyExit: 'Early Exit',
+absent: 'Highest Absent'
 };
 const colHeaders = {
 duty: 'Duty Hrs',
@@ -1494,7 +983,8 @@ earlyExit: 'Early Exits',
 absent: 'Absent Days'
 };
 const titleEl = document.getElementById('iccDrillTitle');
-if (titleEl) titleEl.textContent = titles[activeIccCriterion] || 'Best Duty RPPF';
+if (titleEl) titleEl.textContent = titles[activeIccCriterion] || 'Best Duty';
+if (typeof closeIccCritPicker === 'function') closeIccCritPicker();
 const colEl = document.getElementById('iccMetricColHeader');
 if (colEl) colEl.textContent = colHeaders[activeIccCriterion] || 'Duty Hrs';
 document.querySelectorAll('.icc-crit-tab').forEach(btn => {
@@ -1522,23 +1012,30 @@ btn.classList.toggle('active', btn.getAttribute('data-icc-area') === curArea);
 });
 if (!wasAlreadyOpen || !document.getElementById('iccYearSelect')) renderIccPeriodStrip();
 renderIccDrillList();
+if (typeof updateNavHighlights === 'function') updateNavHighlights();
+const _curDept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
+const _needsInitialLoad = !currentLeaderboardResult
+  || (currentLeaderboardResult.dept || 'PR') !== _curDept
+  || (currentLbTimeMode === 'monthly' && currentLeaderboardResult.month !== (typeof getCurrentMonth === 'function' ? getCurrentMonth() : ''));
+if (typeof initTroubleshootPage === 'function' && _needsInitialLoad) {
+  initTroubleshootPage(false);
+}
 }
 
 function closeRankDrillDown() {
+if (typeof closeIccCritPicker === 'function') closeIccCritPicker();
 iccDrillOpen = false;
 document.body.classList.remove('nav-scroll-hidden', 'drawer-fullscreen-active');
 const lbPage = document.getElementById('page-leaderboard');
 if (lbPage) lbPage.classList.remove('full-screen-drawer');
 const view = document.getElementById('iccRankDrillView');
 const hub = document.getElementById('lbHubMenuWrap');
-const resCard = document.getElementById('lbResultCard');
 const quickCard = document.getElementById('inchargeQuickCard');
 const appHdr = document.getElementById('lbMainAppHeader');
 if (view) {
 view.classList.remove('active', 'filters-scroll-hidden');
 }
 if (hub) hub.style.display = 'flex';
-if (resCard) resCard.style.display = 'none';
 if (quickCard) quickCard.style.display = 'block';
 if (appHdr) appHdr.style.display = 'flex';
 if (currentLeaderboardResult) {
@@ -1617,32 +1114,13 @@ const moreHtml = remaining > 0
 body.innerHTML = firstBatch.map(e => buildIccRowHtml(e, myId, adminActive)).join('') + moreHtml;
 }
 
-const _prevOpenRankDrillDown = openRankDrillDown;
-openRankDrillDown = function(criterion) {
-  // Early Exit / Gate Pass is private: In-Charge and Admin only
-  if (criterion === 'earlyExit' && !(typeof isEarlyExitAllowedView === 'function' && isEarlyExitAllowedView())) {
-    criterion = 'duty';
+function openRankDrillFromAnywhere(criterion) {
+  openRankDrillDown(criterion);
+  if (typeof syncRouteHash === 'function') {
+    try { syncRouteHash('leaderboard'); } catch (_e) {}
   }
-  if (getAppMode() === 'incharge' && criterion === 'earned') {
-    criterion = 'duty';
-  }
-  if (!iccDrillOpen && currentSideDrawerPage !== 'leaderboard') {
-    window._drillDirectFromPermPage = (typeof currentPermanentPage !== 'undefined' && currentPermanentPage) ? currentPermanentPage : 'search';
-  } else if (!iccDrillOpen && currentSideDrawerPage === 'leaderboard') {
-    window._drillDirectFromPermPage = null;
-  }
-  window._lastDrillOpenTs = Date.now();
-  const res = _prevOpenRankDrillDown(criterion);
-  if (typeof updateNavHighlights === 'function') updateNavHighlights();
-  const _curDept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
-  const _needsInitialLoad = !currentLeaderboardResult
-    || (currentLeaderboardResult.dept || 'PR') !== _curDept
-    || (currentLbTimeMode === 'monthly' && currentLeaderboardResult.month !== (typeof getCurrentMonth === 'function' ? getCurrentMonth() : ''));
-  if (typeof initTroubleshootPage === 'function' && _needsInitialLoad) {
-    initTroubleshootPage(false);
-  }
-  return res;
-};
+}
+if (typeof window !== 'undefined') window.openRankDrillFromAnywhere = openRankDrillFromAnywhere;
 if (typeof closeSideDrawer === 'function' && !closeSideDrawer.__drillGuarded) {
   const _origCloseSideDrawer = closeSideDrawer;
   closeSideDrawer = function() {
@@ -1703,3 +1181,112 @@ function refreshTroubleshootPage() {
 window.initTroubleshootPage = initTroubleshootPage;
 window.refreshTroubleshootPage = refreshTroubleshootPage;
 window.triggerTroubleshootLazyScan = initTroubleshootPage;
+
+/* ===== Design 1: Single-Row Pill Stepper & Quick Criterion Picker ===== */
+const ICC_CRITERIA_LIST = [
+  { key: 'duty', label: 'Best Duty', group: 'Top Rankings' },
+  { key: 'ot', label: 'Best OT', group: 'Top Rankings' },
+  { key: 'earned', label: 'Best Earning', group: 'Top Rankings', hideInIncharge: true },
+  { key: 'plain', label: 'Top 4:30pm', group: 'Days & Shifts' },
+  { key: 'otDays', label: 'OT Days', group: 'Days & Shifts' },
+  { key: 'holiday', label: 'Holiday Duty', group: 'Days & Shifts' },
+  { key: 'night', label: 'Night Duty', group: 'Days & Shifts' },
+  { key: 'lessDuty', label: 'Less Duty', group: 'Low Performers' },
+  { key: 'lessOt', label: 'Less OT', group: 'Low Performers' },
+  { key: 'avgDuty', label: 'Avg Duty Hr', group: 'In-Charge Analytics', inchargeOnly: true },
+  { key: 'avgInOut', label: 'Avg In Time', group: 'In-Charge Analytics', inchargeOnly: true },
+  { key: 'absent', label: 'Highest Absent', group: 'Issues & Checks' },
+  { key: 'earlyExit', label: 'Early Exit', group: 'Issues & Checks', earlyExitOnly: true },
+  { key: 'punch', label: 'Punch Problem', group: 'Issues & Checks' },
+  { key: 'requisition', label: 'OT Requisition', group: 'Issues & Checks' },
+  { key: 'nightIssue', label: 'Night Requisition', group: 'Issues & Checks' },
+  { key: 'holidayReq', label: 'Holiday Requisition', group: 'Issues & Checks' }
+];
+
+function getVisibleIccCriteria() {
+  const isIncMode = typeof getAppMode === 'function' && getAppMode() === 'incharge';
+  const isIncOrAdmin = isIncMode || (typeof isAdminLoggedIn === 'function' && isAdminLoggedIn());
+  const allowEarly = typeof isEarlyExitAllowedView === 'function' ? isEarlyExitAllowedView() : isIncOrAdmin;
+  return ICC_CRITERIA_LIST.filter(c => {
+    if (c.hideInIncharge && isIncMode) return false;
+    if (c.inchargeOnly && !isIncOrAdmin) return false;
+    if (c.earlyExitOnly && !allowEarly) return false;
+    return true;
+  });
+}
+
+function stepIccCriterion(delta) {
+  const list = getVisibleIccCriteria();
+  if (!list.length) return;
+  const curKey = (typeof activeIccCriterion !== 'undefined' && activeIccCriterion) ? activeIccCriterion : 'duty';
+  let idx = list.findIndex(c => c.key === curKey);
+  if (idx < 0) idx = 0;
+  const next = list[(idx + (delta >= 0 ? 1 : -1) + list.length) % list.length];
+  if (next) openRankDrillDown(next.key);
+}
+
+function renderIccCritPickerMenu() {
+  const menu = document.getElementById('iccCritPickerMenu');
+  if (!menu) return;
+  const list = getVisibleIccCriteria();
+  const curKey = (typeof activeIccCriterion !== 'undefined' && activeIccCriterion) ? activeIccCriterion : 'duty';
+  const groups = [];
+  const byGroup = {};
+  list.forEach(c => {
+    if (!byGroup[c.group]) { byGroup[c.group] = []; groups.push(c.group); }
+    byGroup[c.group].push(c);
+  });
+  menu.innerHTML = groups.map(g => {
+    const items = byGroup[g].map(c =>
+      `<button type="button" role="option" aria-selected="${c.key === curKey ? 'true' : 'false'}" class="icc-crit-picker-item${c.key === curKey ? ' active' : ''}" onclick="selectIccCriterionFromPicker('${c.key}')">${esc(c.label)}</button>`
+    ).join('');
+    return `<div class="icc-crit-picker-group">${esc(g)}</div><div class="icc-crit-picker-grid">${items}</div>`;
+  }).join('');
+}
+
+function selectIccCriterionFromPicker(key) {
+  closeIccCritPicker();
+  openRankDrillDown(key);
+}
+
+function toggleIccCritPicker() {
+  const menu = document.getElementById('iccCritPickerMenu');
+  const btn = document.getElementById('iccCritPickerBtn');
+  if (!menu) return;
+  const opening = menu.style.display === 'none' || !menu.style.display;
+  if (opening) {
+    renderIccCritPickerMenu();
+    menu.style.display = 'block';
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  } else {
+    closeIccCritPicker();
+  }
+}
+
+function closeIccCritPicker() {
+  const menu = document.getElementById('iccCritPickerMenu');
+  const btn = document.getElementById('iccCritPickerBtn');
+  if (menu) menu.style.display = 'none';
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+if (typeof document !== 'undefined' && !window.__iccCritPickerDocBound) {
+  window.__iccCritPickerDocBound = true;
+  document.addEventListener('click', (ev) => {
+    const menu = document.getElementById('iccCritPickerMenu');
+    if (!menu || menu.style.display === 'none') return;
+    if (ev.target.closest('#iccCritPickerMenu') || ev.target.closest('#iccCritPickerBtn')) return;
+    closeIccCritPicker();
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') closeIccCritPicker();
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.getVisibleIccCriteria = getVisibleIccCriteria;
+  window.stepIccCriterion = stepIccCriterion;
+  window.toggleIccCritPicker = toggleIccCritPicker;
+  window.closeIccCritPicker = closeIccCritPicker;
+  window.selectIccCriterionFromPicker = selectIccCriterionFromPicker;
+}

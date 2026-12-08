@@ -106,7 +106,11 @@ function attachLazyCriterionGetters(targetObj, getBaseList, monthStr, opts) {
       const base = getBaseList();
       ensureEmpAvgStats(base, monthStr);
       return [...base].sort((a,b) => (getGeneralAbsentCount(b, monthStr) - getGeneralAbsentCount(a, monthStr)) || ((b.totalDuty || 0) - (a.totalDuty || 0)) || ((b.otHours || 0) - (a.otHours || 0)));
-    }
+    },
+    sortedByOtDays: () => [...getBaseList()].sort((a,b) => (getEmpOtDays(b) - getEmpOtDays(a)) || ((b.otHours || 0) - (a.otHours || 0)) || ((b.totalDuty || 0) - (a.totalDuty || 0))),
+    sortedByHoliday: () => [...getBaseList()].sort((a,b) => (Number(b.holidayCount || 0) - Number(a.holidayCount || 0)) || ((b.totalDuty || 0) - (a.totalDuty || 0))),
+    sortedByNight: () => [...getBaseList()].sort((a,b) => (Number(b.nightCount || 0) - Number(a.nightCount || 0)) || ((b.totalDuty || 0) - (a.totalDuty || 0))),
+    sortedByEarlyExit: () => [...getBaseList()].filter(e => (typeof getEarlyExitCount === 'function' ? getEarlyExitCount(e) : 0) > 0).sort((a,b) => (getEarlyExitCount(b) - getEarlyExitCount(a)) || (String(a.name || '').localeCompare(String(b.name || ''))))
   };
   Object.keys(defs).forEach(prop => {
     Object.defineProperty(targetObj, prop, {
