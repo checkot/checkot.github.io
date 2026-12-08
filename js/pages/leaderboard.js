@@ -114,8 +114,12 @@ avgOutDetailStr: (nightOutCnt && dayOutCnt)
 }
 
 let _lbScanSeq = 0;
+let _lbLastError = null;
 const _lbPayloadMemoryCache = {};
-if (typeof window !== 'undefined') window._lbPayloadMemoryCache = _lbPayloadMemoryCache;
+if (typeof window !== 'undefined') {
+  window._lbPayloadMemoryCache = _lbPayloadMemoryCache;
+  window._lbLastError = _lbLastError;
+}
 
 let _iccCustomDateRange = { start: '', end: '' };
 if (typeof window !== 'undefined') window._iccCustomDateRange = _iccCustomDateRange;
@@ -262,18 +266,33 @@ async function _startLeaderboardScanCore(forceRescan = false, targetMonth, targe
 const month = targetMonth || _getLbEffectiveMonth(targetMode || currentLbTimeMode, getCurrentMonth());
 const timeMode = targetMode || currentLbTimeMode || 'monthly';
 isScanning = true;
+_lbLastError = null;
+if (typeof window !== 'undefined') window._lbLastError = null;
 document.getElementById('lbInitialCard').style.display = "none";
 document.getElementById('lbScanCard').style.display = (typeof iccDrillOpen !== 'undefined' && iccDrillOpen) ? "none" : "block";
 document.getElementById('lbResultCard').style.display = "none";
 const counter = document.getElementById('lbScanCounter');
 const fill = document.getElementById('lbScanFill');
 const hint = document.getElementById('lbScanHint');
-if (counter) counter.innerText = "Verifying data, please wait...";
-if (fill) fill.style.width = "35%";
-if (hint) hint.innerText = "Verifying data, please wait...";
+const _setProgress = (pct, text) => {
+  if (mySeq !== _lbScanSeq) return;
+  if (fill && pct != null) fill.style.width = `${Math.max(5, Math.min(100, pct))}%`;
+  if (counter && text) counter.innerText = text;
+  if (hint && text) hint.innerText = text;
+  if (window.RankLoader && typeof window.RankLoader.setProgress === 'function' && text) {
+    window.RankLoader.setProgress(text);
+  }
+};
+_setProgress(15, "Verifying directory & data...");
 try {
 await loadAreaMap();
 if (mySeq !== _lbScanSeq) return;
+const hasRealAreaMap = (typeof AREA_MAP_IS_REAL !== 'undefined' ? AREA_MAP_IS_REAL : (typeof AREA_MAP !== 'undefined' && Object.keys(AREA_MAP).length > 1));
+if (!hasRealAreaMap) {
+  const err = new Error('Slow or unstable network: could not load employee directory (areas.json). Please retry.');
+  err.lbErrorType = 'network';
+  throw err;
+}
 populateAreaDropdown();
 const subLbl = document.getElementById('lbSubtitle');
 if (subLbl) {
@@ -284,6 +303,10 @@ subLbl.innerText = timeMode === 'monthly' ? month
 : timeMode === '1y' ? `Last 12 Months (upto ${month})`
 : `All-Time Best (${month.split('-')[0]})`;
 }
+const onBatchProgress = (done, total) => {
+  const pct = total > 0 ? Math.round(20 + (done / total) * 75) : 50;
+  _setProgress(pct, `Loading months (${done}/${total})...`);
+};
 if (timeMode === 'custom') {
 const parts = String(month || '').split('..');
 const startIso = parts[0] || _iccCustomDateRange.start;
@@ -292,24 +315,30 @@ if (startIso && endIso && typeof aggregateCustomDateRangeEmployees === 'function
   if (subLbl && typeof formatShortDateRangeLabel === 'function') {
     subLbl.innerText = `Custom: ${formatShortDateRangeLabel(startIso, endIso)}`;
   }
-  const { merged, months } = await aggregateCustomDateRangeEmployees(startIso, endIso, forceRescan);
+  const aggRes = await aggregateCustomDateRangeEmployees(startIso, endIso, forceRescan, { retries: 2, concurrency: 2, onProgress: onBatchProgress });
   if (mySeq !== _lbScanSeq) return;
-  if (merged && merged.length > 0) {
-    const lbPayload = buildLeaderboardPayloadFromList(month, merged);
+  if (aggRes && aggRes.incomplete && Array.isArray(aggRes.failedMonths) && aggRes.failedMonths.length > 0) {
+    const err = new Error(`Slow or unstable network: failed to load ${aggRes.failedMonths.length} month(s) (${aggRes.failedMonths.join(', ')}) after retries. Partial ranking hidden for accuracy.`);
+    err.lbErrorType = 'network';
+    err.failedMonths = aggRes.failedMonths;
+    throw err;
+  }
+  if (aggRes && aggRes.merged && aggRes.merged.length > 0) {
+    const lbPayload = buildLeaderboardPayloadFromList(month, aggRes.merged);
     lbPayload.timeMode = 'custom';
     lbPayload.customRange = { start: startIso, end: endIso };
-    lbPayload.loadedMonths = months;
+    lbPayload.loadedMonths = aggRes.actualLoadedMonths || aggRes.months || [];
     if (memKey) _lbPayloadMemoryCache[memKey] = lbPayload;
     currentLeaderboardResult = lbPayload;
-    if (fill) fill.style.width = "100%";
+    _setProgress(100, "Ranking ready");
     renderLeaderboardResult(lbPayload);
     document.getElementById('lbScanCard').style.display = "none";
     document.getElementById('lbResultCard').style.display = "none";
     return;
   }
-  currentLeaderboardResult = null;
-  if (iccDrillOpen) renderIccDrillList();
-  return;
+  const err = new Error('No data found for the selected date range.');
+  err.lbErrorType = 'not_found';
+  throw err;
 }
 }
 if (timeMode !== 'monthly') {
@@ -318,56 +347,76 @@ const monthsToLoad = timeMode === '3m' ? getPreviousMonthStrings(month, 3)
 : timeMode === 'ytd' ? getYearToDateMonths(month)
 : timeMode === '1y' ? getPreviousMonthStrings(month, 12)
 : getAllTime2026Months(month);
-const { merged } = await aggregateMultiMonthEmployees(monthsToLoad, forceRescan);
+const aggRes = await aggregateMultiMonthEmployees(monthsToLoad, forceRescan, { retries: 2, concurrency: 2, onProgress: onBatchProgress });
 if (mySeq !== _lbScanSeq) return;
-if (merged && merged.length > 0) {
-const lbPayload = buildLeaderboardPayloadFromList(month, merged);
+if (aggRes && aggRes.incomplete && Array.isArray(aggRes.failedMonths) && aggRes.failedMonths.length > 0) {
+  const err = new Error(`Slow or unstable network: failed to load ${aggRes.failedMonths.length} of ${monthsToLoad.length} months (${aggRes.failedMonths.join(', ')}) after retries. Partial ranking hidden for accuracy.`);
+  err.lbErrorType = 'network';
+  err.failedMonths = aggRes.failedMonths;
+  throw err;
+}
+if (aggRes && aggRes.merged && aggRes.merged.length > 0) {
+const lbPayload = buildLeaderboardPayloadFromList(month, aggRes.merged);
 lbPayload.timeMode = timeMode;
-lbPayload.loadedMonths = monthsToLoad;
+lbPayload.loadedMonths = (aggRes.actualLoadedMonths && aggRes.actualLoadedMonths.length) ? aggRes.actualLoadedMonths : monthsToLoad;
 if (memKey) _lbPayloadMemoryCache[memKey] = lbPayload;
 currentLeaderboardResult = lbPayload;
-if (fill) fill.style.width = "100%";
+_setProgress(100, "Ranking ready");
 renderLeaderboardResult(lbPayload);
 document.getElementById('lbScanCard').style.display = "none";
 document.getElementById('lbResultCard').style.display = "none";
 return;
 }
+const err = new Error('No ranking data found for this period.');
+err.lbErrorType = 'not_found';
+throw err;
 }
-const prevM = getPrevMonthStr(month);
-const [fastList] = await Promise.all([
-  fetchMonthPreIndexedData(month, forceRescan),
-  prevM ? fetchMonthPreIndexedData(prevM, false, false).catch(() => null) : Promise.resolve(null)
-]);
+// Monthly mode: fetch primary month FIRST so prevM never competes for slow-network bandwidth
+_setProgress(35, `Loading ${month}...`);
+const mainRes = (typeof fetchMonthWithStatus === 'function')
+  ? await fetchMonthWithStatus(month, { forceFresh: forceRescan, persist: true, retries: 2, allowSlimFallback: false })
+  : { status: 'ok', employees: await fetchMonthPreIndexedData(month, forceRescan) };
 if (mySeq !== _lbScanSeq) return;
+if (mainRes && mainRes.status === 'network_error') {
+  const err = new Error(`Slow or unstable network: could not load ${month} data after retries. Please check your connection and retry.`);
+  err.lbErrorType = 'network';
+  err.failedMonths = [month];
+  throw err;
+}
+const fastList = mainRes && mainRes.employees;
 if (fastList && fastList.length > 0) {
+const prevM = getPrevMonthStr(month);
+if (prevM) {
+  _setProgress(75, `Checking previous month night shifts...`);
+  if (typeof fetchMonthWithStatus === 'function') {
+    await fetchMonthWithStatus(prevM, { forceFresh: false, persist: false, retries: 0, timeoutMs: 8000, allowSlimFallback: false }).catch(() => null);
+  } else {
+    await fetchMonthPreIndexedData(prevM, false, false).catch(() => null);
+  }
+  if (mySeq !== _lbScanSeq) return;
+}
 const lbPayload = buildLeaderboardPayloadFromList(month, fastList);
 lbPayload.timeMode = 'monthly';
+lbPayload.dataSource = mainRes.source || 'network';
 if (memKey) _lbPayloadMemoryCache[memKey] = lbPayload;
 setLeaderboardCache(month, lbPayload);
 currentLeaderboardResult = lbPayload;
-if (fill) fill.style.width = "100%";
+_setProgress(100, "Ranking ready");
 renderLeaderboardResult(lbPayload);
 document.getElementById('lbScanCard').style.display = "none";
 document.getElementById('lbResultCard').style.display = "none";
 return;
 }
-if (!forceRescan) {
-const cached = getLeaderboardCache(month);
-if (cached && Array.isArray(cached.allEmployees)) {
-const lbPayload = buildLeaderboardPayloadFromList(month, cached.allEmployees);
-currentLeaderboardResult = lbPayload;
-fill.style.width = "100%";
-renderLeaderboardResult(lbPayload);
-document.getElementById('lbScanCard').style.display = "none";
-document.getElementById('lbResultCard').style.display = "none";
-isScanning = false;
-return;
-}
-}
-throw new Error(`${month} data was not found on the server.`);
+const notFoundErr = new Error(`${month} data was not found on the server.`);
+notFoundErr.lbErrorType = 'not_found';
+throw notFoundErr;
 } catch (e) {
 console.warn(e);
-if (hint) hint.innerText = e.message;
+const errType = (e && e.lbErrorType) || 'not_found';
+const errMsg = (e && e.message) ? e.message : 'Failed to load ranking data.';
+_lbLastError = { type: errType, message: errMsg, failedMonths: (e && e.failedMonths) || [] };
+if (typeof window !== 'undefined') window._lbLastError = _lbLastError;
+if (hint) hint.innerText = errMsg;
 ['hubValPunch', 'hubValReq', 'hubValNightIssue', 'hubValHolidayReq'].forEach(id => {
   const el = document.getElementById(id);
   if (el) el.textContent = '—';
@@ -377,10 +426,27 @@ if (hint) hint.innerText = e.message;
 currentLeaderboardResult = null;
 isScanning = false;
 setTimeout(() => {
+if (mySeq !== _lbScanSeq) return;
 document.getElementById('lbScanCard').style.display = "none";
-if (!iccDrillOpen) document.getElementById('lbInitialCard').style.display = "block";
-else { currentLeaderboardResult = null; renderIccDrillList(); }
-}, 600);
+if (!iccDrillOpen) {
+  const initCard = document.getElementById('lbInitialCard');
+  if (initCard) {
+    const emptyEl = initCard.querySelector('.empty-msg');
+    const btnEl = initCard.querySelector('button');
+    const hintEl = initCard.querySelector('.scan-hint');
+    if (errType === 'network') {
+      if (emptyEl) emptyEl.textContent = errMsg;
+      if (btnEl) btnEl.textContent = '↻ Retry Loading Ranking';
+      if (hintEl) hintEl.textContent = 'Partial data is hidden to prevent inaccurate rankings.';
+    } else {
+      if (emptyEl) emptyEl.textContent = errMsg;
+      if (btnEl) btnEl.textContent = '↻ Try Again';
+      if (hintEl) hintEl.textContent = 'Select another month above or tap Try Again.';
+    }
+    initCard.style.display = "block";
+  }
+} else { currentLeaderboardResult = null; renderIccDrillList(); }
+}, 300);
 }
 }
 
@@ -1492,6 +1558,14 @@ if (!body) return;
 if (!currentLeaderboardResult) {
 if (myBanner) myBanner.style.display = 'none';
 if (typeof isScanning !== 'undefined' && isScanning) return;   // loader is showing
+if (_lbLastError && _lbLastError.type === 'network') {
+  body.innerHTML = `<div class="empty-msg" style="padding:20px 16px;text-align:center;">
+    <div style="font-weight:800;color:#dc2626;margin-bottom:6px;">Network Error — Incomplete Data</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.45;">${esc(_lbLastError.message)}</div>
+    <button type="button" class="btn-primary" style="width:auto;min-height:38px;padding:0 18px;font-size:13px;" onclick="startLeaderboardScan(true)">↻ Retry Now</button>
+  </div>`;
+  return;
+}
 const _ym = getCurrentMonth();
 const _MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const _pm = /^(\d{4})-(\d{2})$/.exec(_ym);

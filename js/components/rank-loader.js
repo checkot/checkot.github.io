@@ -414,5 +414,13 @@
     if (mounted && want) place();
   }
 
-  window.RankLoader = { show: show, hide: hide, relocate: relocate };
+  function setProgress(text) {
+    if (!text) return;
+    label = String(text);
+    if (mounted && want && subEl) {
+      setSub(label);
+    }
+  }
+
+  window.RankLoader = { show: show, hide: hide, relocate: relocate, setProgress: setProgress };
 })();

@@ -1165,7 +1165,7 @@ if (location.protocol === 'http:' || location.protocol === 'https:') urls.push(n
 const remoteUrl = REMOTE_BASE_URL + filename;
 if (!urls.includes(remoteUrl)) urls.push(remoteUrl);
 let lastErr = null;
-const limit = timeoutMs || 12000;
+const limit = timeoutMs || 20000;
 for (const u of urls) {
 // Without a timeout a stalled mobile connection leaves the fetch pending forever and the UI stuck on "Verifying data".
 const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -1173,22 +1173,114 @@ const timer = ctrl ? setTimeout(() => ctrl.abort(), limit) : null;
 try {
 const resp = await fetch(u, ctrl ? { cache: 'no-store', signal: ctrl.signal } : { cache: 'no-store' });
 if (resp.ok) return await resp.json();
-lastErr = new Error('HTTP ' + resp.status + ' for ' + filename);
-} catch (e) { lastErr = e; }
+const httpErr = new Error('HTTP ' + resp.status + ' for ' + filename);
+httpErr.httpStatus = resp.status;
+lastErr = httpErr;
+// If the primary URL returned a definitive 404 and the fallback is identical or same host, no need to retry another URL
+if (resp.status === 404 && urls.length === 1) break;
+} catch (e) {
+if (e && e.name === 'AbortError') {
+  e.isTimeout = true;
+}
+if (e && typeof e === 'object') e.isNetwork = true;
+lastErr = e;
+}
 finally { if (timer) clearTimeout(timer); }
 }
 throw lastErr || new Error('Failed to load ' + filename);
 }
 /* const _monthInflight = {}; declared in js/core/state.js */
 /* const _monthPersisted = {}; declared in js/core/state.js */
-function fetchMonthPreIndexedData(month, forceFresh = false, persist = true) {
-const currentDept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
-const key = currentDept + '_' + month + (forceFresh ? '|fresh' : '');
-if (_monthInflight[key]) return _monthInflight[key];
-const p = _fetchMonthImpl(month, forceFresh, persist).finally(() => { delete _monthInflight[key]; });
-_monthInflight[key] = p;
-return p;
+const _monthStatusInflight = {};
+
+function _isClosedCalendarMonth(ym) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(ym || ''));
+  if (!m) return false;
+  const now = new Date();
+  const y = +m[1], mo = +m[2];
+  return (y < now.getFullYear()) || (y === now.getFullYear() && mo < (now.getMonth() + 1));
 }
+
+function _listHasDailyRows(list) {
+  if (!Array.isArray(list) || !list.length) return false;
+  for (let i = 0; i < Math.min(list.length, 15); i++) {
+    if (list[i] && Array.isArray(list[i].daily) && list[i].daily.length > 0) return true;
+  }
+  return false;
+}
+
+function _sleepMs(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function _normalizeMonthEmployeeList(list, month, currentDept) {
+  const ID_ALIASES = {
+    'CL6515': '556515', '556515': 'CL6515',
+    'CL6531': '556531', '556531': 'CL6531'
+  };
+  let normalized = list.map(e => {
+    const u = String(e.id || '').toUpperCase().trim();
+    const cleanId = ID_ALIASES[u] || u;
+    const d = (typeof AREA_DETAILS !== 'undefined' && AREA_DETAILS && (AREA_DETAILS[u] || AREA_DETAILS[cleanId])) || (typeof getEmpMeta === 'function' ? { s: getEmpMeta(u).sub } : {});
+    const subVal = e.sub || e.subsection || d.s || '';
+    const mappedArea = (typeof AREA_MAP !== 'undefined' && AREA_MAP) ? (AREA_MAP[u] || AREA_MAP[cleanId]) : null;
+    const fallbackArea = currentDept === 'QA' ? 'Unassigned' : ((e.isRppf !== false) ? getAreaForId(u, true) : (e.area || 'Other facility'));
+    const obj = {
+      ...e,
+      id: u,
+      dept: e.dept || currentDept,
+      isRppf: e.isRppf !== false,
+      area: mappedArea || e.area || fallbackArea,
+      sub: subVal,
+      subsection: subVal
+    };
+    if (Array.isArray(obj.daily) && obj.daily.length > 0) _buildEmpDayMap(obj);
+    getEmpOtDays(obj);
+    didEmpWorkNightOnLastDay(obj, month);
+    return obj;
+  });
+
+  if (currentDept === 'QA') {
+    normalized = normalized.filter(e => {
+      if (e.dept) return e.dept === 'QA';
+      const d = (typeof getDepartmentForArea === 'function') ? getDepartmentForArea(e.area) : ((typeof getDeptForArea === 'function') ? getDeptForArea(e.area) : null);
+      return d === 'QA';
+    });
+  } else {
+    normalized = normalized.filter(e => {
+      if (e.dept) return e.dept === 'PR';
+      const d = (typeof getDepartmentForArea === 'function') ? getDepartmentForArea(e.area) : ((typeof getDeptForArea === 'function') ? getDeptForArea(e.area) : null);
+      return d === 'PR' || d === null;
+    });
+  }
+
+  normalized.forEach(e => applyTypeOverride(e, month));
+  return normalized;
+}
+
+function fetchMonthWithStatus(month, opts = {}) {
+  const currentDept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
+  const forceFresh = Boolean(opts.forceFresh);
+  const allowSlimFallback = Boolean(opts.allowSlimFallback);
+  const key = currentDept + '_' + month + (forceFresh ? '|fresh' : '') + (allowSlimFallback ? '|slim' : '');
+  if (_monthStatusInflight[key]) return _monthStatusInflight[key];
+  const p = _fetchMonthWithStatusImpl(month, opts, currentDept).finally(() => { delete _monthStatusInflight[key]; });
+  _monthStatusInflight[key] = p;
+  return p;
+}
+if (typeof window !== 'undefined') window.fetchMonthWithStatus = fetchMonthWithStatus;
+
+function fetchMonthPreIndexedData(month, forceFresh = false, persist = true) {
+  const currentDept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
+  const key = currentDept + '_' + month + (forceFresh ? '|fresh' : '');
+  if (_monthInflight[key]) return _monthInflight[key];
+  const p = fetchMonthWithStatus(month, { forceFresh, persist, retries: 2, allowSlimFallback: true })
+    .then(res => (res && res.status === 'ok' && Array.isArray(res.employees) ? res.employees : null))
+    .finally(() => { delete _monthInflight[key]; });
+  _monthInflight[key] = p;
+  return p;
+}
+
 function persistMonthCache(month, employees) {
 const currentDept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
 const run = () => {
@@ -1206,122 +1298,152 @@ localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), dept: currentDep
 };
 if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 3000 }); else setTimeout(run, 400);
 }
-async function _fetchMonthImpl(month, forceFresh = false, persist = true) {
-const currentDept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
-if (!forceFresh && monthIndexMemoryCache[month]) {
-if (persist && !_monthPersisted[month]) { _monthPersisted[month] = true; persistMonthCache(month, monthIndexMemoryCache[month]); }
-return monthIndexMemoryCache[month];
-}
-try {
-let data = null;
-if (currentDept === 'QA') {
-  try {
-    data = await fetchJsonResource(`data/qa/${month}.json`);
-  } catch (errQA) {
-    data = null;
+
+async function _fetchMonthWithStatusImpl(month, opts = {}, currentDept) {
+const forceFresh = Boolean(opts.forceFresh);
+const persist = opts.persist !== false;
+const retries = Number.isFinite(opts.retries) ? Math.max(0, opts.retries) : 2;
+const allowSlimFallback = Boolean(opts.allowSlimFallback);
+const timeoutMs = opts.timeoutMs || 20000;
+
+// 1. In-memory cache hit
+if (!forceFresh && monthIndexMemoryCache[month] && monthIndexMemoryCache[month].length > 0) {
+  const memList = monthIndexMemoryCache[month];
+  const hasFull = _listHasDailyRows(memList);
+  if (hasFull || allowSlimFallback) {
+    if (persist && !_monthPersisted[month]) { _monthPersisted[month] = true; persistMonthCache(month, memList); }
+    return { status: 'ok', employees: memList, source: 'memory', hasFullDaily: hasFull };
   }
-} else {
-  data = await fetchJsonResource(`data/${month}.json`);
 }
-const list = Array.isArray(data) ? data : (Array.isArray(data?.employees) ? data.employees : null);
-if (list && list.length > 0) {
-// Auto-invalidate stale localStorage report/compare/leaderboard caches whenever server updatedAt changes
-try {
-  const srvVer = (data && typeof data === 'object' && data.updatedAt) ? String(data.updatedAt) : '';
-  if (srvVer && typeof localStorage !== 'undefined' && typeof MONTH_DATA_VER_PREFIX !== 'undefined') {
-    const verKey = MONTH_DATA_VER_PREFIX + currentDept + '_' + month;
-    const prevVer = localStorage.getItem(verKey);
-    if (prevVer && prevVer !== srvVer) {
-      const rm = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (!k) continue;
-        if ((k.startsWith(CACHE_PREFIX) && k.includes(month)) ||
-            (k.startsWith(COMPARE_CACHE_PREFIX) && k.includes(month)) ||
-            k.startsWith(LEADERBOARD_PREFIX)) {
-          rm.push(k);
-        }
+
+// 2. Fast IndexedDB full-data hit for closed past months (preserves `daily` rows!)
+if (!forceFresh && _isClosedCalendarMonth(month) && typeof window !== 'undefined' && window.RppfMonthIDB) {
+  try {
+    const idbRec = await window.RppfMonthIDB.get(currentDept, month);
+    if (idbRec && Array.isArray(idbRec.employees) && idbRec.employees.length > 0 && _listHasDailyRows(idbRec.employees) && (Date.now() - (idbRec.ts || 0) < CACHE_TTL_MS)) {
+      await loadAreaMap();
+      const normalized = _normalizeMonthEmployeeList(idbRec.employees, month, currentDept);
+      monthIndexMemoryCache[month] = normalized;
+      getMonthDatasetMeta(month);
+      return { status: 'ok', employees: normalized, source: 'idb', hasFullDaily: true };
+    }
+  } catch (e) {}
+}
+
+// 3. Network fetch with automatic retry on transient network/timeout failures (never retries HTTP 404)
+// If the browser explicitly reports offline, skip network retries and jump straight to IndexedDB cache (<1s)
+const targetPath = currentDept === 'QA' ? `data/qa/${month}.json` : `data/${month}.json`;
+let data = null;
+let lastErr = null;
+let isNotFound = false;
+const isBrowserOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+
+if (isBrowserOffline) {
+  lastErr = new Error('Device is offline');
+  lastErr.isNetwork = true;
+} else {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      data = await fetchJsonResource(targetPath, timeoutMs);
+      lastErr = null;
+      break;
+    } catch (err) {
+      lastErr = err;
+      if (err && err.httpStatus === 404) {
+        isNotFound = true;
+        break;
       }
-      rm.forEach(k => localStorage.removeItem(k));
-      if (typeof _lbPayloadMemoryCache !== 'undefined' && _lbPayloadMemoryCache) {
-        Object.keys(_lbPayloadMemoryCache).forEach(k => delete _lbPayloadMemoryCache[k]);
-      }
-      if (typeof _multiMonthAggCache !== 'undefined' && _multiMonthAggCache) {
-        Object.keys(_multiMonthAggCache).forEach(k => delete _multiMonthAggCache[k]);
+      if (attempt < retries) {
+        await _sleepMs(attempt === 0 ? 800 : 1800);
       }
     }
-    if (prevVer !== srvVer) localStorage.setItem(verKey, srvVer);
   }
-} catch (e) {}
-await loadAreaMap();
-const ID_ALIASES = {
-  'CL6515': '556515', '556515': 'CL6515',
-  'CL6531': '556531', '556531': 'CL6531'
-};
-let normalized = list.map(e => {
-const u = String(e.id || '').toUpperCase().trim();
-const cleanId = ID_ALIASES[u] || u;
-const d = (typeof AREA_DETAILS !== 'undefined' && AREA_DETAILS && (AREA_DETAILS[u] || AREA_DETAILS[cleanId])) || (typeof getEmpMeta === 'function' ? { s: getEmpMeta(u).sub } : {});
-const subVal = e.sub || e.subsection || d.s || '';
-const mappedArea = (typeof AREA_MAP !== 'undefined' && AREA_MAP) ? (AREA_MAP[u] || AREA_MAP[cleanId]) : null;
-const fallbackArea = currentDept === 'QA' ? 'Unassigned' : ((e.isRppf !== false) ? getAreaForId(u, true) : (e.area || 'Other facility'));
-const obj = {
-...e,
-id: u,
-dept: e.dept || currentDept,
-isRppf: e.isRppf !== false,
-area: mappedArea || e.area || fallbackArea,
-sub: subVal,
-subsection: subVal
-};
-if (Array.isArray(obj.daily) && obj.daily.length > 0) _buildEmpDayMap(obj);
-getEmpOtDays(obj);
-didEmpWorkNightOnLastDay(obj, month);
-return obj;
-});
-
-// Scope employees strictly by active department
-if (currentDept === 'QA') {
-  normalized = normalized.filter(e => {
-    if (e.dept) return e.dept === 'QA';
-    const d = (typeof getDepartmentForArea === 'function') ? getDepartmentForArea(e.area) : ((typeof getDeptForArea === 'function') ? getDeptForArea(e.area) : null);
-    return d === 'QA';
-  });
-} else {
-  normalized = normalized.filter(e => {
-    if (e.dept) return e.dept === 'PR';
-    const d = (typeof getDepartmentForArea === 'function') ? getDepartmentForArea(e.area) : ((typeof getDeptForArea === 'function') ? getDeptForArea(e.area) : null);
-    return d === 'PR' || d === null;
-  });
 }
 
-normalized.forEach(e => applyTypeOverride(e, month));
-monthIndexMemoryCache[month] = normalized;
-getMonthDatasetMeta(month);
-if (persist) { _monthPersisted[month] = true; persistMonthCache(month, normalized); }
-return normalized;
+if (isNotFound) {
+  return { status: 'not_found', employees: null, source: null, hasFullDaily: false, error: lastErr };
 }
-} catch (e) {
-try {
-const cacheKey = MONTH_DATA_CACHE_PREFIX + currentDept + '_' + month;
-const raw = localStorage.getItem(cacheKey) || (currentDept === 'PR' ? localStorage.getItem(MONTH_DATA_CACHE_PREFIX + month) : null);
-if (raw) {
-const parsed = JSON.parse(raw);
-if (parsed && Array.isArray(parsed.employees) && (Date.now() - (parsed.ts || 0) < CACHE_TTL_MS)) {
-await loadAreaMap();
-parsed.employees.forEach(e => {
-  const u = String(e.id || '').toUpperCase().trim();
-  const d = (typeof AREA_DETAILS !== 'undefined' && AREA_DETAILS && AREA_DETAILS[u]) || (typeof getEmpMeta === 'function' ? { s: getEmpMeta(u).sub } : {});
-  if (!e.sub) { e.sub = d.s || ''; e.subsection = e.sub; }
-  applyTypeOverride(e, month);
-});
-monthIndexMemoryCache[month] = parsed.employees;
-return parsed.employees;
+
+if (!lastErr && data) {
+  const list = Array.isArray(data) ? data : (Array.isArray(data?.employees) ? data.employees : null);
+  if (list && list.length > 0) {
+    const srvVer = (data && typeof data === 'object' && data.updatedAt) ? String(data.updatedAt) : '';
+    try {
+      if (srvVer && typeof localStorage !== 'undefined' && typeof MONTH_DATA_VER_PREFIX !== 'undefined') {
+        const verKey = MONTH_DATA_VER_PREFIX + currentDept + '_' + month;
+        const prevVer = localStorage.getItem(verKey);
+        if (prevVer && prevVer !== srvVer) {
+          const rm = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k) continue;
+            if ((k.startsWith(CACHE_PREFIX) && k.includes(month)) ||
+                (k.startsWith(COMPARE_CACHE_PREFIX) && k.includes(month)) ||
+                k.startsWith(LEADERBOARD_PREFIX)) {
+              rm.push(k);
+            }
+          }
+          rm.forEach(k => localStorage.removeItem(k));
+          if (typeof _lbPayloadMemoryCache !== 'undefined' && _lbPayloadMemoryCache) {
+            Object.keys(_lbPayloadMemoryCache).forEach(k => delete _lbPayloadMemoryCache[k]);
+          }
+          if (typeof _multiMonthAggCache !== 'undefined' && _multiMonthAggCache) {
+            Object.keys(_multiMonthAggCache).forEach(k => delete _multiMonthAggCache[k]);
+          }
+        }
+        if (prevVer !== srvVer) localStorage.setItem(verKey, srvVer);
+      }
+    } catch (e) {}
+    await loadAreaMap();
+    const normalized = _normalizeMonthEmployeeList(list, month, currentDept);
+    monthIndexMemoryCache[month] = normalized;
+    getMonthDatasetMeta(month);
+    if (typeof window !== 'undefined' && window.RppfMonthIDB && _listHasDailyRows(normalized)) {
+      window.RppfMonthIDB.put(currentDept, month, normalized, srvVer).catch(() => {});
+    }
+    if (persist) { _monthPersisted[month] = true; persistMonthCache(month, normalized); }
+    return { status: 'ok', employees: normalized, source: 'network', hasFullDaily: _listHasDailyRows(normalized) };
+  }
+  return { status: 'not_found', employees: null, source: null, hasFullDaily: false };
 }
+
+// 4. Network failed after retries -> try full IndexedDB cache (has complete `daily` data!)
+if (typeof window !== 'undefined' && window.RppfMonthIDB) {
+  try {
+    const idbRec = await window.RppfMonthIDB.get(currentDept, month);
+    if (idbRec && Array.isArray(idbRec.employees) && idbRec.employees.length > 0 && _listHasDailyRows(idbRec.employees) && (Date.now() - (idbRec.ts || 0) < CACHE_TTL_MS)) {
+      await loadAreaMap();
+      const normalized = _normalizeMonthEmployeeList(idbRec.employees, month, currentDept);
+      monthIndexMemoryCache[month] = normalized;
+      getMonthDatasetMeta(month);
+      return { status: 'ok', employees: normalized, source: 'idb', hasFullDaily: true };
+    }
+  } catch (e) {}
 }
-} catch (err) {}
+
+// 5. Legacy slim localStorage fallback ONLY when explicitly allowed (never for strict ranking)
+if (allowSlimFallback) {
+  try {
+    const cacheKey = MONTH_DATA_CACHE_PREFIX + currentDept + '_' + month;
+    const raw = localStorage.getItem(cacheKey) || (currentDept === 'PR' ? localStorage.getItem(MONTH_DATA_CACHE_PREFIX + month) : null);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.employees) && (Date.now() - (parsed.ts || 0) < CACHE_TTL_MS)) {
+        await loadAreaMap();
+        parsed.employees.forEach(e => {
+          const u = String(e.id || '').toUpperCase().trim();
+          const d = (typeof AREA_DETAILS !== 'undefined' && AREA_DETAILS && AREA_DETAILS[u]) || (typeof getEmpMeta === 'function' ? { s: getEmpMeta(u).sub } : {});
+          if (!e.sub) { e.sub = d.s || ''; e.subsection = e.sub; }
+          applyTypeOverride(e, month);
+        });
+        monthIndexMemoryCache[month] = parsed.employees;
+        return { status: 'ok', employees: parsed.employees, source: 'localStorage', hasFullDaily: false };
+      }
+    }
+  } catch (err) {}
 }
-return null;
+
+return { status: 'network_error', employees: null, source: null, hasFullDaily: false, error: lastErr || new Error('Network error loading ' + month) };
 }
 function getRequisitionProblemCount(emp) {
   if (!emp) return 0;
@@ -1451,11 +1573,13 @@ return '';
 }
 let _areaMapPromise = null;
 let _areaMapLastFail = 0;
+let AREA_MAP_IS_REAL = false;
+if (typeof window !== 'undefined') window.AREA_MAP_IS_REAL = AREA_MAP_IS_REAL;
 function loadAreaMap() {
-if (AREA_MAP_LOADED && Object.keys(AREA_MAP).length > 0) return Promise.resolve(AREA_MAP);
+if (AREA_MAP_LOADED && AREA_MAP_IS_REAL && Object.keys(AREA_MAP).length > 1) return Promise.resolve(AREA_MAP);
 if (_areaMapPromise) return _areaMapPromise;
-// A just-failed load is not retried straight away, so one search never waits through several timeouts in a row.
-if (_areaMapLastFail && Date.now() - _areaMapLastFail < 30000 && Object.keys(AREA_MAP).length > 0) return Promise.resolve(AREA_MAP);
+// Only cool down retries if we already have a real cached map; NEVER suppress retry on the 1-entry fallback!
+if (_areaMapLastFail && Date.now() - _areaMapLastFail < 30000 && AREA_MAP_IS_REAL && Object.keys(AREA_MAP).length > 1) return Promise.resolve(AREA_MAP);
 _areaMapPromise = _loadAreaMapImpl().finally(() => { _areaMapPromise = null; });
 return _areaMapPromise;
 }
@@ -1465,9 +1589,11 @@ try {
 const cachedRaw = localStorage.getItem(AREA_MAP_CACHE_KEY);
 if (cachedRaw) {
 const parsed = JSON.parse(cachedRaw);
-if (parsed && parsed.data && typeof parsed.data === 'object') {
+if (parsed && parsed.data && typeof parsed.data === 'object' && Object.keys(parsed.data).length > 1) {
 AREA_MAP = parsed.data;
 hadCache = true;
+AREA_MAP_IS_REAL = true;
+if (typeof window !== 'undefined') window.AREA_MAP_IS_REAL = true;
 AREA_DETAILS = (parsed.details && typeof parsed.details === 'object') ? parsed.details : {};
 AREA_SUBS = (parsed.subs && typeof parsed.subs === 'object') ? parsed.subs : {};
 DESIG_RATES = (parsed.rates && typeof parsed.rates === 'object') ? parsed.rates : {};
@@ -1484,9 +1610,24 @@ if (window.RppfTimeline) window.RppfTimeline.setTimelineData(parsed.idTransition
 }
 }
 } catch (e) {}
-try {
-const data = await fetchJsonResource('areas.json', hadCache ? 6000 : 10000);
-AREA_MAP = (data && data.areas && typeof data.areas === 'object') ? data.areas : DEFAULT_FALLBACK_AREAS;
+const maxAttempts = hadCache ? 1 : 3;
+const timeoutMs = hadCache ? 8000 : 18000;
+let data = null;
+let lastErr = null;
+for (let attempt = 0; attempt < maxAttempts; attempt++) {
+  try {
+    data = await fetchJsonResource('areas.json', timeoutMs);
+    lastErr = null;
+    break;
+  } catch (e) {
+    lastErr = e;
+    if (attempt < maxAttempts - 1) await _sleepMs(attempt === 0 ? 700 : 1500);
+  }
+}
+if (!lastErr && data && data.areas && typeof data.areas === 'object' && Object.keys(data.areas).length > 0) {
+AREA_MAP = data.areas;
+AREA_MAP_IS_REAL = true;
+if (typeof window !== 'undefined') window.AREA_MAP_IS_REAL = true;
 AREA_DETAILS = (data && data.details && typeof data.details === 'object') ? data.details : {};
 AREA_SUBS = (data && data.subsections && typeof data.subsections === 'object') ? data.subsections : {};
 DESIG_RATES = (data && data.designationRates && typeof data.designationRates === 'object') ? data.designationRates : {};
@@ -1508,10 +1649,12 @@ saveAreaCache();
 syncRateDropdownOptions();
 updateSettingsAreaCount();
 return AREA_MAP;
-} catch (e) {
+} else {
 if (!AREA_MAP || Object.keys(AREA_MAP).length === 0) AREA_MAP = DEFAULT_FALLBACK_AREAS;
 // Only treat the map as final if it came from a real cache; the one-entry fallback must be retried next time.
 AREA_MAP_LOADED = hadCache;
+AREA_MAP_IS_REAL = hadCache;
+if (typeof window !== 'undefined') window.AREA_MAP_IS_REAL = hadCache;
 if (!hadCache) _areaMapLastFail = Date.now();
 syncRateDropdownOptions();
 updateSettingsAreaCount();
@@ -1596,6 +1739,9 @@ function clearDepartmentCaches(prevDept, newDept) {
   }
   if (typeof _monthInflight !== 'undefined') {
     Object.keys(_monthInflight).forEach(k => delete _monthInflight[k]);
+  }
+  if (typeof _monthStatusInflight !== 'undefined') {
+    Object.keys(_monthStatusInflight).forEach(k => delete _monthStatusInflight[k]);
   }
   if (typeof _lbPayloadMemoryCache !== 'undefined' && _lbPayloadMemoryCache) {
     Object.keys(_lbPayloadMemoryCache).forEach(k => delete _lbPayloadMemoryCache[k]);
@@ -2670,7 +2816,62 @@ startLeaderboardScan(false);
 const _multiMonthAggCache = {};
 if (typeof window !== 'undefined') window._multiMonthAggCache = _multiMonthAggCache;
 
-async function aggregateMultiMonthEmployees(monthList, forceFresh = false) {
+async function _fetchMonthsInBatches(monthList, opts = {}) {
+  const list = Array.from(new Set((monthList || []).filter(Boolean)));
+  const total = list.length;
+  const loaded = [];
+  const notFound = [];
+  const failed = [];
+  if (!total) return { loaded, notFound, failed };
+
+  const forceFresh = Boolean(opts.forceFresh);
+  const retries = Number.isFinite(opts.retries) ? opts.retries : 2;
+  const stopOnFailure = Boolean(opts.stopOnFailure);
+  const requiredSet = Array.isArray(opts.requiredMonths) ? new Set(opts.requiredMonths) : null;
+  const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : null;
+  const memHits = !forceFresh ? list.filter(m => monthIndexMemoryCache[m] && monthIndexMemoryCache[m].length > 0).length : 0;
+  const concurrency = Math.max(1, Math.min(total, opts.concurrency || (memHits >= Math.ceil(total / 2) ? 3 : 2)));
+
+  let cursor = 0;
+  let done = 0;
+  let abortedOnFailure = false;
+
+  async function worker() {
+    while (cursor < total) {
+      if (stopOnFailure && abortedOnFailure) break;
+      const idx = cursor++;
+      const m = list[idx];
+      let res = null;
+      try {
+        res = await fetchMonthWithStatus(m, { forceFresh, persist: false, retries, allowSlimFallback: false });
+      } catch (err) {
+        res = { status: 'network_error', employees: null, error: err };
+      }
+      if (res && res.status === 'ok' && Array.isArray(res.employees) && res.employees.length > 0) {
+        loaded.push(m);
+      } else if (res && res.status === 'not_found') {
+        notFound.push(m);
+      } else {
+        failed.push(m);
+        if (stopOnFailure && (!requiredSet || requiredSet.has(m))) {
+          abortedOnFailure = true;
+        }
+      }
+      done++;
+      if (onProgress) {
+        try { onProgress(done, total, m, res ? res.status : 'network_error'); } catch (e) {}
+      }
+    }
+  }
+
+  const workers = [];
+  for (let i = 0; i < concurrency; i++) workers.push(worker());
+  await Promise.all(workers);
+  return { loaded, notFound, failed };
+}
+if (typeof window !== 'undefined') window._fetchMonthsInBatches = _fetchMonthsInBatches;
+
+async function aggregateMultiMonthEmployees(monthList, forceFresh = false, opts = {}) {
 const chronoMonths = Array.from(new Set((monthList || []).filter(m => m && !(typeof isFutureYm === 'function' && isFutureYm(m))))).sort();
 const dept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
 const aggKey = dept + '|' + chronoMonths.join(',');
@@ -2679,12 +2880,33 @@ if (!forceFresh && _multiMonthAggCache[aggKey]) {
 }
 const map = new Map();
 let loadedMonths = 0;
+const actualLoadedMonths = [];
 const earliestPrevMonth = chronoMonths.length > 0 ? getPrevMonthStr(chronoMonths[0]) : '';
 const fetchTargets = earliestPrevMonth && !chronoMonths.includes(earliestPrevMonth)
   ? [earliestPrevMonth, ...chronoMonths]
   : [...chronoMonths];
 
-await Promise.all(fetchTargets.map(m => fetchMonthPreIndexedData(m, false, false).catch(() => null)));
+const batchRes = await _fetchMonthsInBatches(fetchTargets, {
+  forceFresh,
+  retries: opts.retries != null ? opts.retries : 2,
+  concurrency: opts.concurrency || 2,
+  stopOnFailure: true,
+  requiredMonths: chronoMonths,
+  onProgress: opts.onProgress
+});
+
+const failedRequested = chronoMonths.filter(m => batchRes.failed.includes(m));
+if (failedRequested.length > 0) {
+  // Strict completeness gate: NEVER render or cache partial multi-month rankings when any requested month failed due to slow/broken network
+  return {
+    merged: [],
+    loadedMonths: 0,
+    actualLoadedMonths: [],
+    failedMonths: failedRequested,
+    notFoundMonths: batchRes.notFound,
+    incomplete: true
+  };
+}
 
 const shortMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -2692,6 +2914,7 @@ chronoMonths.forEach((mStr) => {
 const list = monthIndexMemoryCache[mStr];
 if (!list || !list.length) return;
 loadedMonths++;
+actualLoadedMonths.push(mStr);
 const prevNightSet = getPrevMonthNightSet(mStr);
 const mNum = parseInt(String(mStr).split('-')[1], 10) || 1;
 const mShortLbl = shortMonths[mNum - 1] || mStr;
@@ -2828,14 +3051,21 @@ avgEarned: Number((e.totalEarned / mc).toFixed(0)),
 avgAbsent: Number((e.generalAbsentCount / mc).toFixed(1))
 };
 });
-const resObj = { merged, loadedMonths };
+const resObj = {
+  merged,
+  loadedMonths,
+  actualLoadedMonths,
+  failedMonths: [],
+  notFoundMonths: batchRes.notFound,
+  incomplete: false
+};
 if (loadedMonths > 0) _multiMonthAggCache[aggKey] = resObj;
 return resObj;
 }
 
-async function aggregateCustomDateRangeEmployees(startIso, endIso, forceFresh = false) {
+async function aggregateCustomDateRangeEmployees(startIso, endIso, forceFresh = false, opts = {}) {
 const chronoMonths = (typeof getMonthsBetweenISO === 'function') ? getMonthsBetweenISO(startIso, endIso) : [];
-if (!chronoMonths.length) return { merged: [], loadedMonths: 0, months: [] };
+if (!chronoMonths.length) return { merged: [], loadedMonths: 0, actualLoadedMonths: [], months: [], failedMonths: [], notFoundMonths: [], incomplete: false };
 const dept = (typeof getClientDepartment === 'function') ? getClientDepartment() : 'PR';
 const aggKey = `${dept}|custom|${startIso}|${endIso}`;
 if (!forceFresh && _multiMonthAggCache[aggKey]) {
@@ -2846,16 +3076,38 @@ const fetchTargets = earliestPrevMonth && !chronoMonths.includes(earliestPrevMon
   ? [earliestPrevMonth, ...chronoMonths]
   : [...chronoMonths];
 
-await Promise.all(fetchTargets.map(m => fetchMonthPreIndexedData(m, false, false).catch(() => null)));
+const batchRes = await _fetchMonthsInBatches(fetchTargets, {
+  forceFresh,
+  retries: opts.retries != null ? opts.retries : 2,
+  concurrency: opts.concurrency || 2,
+  stopOnFailure: true,
+  requiredMonths: chronoMonths,
+  onProgress: opts.onProgress
+});
+
+const failedRequested = chronoMonths.filter(m => batchRes.failed.includes(m));
+if (failedRequested.length > 0) {
+  return {
+    merged: [],
+    loadedMonths: 0,
+    actualLoadedMonths: [],
+    months: [],
+    failedMonths: failedRequested,
+    notFoundMonths: batchRes.notFound,
+    incomplete: true
+  };
+}
 
 const map = new Map();
 let loadedMonths = 0;
+const actualLoadedMonths = [];
 const shortMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 chronoMonths.forEach((mStr) => {
   const list = monthIndexMemoryCache[mStr];
   if (!list || !list.length) return;
   loadedMonths++;
+  actualLoadedMonths.push(mStr);
   const prevNightSet = getPrevMonthNightSet(mStr);
   const mNum = parseInt(String(mStr).split('-')[1], 10) || 1;
   const mShortLbl = shortMonths[mNum - 1] || mStr;
@@ -2954,7 +3206,15 @@ const merged = Array.from(map.values()).map(e => {
     _avgComputed: true
   };
 });
-const resObj = { merged, loadedMonths, months: chronoMonths };
+const resObj = {
+  merged,
+  loadedMonths,
+  actualLoadedMonths,
+  months: actualLoadedMonths,
+  failedMonths: [],
+  notFoundMonths: batchRes.notFound,
+  incomplete: false
+};
 if (loadedMonths > 0) _multiMonthAggCache[aggKey] = resObj;
 return resObj;
 }
@@ -3316,6 +3576,7 @@ const hols = (typeof PLANT_HOLIDAYS !== 'undefined' && PLANT_HOLIDAYS) ? PLANT_H
 const jsonStr = JSON.stringify({ areas: AREA_MAP, details: AREA_DETAILS, subsections: AREA_SUBS, designationRates: DESIG_RATES, rateTable: RATE_TABLE, holidays: hols }, null, 2);
 await githubPutFile('areas.json', utf8ToBase64(jsonStr), `Update areas.json via RPPF Ranking Category Editor`);
 try { Object.keys(localStorage).forEach(k => { const _ns = (typeof STORAGE_NAMESPACE !== 'undefined' ? STORAGE_NAMESPACE : ''); if (k.startsWith(_ns + 'renata_lb_') || k.startsWith(_ns + 'renata_mdata_')) localStorage.removeItem(k); }); } catch (e) {}
+if (typeof window !== 'undefined' && window.RppfMonthIDB) window.RppfMonthIDB.clearAll().catch(() => {});
 showToast('Saved to RPPF Cloud Server', 'success');
 } catch (err) {
 showToast(err.message, 'error');
