@@ -530,9 +530,9 @@ if (iccDrillOpen) { renderIccDrillList(); return; }
 setTxt('hubSubDuty', 'Highest Duty Hours');
 setTxt('hubSubOt', 'Highest Overtime Hours');
 setTxt('hubSubEarned', 'Highest OT Allowance');
-setTxt('hubSubPlain', 'Most 4:30 pm Regular Days');
-setTxt('hubSubLessDuty', 'Lowest Total Duty Hours');
-setTxt('hubSubLessOt', 'Lowest Overtime Hours');
+setTxt('hubSubPlain', '4:30 pm regular days');
+setTxt('hubSubLessDuty', 'Lowest duty hours');
+setTxt('hubSubLessOt', 'Lowest OT hours');
 setTxt('hubSubPunch', 'Missing In/Out');
 const pCount = (filteredList || []).filter(e => (typeof getPunchProblemCount === 'function' ? getPunchProblemCount(e) : 0) > 0).length;
 setTxt('hubValPunch', pCount > 0 ? `${pCount} pers` : 'None');
@@ -548,8 +548,8 @@ setTxt('hubSubHolidayReq', hCount > 0 ? 'Worked on holiday / off day, not booked
 const absCount = (filteredList || []).filter(e => (typeof getGeneralAbsentCount === 'function' ? getGeneralAbsentCount(e) : 0) > 0).length;
 setTxt('hubValAbsent', absCount > 0 ? `${absCount} pers` : 'None');
 setTxt('hubSubAbsent', absCount > 0 ? '≥1 absent day' : 'No absents');
-setTxt('hubSubAvgDuty', 'Daily Average Duty Hours');
-setTxt('hubSubAvgInOut', 'Average In-Time (Punch In)');
+setTxt('hubSubAvgDuty', 'Daily avg duty hours');
+setTxt('hubSubAvgInOut', 'Average punch-in time');
 const eeCount = (filteredList || []).filter(e => (typeof getEarlyExitCount === 'function' ? getEarlyExitCount(e) : 0) > 0).length;
 setTxt('hubValEarlyExit', eeCount > 0 ? `${eeCount} pers` : 'None');
 setTxt('hubSubEarlyExit', eeCount > 0 ? 'Left before shift end' : 'No early exits');
