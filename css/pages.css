@@ -8406,3 +8406,189 @@ body.dark .icc-abs-month-pill b {
   border-color: #0D9488;
   color: #FFFFFF;
 }
+
+/* ==========================================================================
+   DESIGN 5: SOFT PASTEL COLOR-CODED TILES FOR RANKING HUB (#lbHubMenuWrap)
+   ========================================================================== */
+#page-leaderboard #lbMainAppHeader {
+  padding-bottom: 10px;
+}
+#page-leaderboard #lbMainAppHeader #lbSubtitle {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #CCFBF1;
+  color: #0F766E;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid #99F6E4;
+}
+:root[data-theme="dark"] #page-leaderboard #lbMainAppHeader #lbSubtitle {
+  background: rgba(20, 184, 166, 0.16);
+  color: #5EEAD4;
+  border-color: rgba(45, 212, 191, 0.3);
+}
+
+#lbHubMenuWrap.rank-hub-d5 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 4px 0 12px;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-section-divider {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 6px 4px 0;
+  margin: 2px 0 -2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #64748B);
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-section-divider span:last-child {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-item {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--hub-bd, #E2E8F0);
+  background: var(--hub-bg, #FFFFFF);
+  padding: 12px 12px;
+  min-height: 68px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-item:active {
+  transform: scale(0.98);
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-item.hub-card-featured {
+  grid-column: 1 / -1;
+  padding: 13px 15px;
+  min-height: 66px;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--hub-ic, #0F766E);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+#lbHubMenuWrap.rank-hub-d5 .hub-card-featured .rank-hub-icon {
+  width: 42px;
+  height: 42px;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-meta {
+  min-width: 0;
+  flex: 1;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--hub-tx, #0F172A);
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#lbHubMenuWrap.rank-hub-d5 .hub-card-featured .rank-hub-title {
+  font-size: 15px;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--hub-sub, #475569);
+  margin-top: 2px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#lbHubMenuWrap.rank-hub-d5 .hub-card-featured .rank-hub-sub {
+  font-size: 12px;
+}
+#lbHubMenuWrap.rank-hub-d5 .rank-hub-right {
+  display: none;
+}
+#lbHubMenuWrap.rank-hub-d5 .hub-tile .rank-hub-chev {
+  display: none;
+}
+#lbHubMenuWrap.rank-hub-d5 .hub-card-featured .rank-hub-chev {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--hub-ic, #0F766E);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+#lbHubMenuWrap.rank-hub-d5 .mgr-q {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* Soft Pastel Color-Coded Palettes (Light Mode) */
+.hub-tone-mint    { --hub-bg: #ECFDF5; --hub-bd: #A7F3D0; --hub-ic: #0F766E; --hub-tx: #064E3B; --hub-sub: #047857; }
+.hub-tone-sky     { --hub-bg: #EFF6FF; --hub-bd: #BFDBFE; --hub-ic: #2563EB; --hub-tx: #1E3A8A; --hub-sub: #1D4ED8; }
+.hub-tone-gold    { --hub-bg: #FFFBEB; --hub-bd: #FDE68A; --hub-ic: #B45309; --hub-tx: #78350F; --hub-sub: #92400E; }
+.hub-tone-indigo  { --hub-bg: #EEF2FF; --hub-bd: #C7D2FE; --hub-ic: #4F46E5; --hub-tx: #1E1B4B; --hub-sub: #4338CA; }
+.hub-tone-violet  { --hub-bg: #F5F3FF; --hub-bd: #DDD6FE; --hub-ic: #7C3AED; --hub-tx: #2E1065; --hub-sub: #6D28D9; }
+.hub-tone-teal    { --hub-bg: #F0FDFA; --hub-bd: #99F6E4; --hub-ic: #0D9488; --hub-tx: #134E4A; --hub-sub: #0F766E; }
+.hub-tone-navy    { --hub-bg: #F1F5F9; --hub-bd: #CBD5E1; --hub-ic: #334155; --hub-tx: #0F172A; --hub-sub: #475569; }
+.hub-tone-coral   { --hub-bg: #FEF2F2; --hub-bd: #FECACA; --hub-ic: #DC2626; --hub-tx: #7F1D1D; --hub-sub: #B91C1C; }
+.hub-tone-amber   { --hub-bg: #FFFBEB; --hub-bd: #FDE68A; --hub-ic: #D97706; --hub-tx: #78350F; --hub-sub: #B45309; }
+.hub-tone-slate   { --hub-bg: #F8FAFC; --hub-bd: #CBD5E1; --hub-ic: #475569; --hub-tx: #1E293B; --hub-sub: #64748B; }
+.hub-tone-cyan    { --hub-bg: #ECFEFF; --hub-bd: #A5F3FC; --hub-ic: #0891B2; --hub-tx: #164E63; --hub-sub: #0E7490; }
+.hub-tone-emerald { --hub-bg: #ECFDF5; --hub-bd: #A7F3D0; --hub-ic: #059669; --hub-tx: #064E3B; --hub-sub: #047857; }
+
+/* Dark Mode Rich Translucent Pastel Palettes */
+:root[data-theme="dark"] #lbHubMenuWrap.rank-hub-d5 .rank-hub-icon {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .hub-tone-mint    { --hub-bg: rgba(16, 185, 129, 0.14); --hub-bd: rgba(52, 211, 153, 0.28); --hub-ic: #34D399; --hub-tx: #ECFDF5; --hub-sub: #A7F3D0; }
+:root[data-theme="dark"] .hub-tone-sky     { --hub-bg: rgba(59, 130, 246, 0.14); --hub-bd: rgba(96, 165, 250, 0.28); --hub-ic: #60A5FA; --hub-tx: #EFF6FF; --hub-sub: #BFDBFE; }
+:root[data-theme="dark"] .hub-tone-gold    { --hub-bg: rgba(245, 158, 11, 0.14); --hub-bd: rgba(251, 191, 36, 0.28); --hub-ic: #FBBF24; --hub-tx: #FFFBEB; --hub-sub: #FDE68A; }
+:root[data-theme="dark"] .hub-tone-indigo  { --hub-bg: rgba(99, 102, 241, 0.15); --hub-bd: rgba(129, 140, 248, 0.28); --hub-ic: #A5B4FC; --hub-tx: #EEF2FF; --hub-sub: #C7D2FE; }
+:root[data-theme="dark"] .hub-tone-violet  { --hub-bg: rgba(139, 92, 246, 0.15); --hub-bd: rgba(167, 139, 250, 0.28); --hub-ic: #C4B5FD; --hub-tx: #F5F3FF; --hub-sub: #DDD6FE; }
+:root[data-theme="dark"] .hub-tone-teal    { --hub-bg: rgba(20, 184, 166, 0.14); --hub-bd: rgba(45, 212, 191, 0.28); --hub-ic: #2DD4BF; --hub-tx: #F0FDFA; --hub-sub: #99F6E4; }
+:root[data-theme="dark"] .hub-tone-navy    { --hub-bg: rgba(100, 116, 139, 0.16); --hub-bd: rgba(148, 163, 184, 0.26); --hub-ic: #CBD5E1; --hub-tx: #F1F5F9; --hub-sub: #CBD5E1; }
+:root[data-theme="dark"] .hub-tone-coral   { --hub-bg: rgba(239, 68, 68, 0.14);  --hub-bd: rgba(248, 113, 113, 0.28); --hub-ic: #F87171; --hub-tx: #FEF2F2; --hub-sub: #FECACA; }
+:root[data-theme="dark"] .hub-tone-amber   { --hub-bg: rgba(245, 158, 11, 0.14); --hub-bd: rgba(251, 191, 36, 0.28); --hub-ic: #FBBF24; --hub-tx: #FFFBEB; --hub-sub: #FDE68A; }
+:root[data-theme="dark"] .hub-tone-slate   { --hub-bg: rgba(148, 163, 184, 0.12); --hub-bd: rgba(148, 163, 184, 0.22); --hub-ic: #94A3B8; --hub-tx: #F8FAFC; --hub-sub: #CBD5E1; }
+:root[data-theme="dark"] .hub-tone-cyan    { --hub-bg: rgba(6, 182, 212, 0.14);  --hub-bd: rgba(34, 211, 238, 0.28); --hub-ic: #22D3EE; --hub-tx: #ECFEFF; --hub-sub: #A5F3FC; }
+:root[data-theme="dark"] .hub-tone-emerald { --hub-bg: rgba(16, 185, 129, 0.14); --hub-bd: rgba(52, 211, 153, 0.28); --hub-ic: #34D399; --hub-tx: #ECFDF5; --hub-sub: #A7F3D0; }

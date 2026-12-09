@@ -1035,7 +1035,7 @@ const appHdr = document.getElementById('lbMainAppHeader');
 if (view) {
 view.classList.remove('active', 'filters-scroll-hidden');
 }
-if (hub) hub.style.display = 'flex';
+if (hub) hub.style.display = '';
 if (quickCard) quickCard.style.display = 'block';
 if (appHdr) appHdr.style.display = 'flex';
 if (currentLeaderboardResult) {
