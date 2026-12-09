@@ -48,7 +48,7 @@ document.documentElement.setAttribute('data-theme', t);
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css?v=20261115pill2">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/pages.css?v=20261209-rk6">
+  <link rel="stylesheet" href="css/pages.css?v=20261209-rk7">
   <link rel="stylesheet" href="css/manager-ux.css?v=20261115p5">
   <link rel="stylesheet" href="css/rank-details.css?v=20261105nt">
   <link rel="stylesheet" href="css/assessment.css?v=20261107a">
@@ -1801,6 +1801,11 @@ document.documentElement.setAttribute('data-theme', t);
 <span class="mi-text">Attendance Checker<small>Daily &amp; Executives</small></span>
 <span class="mi-chev">›</span>
 </button>
+<button class="more-item" id="moreWedNightBtn" style="--mi-bg:#eef2ff;--mi-fg:#4f46e5;" onclick="switchPage('wednight')" type="button">
+<span class="mi-icon" style="background:#eef2ff;color:#4f46e5;"><svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+<span class="mi-text">Wed Night Tracker<small>বুধবারের নাইট তালিকা</small></span>
+<span class="mi-chev">›</span>
+</button>
 <button class="more-item" style="--mi-bg:#fef2f2;--mi-fg:#dc2626;" onclick="switchPage('notices')" type="button">
 <span class="mi-icon" style="background:#fef2f2;color:#dc2626;"><svg viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span>
 <span class="mi-text">Notice Board<small>Official notices</small></span>
@@ -1850,6 +1855,35 @@ document.documentElement.setAttribute('data-theme', t);
     <button type="button" data-theme-opt="dark" onclick="setTheme('dark')">Dark</button>
   </div>
 </div>
+</div>
+<div class="page" id="page-wednight">
+  <div class="wn-topbar">
+    <button type="button" class="wn-back-btn" onclick="switchPage('more', true)" aria-label="Back to More">‹ Back</button>
+    <div class="wn-title-wrap">
+      <h2 class="wn-title">Wed Night Tracker</h2>
+      <span class="wn-period-badge" id="wnPeriodBadge">Last 3 Months</span>
+    </div>
+  </div>
+  <div class="wn-controls">
+    <div class="wn-period-bar" id="wnPeriodBar" role="tablist" aria-label="Time period">
+      <button type="button" class="wn-period-btn active" data-wn-period="3m">Last 3M</button>
+      <button type="button" class="wn-period-btn" data-wn-period="1m">This Month</button>
+      <button type="button" class="wn-period-btn" data-wn-period="prev1m">Last Month</button>
+      <button type="button" class="wn-period-btn" data-wn-period="6m">Last 6M</button>
+      <button type="button" class="wn-period-btn" data-wn-period="ytd">This Year</button>
+    </div>
+    <div class="wn-area-bar" id="wnAreaBar" role="tablist" aria-label="Area filter"></div>
+    <div class="wn-search-wrap">
+      <input type="search" id="wnSearchInput" class="wn-search-input" placeholder="Search employee name or ID..." autocomplete="off">
+    </div>
+    <div class="wn-kpi-row">
+      <div class="wn-kpi-card"><span class="wn-kpi-val" id="wnKpiTotalWed">0</span><span class="wn-kpi-lbl">Total Wed Nights</span></div>
+      <div class="wn-kpi-card"><span class="wn-kpi-val" id="wnKpiTopWed">0</span><span class="wn-kpi-lbl">Highest Count</span></div>
+      <div class="wn-kpi-card"><span class="wn-kpi-val" id="wnKpiStaff">0</span><span class="wn-kpi-lbl">Staff Listed</span></div>
+    </div>
+  </div>
+  <div class="wn-list-head"><span>RANK &amp; EMPLOYEE</span><span>WED NIGHTS</span></div>
+  <div class="wn-list-body" id="wnListBody"></div>
 </div>
 <div class="page" id="page-team">
 <div class="app-header">
@@ -2313,7 +2347,7 @@ document.documentElement.setAttribute('data-theme', t);
   <script src="js/calculations/rates.js?v=20261201-tl2"></script>
   <script src="js/calculations/early-exit.js?v=20261113ee4"></script>
   <script src="js/calculations/night-issues.js?v=20261115sd2"></script>
-  <script src="js/calculations/ranking.js?v=20261209-rk6"></script>
+  <script src="js/calculations/ranking.js?v=20261209-rk7"></script>
   <script src="js/calculations/attendance.js?v=20261115sd2"></script>
   <script src="js/calculations/profile.js?v=20261126dt1"></script>
   <script src="js/components/router.js?v=20261115p6"></script>
@@ -2330,9 +2364,10 @@ document.documentElement.setAttribute('data-theme', t);
   <script src="js/pages/more.js"></script>
   <script src="js/pages/team.js?v=20261112q1"></script>
   <script src="js/pages/assessment.js?v=20261107a"></script>
-  <script src="js/pages/leaderboard.js?v=20261209-rk6"></script>
+  <script src="js/pages/leaderboard.js?v=20261209-rk7"></script>
 <script src="js/pages/attendance-checker.js?v=20261129-att4"></script>
-  <script src="js/app-main.js?v=20261209-rk6"></script>
+  <script src="js/pages/wed-night-tracker.js?v=20261209-rk7"></script>
+  <script src="js/app-main.js?v=20261209-rk7"></script>
   <script src="js/components/rank-details.js?v=20261114h1"></script>
   <script src="js/patches/manager-ux.js?v=20261115p5"></script>
   <script src="js/pages/report-diary.js?v=20261119ux1"></script>
