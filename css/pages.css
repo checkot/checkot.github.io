@@ -8924,3 +8924,195 @@ html[data-theme="dark"] body #page-leaderboard #lbHubMenuWrap.rank-hub-d5 .rank-
 :root[data-theme="dark"] #page-wednight .wn-dates-drawer { background: #0F172A; border-top-color: #334155; }
 :root[data-theme="dark"] #page-wednight .wn-dates-lbl { color: #A5B4FC; }
 :root[data-theme="dark"] #page-wednight .wn-date-chip { background: rgba(79, 70, 229, 0.22); color: #E0E7FF; border-color: rgba(129, 140, 248, 0.35); }
+
+/* ==========================================================================
+   Attendance Checker v2 Upgrades (4-state KPI, Strength Bar, Export & Print)
+   ========================================================================== */
+#page-attendance .att-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#page-attendance .att-strength-bar {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+#page-attendance .att-strength-bar::-webkit-scrollbar { display: none; }
+#page-attendance .att-str-pill {
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  border-radius: 999px;
+  padding: 3px 9px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#page-attendance .att-str-pill.active {
+  background: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+#page-attendance .att-kpi-row.att-kpi-4 {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+#page-attendance .att-kpi-4 .att-kpi-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 4px !important;
+  min-height: 50px !important;
+  gap: 2px !important;
+  border-radius: 10px !important;
+}
+#page-attendance .att-kpi-4 .att-kpi-lbl {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+}
+#page-attendance .att-kpi-4 b {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+}
+#page-attendance .att-kpi-num-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+#page-attendance .att-kpi-num-row small {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+#page-attendance .att-kpi-card.rest {
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  color: #3730A3;
+}
+#page-attendance .att-kpi-card.rest.active {
+  background: #4F46E5;
+  border-color: #4338CA;
+  color: #FFFFFF;
+}
+#page-attendance .att-kpi-card.off {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+}
+#page-attendance .att-kpi-card.off.active {
+  background: #D97706;
+  border-color: #B45309;
+  color: #FFFFFF;
+}
+#page-attendance .att-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#page-attendance .att-total-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #F1F5F9;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+#page-attendance .att-night-chip {
+  border: 1px solid #C7D2FE;
+  background: #EEF2FF;
+  color: #3730A3;
+  border-radius: 999px;
+  padding: 3px 10px !important;
+  height: 27px !important;
+  min-height: 27px !important;
+  font-size: 11.5px !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+#page-attendance .att-night-chip.active {
+  background: #4F46E5;
+  border-color: #4338CA;
+  color: #FFFFFF;
+}
+#page-attendance .att-export-pills {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+#page-attendance .att-mini-btn {
+  border: 1px solid #0F766E;
+  background: #F0FDFA;
+  color: #0F766E;
+  border-radius: 8px;
+  padding: 3px 9px !important;
+  height: 27px !important;
+  min-height: 27px !important;
+  font-size: 11px !important;
+  font-weight: 800;
+  cursor: pointer;
+}
+#page-attendance .att-badge.rest {
+  background: #EEF2FF;
+  color: #3730A3;
+  border: 1px solid #C7D2FE;
+}
+#page-attendance .att-badge.leave {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+#page-attendance .att-warn-tag {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  margin-right: 4px;
+}
+#page-attendance .att-note-line {
+  font-size: 10px;
+  color: #64748B;
+  text-align: right;
+  margin-top: 2px;
+}
+:root[data-theme="dark"] #page-attendance .att-str-pill { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+:root[data-theme="dark"] #page-attendance .att-str-pill.active { background: #0F766E; border-color: #14B8A6; color: #FFFFFF; }
+:root[data-theme="dark"] #page-attendance .att-kpi-card.rest { background: rgba(79, 70, 229, 0.18); border-color: rgba(129, 140, 248, 0.35); color: #C7D2FE; }
+:root[data-theme="dark"] #page-attendance .att-kpi-card.off { background: rgba(217, 119, 6, 0.18); border-color: rgba(251, 191, 36, 0.35); color: #FDE68A; }
+:root[data-theme="dark"] #page-attendance .att-total-chip { background: #1E293B; color: #CBD5E1; }
+:root[data-theme="dark"] #page-attendance .att-night-chip { background: rgba(79, 70, 229, 0.18); border-color: rgba(129, 140, 248, 0.35); color: #C7D2FE; }
+:root[data-theme="dark"] #page-attendance .att-mini-btn { background: rgba(15, 118, 110, 0.22); border-color: #2DD4BF; color: #5EEAD4; }
+:root[data-theme="dark"] #page-attendance .att-badge.rest { background: rgba(79, 70, 229, 0.25); color: #C7D2FE; border-color: rgba(129, 140, 248, 0.35); }
+:root[data-theme="dark"] #page-attendance .att-badge.leave { background: rgba(217, 119, 6, 0.24); color: #FDE68A; border-color: rgba(251, 191, 36, 0.35); }
+
+/* Dedicated Print Sheet for Attendance Checker */
+.att-print-sheet { display: none; }
+@media print {
+  body.att-printing > *:not(#attPrintSheet) { display: none !important; }
+  body.att-printing #attPrintSheet {
+    display: block !important;
+    font-family: Arial, sans-serif;
+    color: #000;
+    padding: 8px;
+  }
+  .att-print-head h2 { margin: 0 0 4px; font-size: 16px; }
+  .att-print-head p { margin: 0 0 10px; font-size: 11px; color: #333; }
+  .att-print-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  .att-print-tbl th, .att-print-tbl td { border: 1px solid #94A3B8; padding: 4px 6px; text-align: left; }
+  .att-print-tbl th { background: #F1F5F9; font-weight: 700; }
+}

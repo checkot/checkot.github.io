@@ -1,7 +1,10 @@
 /* ==========================================================================
    ATTENDANCE-CHECKER.JS — Daily Section & Executive Attendance Checker
-   Option A: Clinical Teal Compact Dashboard (Visible to ALL users incl. Exec)
-   Sorting: Present employees at top, Day Off / Absent employees at bottom.
+   Accurate 4-state daily reflection:
+     Present | Night Rest | Leave / Holiday / Day Off | True Absent
+   Merges monthly punch data + previous-day night rest (incl. month boundary)
+   + areas.json full headcount & holidays + absent.json leaves/reasons.
+   Includes WhatsApp Copy, Excel (.csv) Export, and Print Sheet.
    ========================================================================== */
 (function () {
   'use strict';
@@ -12,12 +15,14 @@
 
   let _attDateIso = '';
   let _attArea = 'all';
-  let _attStatusFilter = 'all'; // 'all' | 'present' | 'absent' | 'night'
+  let _attStatusFilter = 'all'; // 'all' | 'present' | 'rest' | 'off' | 'absent' | 'night'
   let _attSub = 'all';
   let _attQuery = '';
   let _attMonthCache = Object.create(null);
+  let _attAbsentCache = null;
   let _attCurrentRows = [];
-  let _attLastLoadedYm = '';
+  let _attDayContext = { isWeekend: false, isHoliday: false, holidayLabel: '' };
+  let _attLastLoadedKey = '';
   let _attLoadSeq = 0;
 
   const $ = (id) => document.getElementById(id);
@@ -56,42 +61,6 @@
     return dow === 4 || dow === 5; // Thu / Fri weekly off at RPPF
   }
 
-  function parseDailyRow(row) {
-    if (!row) return null;
-    if (Array.isArray(row)) {
-      const regDuty = Number(row[4]) || 0;
-      const doDuty = Number(row[6]) || 0;
-      const holDuty = Number(row[8]) || 0;
-      return {
-        date: String(row[0] || '').toUpperCase().trim(),
-        day: String(row[1] || '').trim(),
-        inTime: String(row[2] || '').trim(),
-        outTime: String(row[3] || '').trim(),
-        duty: Number((regDuty + doDuty + holDuty).toFixed(2)),
-        ot: Number(((Number(row[5]) || 0) + (Number(row[7]) || 0) + (Number(row[9]) || 0)).toFixed(2)),
-        night: Number(row[10]) === 1,
-        shift: String(row[11] || '').trim().toUpperCase(),
-        isHolidayDuty: holDuty > 0,
-        isDoDuty: doDuty > 0
-      };
-    }
-    const regDuty = Number(row.regDuty ?? row.duty ?? 0) || 0;
-    const doDuty = Number(row.doDuty ?? 0) || 0;
-    const holDuty = Number(row.holDuty ?? 0) || 0;
-    return {
-      date: String(row.date || '').toUpperCase().trim(),
-      day: String(row.day || '').trim(),
-      inTime: String(row.in ?? row.inTime ?? '').trim(),
-      outTime: String(row.out ?? row.outTime ?? '').trim(),
-      duty: Number((regDuty + doDuty + holDuty).toFixed(2)),
-      ot: Number(row.ot ?? 0) || 0,
-      night: Boolean(row.night),
-      shift: String(row.shift || '').trim().toUpperCase(),
-      isHolidayDuty: holDuty > 0,
-      isDoDuty: doDuty > 0
-    };
-  }
-
   function shortTime(t) {
     return String(t || '').replace(/^(\d{2}:\d{2}):\d{2}$/, '$1');
   }
@@ -101,19 +70,77 @@
     return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 9999;
   }
 
+  function isOvernightPunch(inT, outT) {
+    const im = timeToMins(inT);
+    const om = timeToMins(outT);
+    if (im >= 9999 || om >= 9999) return false;
+    return om < im && om <= 9 * 60 + 30 && im >= 6 * 60;
+  }
+
+  function parseDailyRow(row) {
+    if (!row) return null;
+    if (Array.isArray(row)) {
+      const regDuty = Number(row[4]) || 0;
+      const doDuty = Number(row[6]) || 0;
+      const holDuty = Number(row[8]) || 0;
+      const inTime = String(row[2] || '').trim();
+      const outTime = String(row[3] || '').trim();
+      const shift = String(row[11] || '').trim().toUpperCase();
+      const night = Number(row[10]) === 1 || shift === 'DN' || shift === 'N' || shift.includes('NIGHT') || isOvernightPunch(inTime, outTime);
+      return {
+        date: String(row[0] || '').toUpperCase().trim(),
+        day: String(row[1] || '').trim(),
+        inTime,
+        outTime,
+        duty: Number((regDuty + doDuty + holDuty).toFixed(2)),
+        ot: Number(((Number(row[5]) || 0) + (Number(row[7]) || 0) + (Number(row[9]) || 0)).toFixed(2)),
+        night,
+        shift,
+        isHolidayDuty: holDuty > 0,
+        isDoDuty: doDuty > 0
+      };
+    }
+    const regDuty = Number(row.regDuty ?? row.duty ?? 0) || 0;
+    const doDuty = Number(row.doDuty ?? 0) || 0;
+    const holDuty = Number(row.holDuty ?? 0) || 0;
+    const inTime = String(row.in ?? row.inTime ?? '').trim();
+    const outTime = String(row.out ?? row.outTime ?? '').trim();
+    const shift = String(row.shift || '').trim().toUpperCase();
+    const night = Boolean(row.night) || shift === 'DN' || shift === 'N' || shift.includes('NIGHT') || isOvernightPunch(inTime, outTime);
+    return {
+      date: String(row.date || '').toUpperCase().trim(),
+      day: String(row.day || '').trim(),
+      inTime,
+      outTime,
+      duty: Number((regDuty + doDuty + holDuty).toFixed(2)),
+      ot: Number(row.ot ?? 0) || 0,
+      night,
+      shift,
+      isHolidayDuty: holDuty > 0,
+      isDoDuty: doDuty > 0
+    };
+  }
+
   function getDept() {
     try { return (typeof getClientDepartment === 'function' && getClientDepartment()) || 'PR'; } catch (e) { return 'PR'; }
   }
 
   async function loadMonthEmployees(ym) {
+    if (!ym) return [];
     const dept = getDept();
     const key = `${dept}_${ym}`;
     if (_attMonthCache[key]) return _attMonthCache[key];
 
-    // Reuse main app memory cache if already loaded for current dept
-    if (typeof monthIndexMemoryCache !== 'undefined' && monthIndexMemoryCache && Array.isArray(monthIndexMemoryCache[ym]) && monthIndexMemoryCache[ym].length) {
-      _attMonthCache[key] = monthIndexMemoryCache[ym];
-      return _attMonthCache[key];
+    if (typeof fetchMonthWithStatus === 'function') {
+      try {
+        const res = await fetchMonthWithStatus(ym, { forceFresh: false, persist: true, retries: 1, allowSlimFallback: false });
+        const payload = res && res.data ? res.data : res;
+        const list = Array.isArray(payload) ? payload : (Array.isArray(payload && payload.employees) ? payload.employees : []);
+        if (list.length) {
+          _attMonthCache[key] = list;
+          return list;
+        }
+      } catch (e) {}
     }
 
     const base = (typeof REMOTE_BASE_URL !== 'undefined' && REMOTE_BASE_URL) ? REMOTE_BASE_URL : './';
@@ -133,10 +160,42 @@
     return [];
   }
 
+  async function loadAbsentData() {
+    if (typeof ABSENT_STORE !== 'undefined' && ABSENT_STORE && (Array.isArray(ABSENT_STORE.longTermLeaves) || ABSENT_STORE.byDate)) {
+      if ((ABSENT_STORE.longTermLeaves && ABSENT_STORE.longTermLeaves.length) || (ABSENT_STORE.byDate && Object.keys(ABSENT_STORE.byDate).length)) {
+        _attAbsentCache = ABSENT_STORE;
+        return _attAbsentCache;
+      }
+    }
+    if (_attAbsentCache) return _attAbsentCache;
+    if (typeof loadAbsentStore === 'function') {
+      try {
+        await loadAbsentStore();
+        if (typeof ABSENT_STORE !== 'undefined' && ABSENT_STORE) {
+          _attAbsentCache = ABSENT_STORE;
+          return _attAbsentCache;
+        }
+      } catch (e) {}
+    }
+    const base = (typeof REMOTE_BASE_URL !== 'undefined' && REMOTE_BASE_URL) ? REMOTE_BASE_URL : './';
+    const urls = ['absent.json', base.replace(/\/?$/, '/') + 'absent.json'];
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const res = await fetch(urls[i], { cache: 'no-cache' });
+        if (res && res.ok) {
+          _attAbsentCache = await res.json();
+          return _attAbsentCache;
+        }
+      } catch (e) {}
+    }
+    _attAbsentCache = { byDate: {}, longTermLeaves: [] };
+    return _attAbsentCache;
+  }
+
   function findLatestDateInList(emps, ym) {
     let best = '';
     const monMap = { JAN: '01', FEB: '02', MAR: '03', APR: '04', MAY: '05', JUN: '06', JUL: '07', AUG: '08', SEP: '09', OCT: '10', NOV: '11', DEC: '12' };
-    (emps || []).slice(0, 40).forEach((e) => {
+    (emps || []).forEach((e) => {
       (e && Array.isArray(e.daily) ? e.daily : []).forEach((r) => {
         const pr = parseDailyRow(r);
         if (!pr || (!pr.inTime && !pr.outTime && pr.duty <= 0)) return;
@@ -160,123 +219,319 @@
     return dept === 'QA' ? 'Executives' : 'Overall';
   }
 
-  function resolveAreaForEmp(e) {
+  function getRealAreasList() {
+    const dept = getDept();
+    try {
+      if (typeof getRealAreasForDept === 'function') {
+        const real = getRealAreasForDept(dept);
+        if (Array.isArray(real) && real.length) return real;
+      }
+    } catch (err) {}
+    return dept === 'QA'
+      ? ['IPQC PR', 'IPQC Pack', 'Documentation', 'Executives']
+      : ['Solid Production', 'Softgel Production', 'Packing Hall', 'Overall'];
+  }
+
+  function resolveAreaForId(id, fallbackArea) {
     try {
       if (typeof getAreaForId === 'function') {
-        const a = getAreaForId(e.id, true);
+        const a = getAreaForId(id, true);
         if (a) return a;
       }
     } catch (err) {}
-    if (e && e.area) return e.area;
-    return 'Not on the list';
+    if (typeof AREA_MAP !== 'undefined' && AREA_MAP) {
+      const u = String(id || '').toUpperCase().trim();
+      if (AREA_MAP[u]) return AREA_MAP[u];
+    }
+    return fallbackArea || 'Not on the list';
   }
 
-  function isExecEmp(e, area) {
+  function isExecId(id, area) {
     const execArea = getExecAreaKey();
     if (area === execArea || area === 'Overall' || area === 'Executives') return true;
     try {
-      const uid = String(e && e.id || '').toUpperCase().trim();
+      const uid = String(id || '').toUpperCase().trim();
       const d = (typeof AREA_DETAILS !== 'undefined' && AREA_DETAILS && AREA_DETAILS[uid]) || null;
       if (d && d.t === 'EXEC') return true;
     } catch (err) {}
     return false;
   }
 
-  function computeAttendanceForDate(emps, iso) {
+  function isHolidayIso(iso, emps) {
     const targetKey = isoToDailyKey(iso);
+    const ym = iso.slice(0, 7);
+    try {
+      const hol = (typeof window !== 'undefined' && window.PLANT_HOLIDAYS) || (typeof AREA_DATA !== 'undefined' && AREA_DATA && AREA_DATA.holidays) || null;
+      if (hol) {
+        const cancelled = Array.isArray(hol.cancelled) ? hol.cancelled.map(x => String(x).toUpperCase().trim()) : [];
+        if (cancelled.includes(targetKey) || cancelled.includes(iso)) return false;
+        const custom = Array.isArray(hol.custom) ? hol.custom.map(x => String(x).toUpperCase().trim()) : [];
+        if (custom.includes(targetKey) || custom.includes(iso)) return true;
+        const byM = hol.byMonth && Array.isArray(hol.byMonth[ym]) ? hol.byMonth[ym].map(x => String(x).toUpperCase().trim()) : [];
+        if (byM.includes(targetKey) || byM.includes(iso)) return true;
+      }
+    } catch (e) {}
+
+    // Fallback: if >= 40% of present employees on this date have holDuty > 0, treat date as Public Holiday
+    let pres = 0, holCnt = 0;
+    (emps || []).forEach((e) => {
+      const daily = Array.isArray(e && e.daily) ? e.daily : [];
+      for (let i = 0; i < daily.length; i++) {
+        const p = parseDailyRow(daily[i]);
+        if (p && p.date === targetKey && (p.inTime || p.outTime || p.duty > 0)) {
+          pres++;
+          if (p.isHolidayDuty) holCnt++;
+          break;
+        }
+      }
+    });
+    return pres >= 3 && (holCnt / pres) >= 0.4;
+  }
+
+  function buildLeaveMaps(absentStore, iso) {
+    const longLeaveById = Object.create(null);
+    const dailyNoteById = Object.create(null);
+    if (!absentStore) return { longLeaveById, dailyNoteById };
+
+    (Array.isArray(absentStore.longTermLeaves) ? absentStore.longTermLeaves : []).forEach((lv) => {
+      if (!lv || !lv.id) return;
+      if (String(lv.status || 'Active').toLowerCase() === 'ended') return;
+      const start = String(lv.startDate || '').slice(0, 10);
+      const end = String(lv.endDate || '').slice(0, 10);
+      if (start && iso < start) return;
+      if (end && iso > end) return;
+      const uid = String(lv.id).toUpperCase().trim();
+      longLeaveById[uid] = lv;
+    });
+
+    const dayList = (absentStore.byDate && Array.isArray(absentStore.byDate[iso])) ? absentStore.byDate[iso] : [];
+    dayList.forEach((item) => {
+      if (!item) return;
+      const uid = String(typeof item === 'string' ? item : (item.id || '')).toUpperCase().trim();
+      if (!uid) return;
+      const reason = typeof item === 'object' ? (item.reason || item.type || item.note || '') : '';
+      dailyNoteById[uid] = reason || 'Logged Absent';
+    });
+
+    return { longLeaveById, dailyNoteById };
+  }
+
+  function buildPrevNightSet(emps, prevEmps, prevIso) {
+    const prevKey = isoToDailyKey(prevIso);
+    const set = new Set();
+    const scan = (list) => {
+      (list || []).forEach((e) => {
+        if (!e || !e.id) return;
+        const uid = String(e.id).toUpperCase().trim();
+        let found = false;
+        const daily = Array.isArray(e.daily) ? e.daily : [];
+        for (let i = 0; i < daily.length; i++) {
+          const p = parseDailyRow(daily[i]);
+          if (p && p.date === prevKey) {
+            if (p.night) { set.add(uid); found = true; }
+            break;
+          }
+        }
+        if (!found && Array.isArray(e.nightDays)) {
+          if (e.nightDays.some(d => String(d || '').toUpperCase().trim() === prevKey)) {
+            set.add(uid);
+          }
+        }
+      });
+    };
+    scan(emps);
+    if (prevEmps && prevEmps !== emps) scan(prevEmps);
+    return set;
+  }
+
+  function computeAttendanceForDate(emps, iso, opts) {
+    opts = opts || {};
+    const targetKey = isoToDailyKey(iso);
+    const prevIso = shiftIsoDays(iso, -1);
     const weekend = isWeekendIso(iso);
+    const holiday = isHolidayIso(iso, emps);
     const execAreaKey = getExecAreaKey();
+    const realAreas = getRealAreasList();
+    const prevNightSet = buildPrevNightSet(emps, opts.prevEmps || null, prevIso);
+    const { longLeaveById, dailyNoteById } = buildLeaveMaps(opts.absentStore || _attAbsentCache, iso);
+
+    _attDayContext = {
+      isWeekend: weekend,
+      isHoliday: holiday,
+      holidayLabel: holiday ? 'Public Holiday' : (weekend ? 'Weekly Off' : '')
+    };
+
+    // Index previous month employee names for fallback when a listed employee has no punch in current month
+    const nameFallback = Object.create(null);
+    const gradeFallback = Object.create(null);
+    (opts.prevEmps || []).forEach((e) => {
+      if (!e || !e.id) return;
+      const u = String(e.id).toUpperCase().trim();
+      if (e.name) nameFallback[u] = e.name;
+      if (e.grade) gradeFallback[u] = e.grade;
+    });
+    Object.keys(longLeaveById).forEach((u) => {
+      const lv = longLeaveById[u];
+      if (lv.name && !nameFallback[u]) nameFallback[u] = lv.name;
+      if (lv.designation && !gradeFallback[u]) gradeFallback[u] = lv.designation;
+    });
+
+    const empById = Object.create(null);
     const rows = [];
 
-    function isAttendanceEligible(e, area, exec) {
-      if (!e || !e.id) return false;
-      if (e.isRppf === false) return false;
+    function isEligibleArea(area) {
       if (!area || area === 'Not on the list' || area === 'Other facility' || area === 'Unassigned') return false;
-      try {
-        if (typeof isPoolArea === 'function' && isPoolArea(area)) return false;
-        if (typeof getRealAreasForDept === 'function') {
-          const real = getRealAreasForDept(getDept());
-          if (Array.isArray(real) && real.length && real.indexOf(area) < 0) return false;
-        }
-      } catch (err) {}
-      // Listed members in a real department section (including Executives in Overall/Executives
-      // and Officer A/B in Packing Hall even on older months where valid:false was stored) are eligible.
-      return true;
+      try { if (typeof isPoolArea === 'function' && isPoolArea(area)) return false; } catch (e) {}
+      return realAreas.indexOf(area) >= 0;
     }
 
-    (emps || []).forEach((e) => {
-      if (!e || !e.id) return;
-      const area = resolveAreaForEmp(e);
-      const exec = isExecEmp(e, area);
-      if (!isAttendanceEligible(e, area, exec)) return;
-      let sub = e.sub || '';
+    function addEmployeeRow(id, rawEmp, area) {
+      const uid = String(id || '').toUpperCase().trim();
+      if (!uid || empById[uid]) return;
+      if (rawEmp && rawEmp.isRppf === false) return;
+      if (!isEligibleArea(area)) return;
+      empById[uid] = true;
+
+      const exec = isExecId(uid, area);
+      let sub = (rawEmp && rawEmp.sub) || (longLeaveById[uid] && longLeaveById[uid].sub) || '';
       try {
-        const m = typeof getEmpMeta === 'function' ? getEmpMeta(e.id) : null;
+        const m = typeof getEmpMeta === 'function' ? getEmpMeta(uid) : null;
         if (m && m.sub) sub = m.sub;
+        else if (!sub && typeof AREA_DETAILS !== 'undefined' && AREA_DETAILS && AREA_DETAILS[uid] && AREA_DETAILS[uid].s) {
+          sub = AREA_DETAILS[uid].s;
+        }
       } catch (err) {}
 
       let matched = null;
-      const daily = Array.isArray(e.daily) ? e.daily : [];
+      const daily = (rawEmp && Array.isArray(rawEmp.daily)) ? rawEmp.daily : [];
       for (let i = 0; i < daily.length; i++) {
         const p = parseDailyRow(daily[i]);
         if (p && p.date === targetKey) { matched = p; break; }
       }
 
       const hasPunch = Boolean(matched && (matched.inTime || matched.outTime || matched.duty > 0));
-      const isNight = Boolean(hasPunch && (matched.night || matched.shift === 'DN' || matched.shift === 'N'));
-      let status = 'absent';
-      let badgeText = weekend ? 'Day Off' : 'Absent';
-      let badgeCls = weekend ? 'off' : 'absent';
+      const isNight = Boolean(hasPunch && matched.night);
+      const isMissingOut = Boolean(hasPunch && matched.inTime && !matched.outTime);
+      const isLate = Boolean(hasPunch && !isNight && matched.inTime && timeToMins(matched.inTime) > (8 * 60 + 5));
+      const hadPrevNight = prevNightSet.has(uid);
+      const longLv = longLeaveById[uid] || null;
+      const dailyNote = dailyNoteById[uid] || '';
+
+      let status = 'absent'; // 'present' | 'rest' | 'off' | 'absent'
+      let badgeText = 'Absent';
+      let badgeCls = 'absent';
+      let noteText = '';
 
       if (hasPunch) {
         status = 'present';
         if (isNight) {
           badgeText = matched.shift === 'DN' ? 'DN' : 'Night';
           badgeCls = 'night';
-        } else if (matched.isHolidayDuty) {
+        } else if (matched.isHolidayDuty || holiday) {
           badgeText = 'Hol';
           badgeCls = 'hol';
-        } else if (matched.isDoDuty) {
+        } else if (matched.isDoDuty || weekend) {
           badgeText = 'DO';
           badgeCls = 'do';
         } else {
           badgeText = matched.shift || 'G';
           badgeCls = 'present';
         }
+        if (isMissingOut) noteText = 'No Out';
+        else if (isLate) noteText = 'Late';
+      } else if (longLv) {
+        status = 'off';
+        const lvType = String(longLv.type || longLv.category || 'Leave');
+        badgeText = lvType.toLowerCase().includes('maternity') ? 'ML' : 'Leave';
+        badgeCls = 'leave';
+        noteText = lvType;
+      } else if (hadPrevNight) {
+        status = 'rest';
+        badgeText = 'Night Rest';
+        badgeCls = 'rest';
+        noteText = 'After night shift';
+      } else if (holiday) {
+        status = 'off';
+        badgeText = 'Holiday';
+        badgeCls = 'hol';
       } else if (weekend) {
         status = 'off';
+        badgeText = 'Day Off';
+        badgeCls = 'off';
+      } else if (dailyNote && /leave|sick|casual|annual|medical|train/i.test(dailyNote)) {
+        status = 'off';
+        badgeText = 'Leave';
+        badgeCls = 'leave';
+        noteText = dailyNote;
+      } else {
+        status = 'absent';
+        badgeText = 'Absent';
+        badgeCls = 'absent';
+        if (dailyNote) noteText = dailyNote;
       }
 
+      const empName = (rawEmp && rawEmp.name) || nameFallback[uid] || uid;
+      const empGrade = (rawEmp && rawEmp.grade) || gradeFallback[uid] || '';
+
       rows.push({
-        id: e.id,
-        name: e.name || e.id,
-        grade: e.grade || '',
+        id: uid,
+        name: empName,
+        grade: empGrade,
         area: exec ? execAreaKey : area,
         rawArea: area,
-        sub: sub,
+        sub,
         isExec: exec,
-        status: status, // 'present' | 'off' | 'absent'
-        isNight: isNight,
+        status,
+        isNight,
+        isLate,
+        isMissingOut,
         inTime: matched ? shortTime(matched.inTime) : '',
         outTime: matched ? shortTime(matched.outTime) : '',
         duty: matched ? matched.duty : 0,
         ot: matched ? matched.ot : 0,
-        badgeText: badgeText,
-        badgeCls: badgeCls,
+        badgeText,
+        badgeCls,
+        noteText,
         inMins: matched ? timeToMins(matched.inTime) : 9999
       });
+    }
+
+    // 1. Add all employees present in the month's JSON file
+    (emps || []).forEach((e) => {
+      if (!e || !e.id) return;
+      const area = resolveAreaForId(e.id, e.area);
+      addEmployeeRow(e.id, e, area);
     });
 
-    // User's exact sort rule: Present FIRST (sorted by punch-in time / name), Day Off / Absent AT THE BOTTOM
+    // 2. Merge listed employees from AREA_MAP who had 0 punches in this month (e.g. long leave / continuous absent)
+    if (typeof AREA_MAP !== 'undefined' && AREA_MAP) {
+      Object.keys(AREA_MAP).forEach((uid) => {
+        const area = AREA_MAP[uid];
+        if (typeof area === 'string' && isEligibleArea(area)) {
+          addEmployeeRow(uid, null, area);
+        }
+      });
+    }
+
+    // Sort: Present first (by in-time), then Night Rest, then Leave/Holiday/Day Off, then True Absent
+    const statusOrder = { present: 0, rest: 1, off: 2, absent: 3 };
     rows.sort((a, b) => {
-      const rankA = a.status === 'present' ? 0 : (a.status === 'off' ? 1 : 2);
-      const rankB = b.status === 'present' ? 0 : (b.status === 'off' ? 1 : 2);
-      if (rankA !== rankB) return rankA - rankB;
-      if (rankA === 0 && a.inMins !== b.inMins) return a.inMins - b.inMins;
+      const ra = statusOrder[a.status] ?? 4;
+      const rb = statusOrder[b.status] ?? 4;
+      if (ra !== rb) return ra - rb;
+      if (ra === 0 && a.inMins !== b.inMins) return a.inMins - b.inMins;
       return String(a.name).localeCompare(String(b.name));
     });
 
     return rows;
+  }
+
+  function areaShortName(a) {
+    if (a === 'Packing Hall') return 'Packing';
+    if (a === 'Solid Production') return 'Solid';
+    if (a === 'Softgel Production') return 'SG';
+    if (a === 'Overall' || a === 'Executives') return 'Exec';
+    return a;
   }
 
   function renderSectionBar() {
@@ -285,8 +540,8 @@
     const dept = getDept();
     const btns = [{ key: 'all', label: 'All' }];
     if (dept === 'QA') {
-      const qaAreas = [...new Set(_attCurrentRows.filter(r => !r.isExec && r.area && r.area !== 'Unassigned').map(r => r.area))].sort();
-      qaAreas.slice(0, 3).forEach(a => btns.push({ key: a, label: a.split(' ')[0] }));
+      const qaAreas = getRealAreasList().filter(a => a !== getExecAreaKey());
+      qaAreas.forEach(a => btns.push({ key: a, label: a.length > 10 ? a.split(' ')[0] : a }));
       btns.push({ key: getExecAreaKey(), label: 'Exec' });
     } else {
       btns.push({ key: 'Solid Production', label: 'Solid' });
@@ -316,44 +571,78 @@
     sel.value = _attSub;
   }
 
+  function renderStrengthStrip() {
+    const strip = $('attStrengthBar');
+    if (!strip) return;
+    const real = getRealAreasList();
+    const pills = real.map((area) => {
+      const allIn = _attCurrentRows.filter(r => r.area === area);
+      if (!allIn.length) return '';
+      const pres = allIn.filter(r => r.status === 'present').length;
+      const act = _attArea === area ? ' active' : '';
+      return `<button type="button" class="att-str-pill${act}" onclick="setAttArea('${esc(area)}')">${esc(areaShortName(area))} <b>${pres}/${allIn.length}</b></button>`;
+    }).filter(Boolean);
+    strip.innerHTML = pills.join('');
+    strip.style.display = pills.length ? '' : 'none';
+  }
+
+  function getScopedRows() {
+    const q = _attQuery.trim().toUpperCase();
+    return _attCurrentRows.filter(r =>
+      (_attArea === 'all' || r.area === _attArea) &&
+      (_attSub === 'all' || r.sub === _attSub) &&
+      (!q || r.id.toUpperCase().includes(q) || r.name.toUpperCase().includes(q) || r.grade.toUpperCase().includes(q) || r.sub.toUpperCase().includes(q))
+    );
+  }
+
+  function getVisibleRows(baseScoped) {
+    return baseScoped.filter(r => {
+      if (_attStatusFilter === 'present') return r.status === 'present';
+      if (_attStatusFilter === 'rest') return r.status === 'rest';
+      if (_attStatusFilter === 'off') return r.status === 'off';
+      if (_attStatusFilter === 'absent') return r.status === 'absent';
+      if (_attStatusFilter === 'night') return r.isNight;
+      return true;
+    });
+  }
+
   function renderAttendanceList() {
     const listEl = $('attListBody');
     const lblEl = $('attDateLabel');
     const inpEl = $('attDateInput');
-    if (lblEl) lblEl.textContent = isoToDisplay(_attDateIso);
+    if (lblEl) {
+      lblEl.textContent = isoToDisplay(_attDateIso) + (_attDayContext.isHoliday ? ' (Holiday)' : '');
+    }
     if (inpEl && inpEl.value !== _attDateIso) inpEl.value = _attDateIso;
 
     renderSectionBar();
     renderSubFilter();
+    renderStrengthStrip();
 
-    const q = _attQuery.trim().toUpperCase();
-    const baseScoped = _attCurrentRows.filter(r =>
-      (_attArea === 'all' || r.area === _attArea) &&
-      (_attSub === 'all' || r.sub === _attSub) &&
-      (!q || r.id.toUpperCase().includes(q) || r.name.toUpperCase().includes(q) || r.grade.toUpperCase().includes(q))
-    );
-
+    const baseScoped = getScopedRows();
+    const totalCnt = baseScoped.length;
     const presentCnt = baseScoped.filter(r => r.status === 'present').length;
-    const absentCnt = baseScoped.filter(r => r.status !== 'present').length;
+    const restCnt = baseScoped.filter(r => r.status === 'rest').length;
+    const offCnt = baseScoped.filter(r => r.status === 'off').length;
+    const absentCnt = baseScoped.filter(r => r.status === 'absent').length;
     const nightCnt = baseScoped.filter(r => r.isNight).length;
+    const pct = totalCnt > 0 ? Math.round((presentCnt / totalCnt) * 100) : 0;
 
-    const pEl = $('attKpiPresentCnt'); if (pEl) pEl.textContent = String(presentCnt);
+    const pEl = $('attKpiPresentCnt'); if (pEl) pEl.textContent = `${presentCnt}`;
+    const pSub = $('attKpiPresentPct'); if (pSub) pSub.textContent = `${pct}%`;
+    const rEl = $('attKpiRestCnt'); if (rEl) rEl.textContent = String(restCnt);
+    const oEl = $('attKpiOffCnt'); if (oEl) oEl.textContent = String(offCnt);
+    const oLbl = $('attKpiOffLbl'); if (oLbl) oLbl.textContent = _attDayContext.isHoliday ? 'Holiday' : (_attDayContext.isWeekend ? 'Day Off' : 'Leave');
     const aEl = $('attKpiAbsentCnt'); if (aEl) aEl.textContent = String(absentCnt);
     const nEl = $('attKpiNightCnt'); if (nEl) nEl.textContent = String(nightCnt);
-    const aLbl = $('attKpiAbsentLbl'); if (aLbl) aLbl.textContent = isWeekendIso(_attDateIso) ? 'Day Off' : 'Absent';
+    const totEl = $('attTotalHeadcount'); if (totEl) totEl.textContent = `Total: ${totalCnt}`;
 
-    ['present', 'absent', 'night'].forEach(k => {
+    ['present', 'rest', 'off', 'absent', 'night'].forEach(k => {
       const card = $('attKpi_' + k);
       if (card) card.classList.toggle('active', _attStatusFilter === k);
     });
 
-    const visible = baseScoped.filter(r => {
-      if (_attStatusFilter === 'present') return r.status === 'present';
-      if (_attStatusFilter === 'absent') return r.status !== 'present';
-      if (_attStatusFilter === 'night') return r.isNight;
-      return true;
-    });
-
+    const visible = getVisibleRows(baseScoped);
     if (!listEl) return;
     if (!visible.length) {
       listEl.innerHTML = `<div class="empty-msg" style="padding:20px;text-align:center;color:var(--muted);">No attendance records found for ${esc(isoToDisplay(_attDateIso))}.</div>`;
@@ -361,15 +650,19 @@
     }
 
     const ym = _attDateIso.slice(0, 7);
-    const areaShort = (a) => a === 'Packing Hall' ? 'Packing' : a === 'Solid Production' ? 'Solid' : a === 'Softgel Production' ? 'SG' : (a === 'Overall' || a === 'Executives') ? 'Exec' : a;
-
     listEl.innerHTML = visible.map((r) => {
-      const subBits = [r.id, r.sub || areaShort(r.area), r.grade].filter(Boolean).join(' · ');
+      const subBits = [r.id, r.sub || areaShortName(r.area), r.grade].filter(Boolean).join(' · ');
+      const warnTag = r.noteText && r.status === 'present'
+        ? `<span class="att-warn-tag">${esc(r.noteText)}</span>`
+        : '';
+      const noteLine = r.noteText && r.status !== 'present'
+        ? `<div class="att-note-line">${esc(r.noteText)}</div>`
+        : '';
       const rightHtml = r.status === 'present'
         ? `<div class="att-time-line">${esc(r.inTime || '—')} – ${esc(r.outTime || '—')}</div>
-           <div class="att-meta-right"><span class="att-hrs">${r.duty ? r.duty.toFixed(1) + 'h' : '—'}</span><span class="att-badge ${r.badgeCls}">${esc(r.badgeText)}</span></div>`
-        : `<span class="att-badge ${r.badgeCls}">${esc(r.badgeText)}</span>`;
-      return `<div class="att-row ${r.status !== 'present' ? 'is-off' : ''}" onclick="openFullEmployeeReport('${esc(r.id)}', '${esc(ym)}')">
+           <div class="att-meta-right">${warnTag}<span class="att-hrs">${r.duty ? r.duty.toFixed(1) + 'h' : '—'}</span><span class="att-badge ${r.badgeCls}">${esc(r.badgeText)}</span></div>`
+        : `<div class="att-meta-right"><span class="att-badge ${r.badgeCls}">${esc(r.badgeText)}</span></div>${noteLine}`;
+      return `<div class="att-row ${r.status !== 'present' ? 'is-off' : ''} st-${r.status}" onclick="openFullEmployeeReport('${esc(r.id)}', '${esc(ym)}')">
         <div class="att-row-left">
           <div class="att-emp-name">${esc(r.name)}</div>
           <div class="att-emp-sub">${esc(subBits)}</div>
@@ -382,15 +675,26 @@
   async function loadAndRenderForDate(iso) {
     const seq = ++_attLoadSeq;
     _attDateIso = iso;
+    const dept = getDept();
     const ym = iso.slice(0, 7);
+    const prevIso = shiftIsoDays(iso, -1);
+    const prevYm = prevIso.slice(0, 7);
+    const loadKey = `${dept}_${ym}`;
+
     const listEl = $('attListBody');
-    if (listEl && _attLastLoadedYm !== ym) {
+    if (listEl && _attLastLoadedKey !== loadKey) {
       listEl.innerHTML = '<div class="empty-msg" style="padding:20px;text-align:center;color:var(--muted);">Loading attendance…</div>';
     }
-    const emps = await loadMonthEmployees(ym);
+
+    const [emps, prevEmps, absentStore] = await Promise.all([
+      loadMonthEmployees(ym),
+      prevYm !== ym ? loadMonthEmployees(prevYm) : Promise.resolve(null),
+      loadAbsentData()
+    ]);
+
     if (seq !== _attLoadSeq) return;
-    _attLastLoadedYm = ym;
-    _attCurrentRows = computeAttendanceForDate(emps, iso);
+    _attLastLoadedKey = loadKey;
+    _attCurrentRows = computeAttendanceForDate(emps, iso, { prevEmps, absentStore });
     renderAttendanceList();
   }
 
@@ -398,16 +702,13 @@
     if (typeof loadAreaMap === 'function') {
       try { await loadAreaMap(); } catch (e) {}
     }
-    if (!_attDateIso) {
+    const dept = getDept();
+    if (!_attDateIso || (_attLastLoadedKey && !_attLastLoadedKey.startsWith(dept + '_'))) {
       const today = dhakaTodayIso();
       const curYm = (typeof getCurrentMonth === 'function' && getCurrentMonth()) || today.slice(0, 7);
       const emps = await loadMonthEmployees(curYm);
-      _attLastLoadedYm = curYm;
       const latest = findLatestDateInList(emps, curYm);
       _attDateIso = (today.slice(0, 7) === curYm && latest >= today) ? today : latest;
-      _attCurrentRows = computeAttendanceForDate(emps, _attDateIso);
-      renderAttendanceList();
-      return;
     }
     await loadAndRenderForDate(_attDateIso);
   }
@@ -442,34 +743,151 @@
     renderAttendanceList();
   }
 
+  function copyTextFallback(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
   function copyAttSummary() {
-    const scoped = _attCurrentRows.filter(r => (_attArea === 'all' || r.area === _attArea) && (_attSub === 'all' || r.sub === _attSub));
+    const scoped = getVisibleRows(getScopedRows());
     const pres = scoped.filter(r => r.status === 'present');
-    const abs = scoped.filter(r => r.status !== 'present');
-    const secName = _attArea === 'all' ? 'All Sections' : ((_attArea === 'Overall' || _attArea === 'Executives') ? 'Executives' : _attArea);
+    const rest = scoped.filter(r => r.status === 'rest');
+    const off = scoped.filter(r => r.status === 'off');
+    const abs = scoped.filter(r => r.status === 'absent');
+    const secName = _attArea === 'all' ? 'All Sections' : areaShortName(_attArea);
+    const pct = scoped.length ? Math.round((pres.length / scoped.length) * 100) : 0;
+
     const lines = [
       `Attendance — ${isoToDisplay(_attDateIso)} (${secName})`,
-      `Present: ${pres.length} | ${isWeekendIso(_attDateIso) ? 'Day Off' : 'Absent'}: ${abs.length}`,
+      `Total: ${scoped.length} | Present: ${pres.length} (${pct}%) | Night Rest: ${rest.length} | Leave/Off: ${off.length} | Absent: ${abs.length}`,
       ''
     ];
     if (pres.length) {
-      lines.push('Present:');
+      lines.push(`Present (${pres.length}):`);
       pres.forEach((r, i) => lines.push(`${i + 1}. ${r.name} (${r.id}) — ${r.inTime || '—'}–${r.outTime || '—'} [${r.badgeText}]`));
     }
+    if (rest.length) {
+      lines.push('', `Night Rest (${rest.length}):`);
+      rest.forEach((r, i) => lines.push(`${i + 1}. ${r.name} (${r.id})`));
+    }
+    if (off.length) {
+      lines.push('', `Leave / Off (${off.length}):`);
+      off.forEach((r, i) => lines.push(`${i + 1}. ${r.name} (${r.id})${r.noteText ? ' — ' + r.noteText : ''}`));
+    }
     if (abs.length) {
-      lines.push('', isWeekendIso(_attDateIso) ? 'Day Off:' : 'Absent:');
+      lines.push('', `Absent (${abs.length}):`);
       abs.forEach((r, i) => lines.push(`${i + 1}. ${r.name} (${r.id})`));
     }
     const text = lines.join('\n');
+    const done = () => { if (typeof showToast === 'function') showToast('Attendance summary copied!', 'ok'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        if (typeof showToast === 'function') showToast('Attendance summary copied!', 'ok');
-      }).catch(() => {});
+      navigator.clipboard.writeText(text).then(done).catch(() => { copyTextFallback(text); done(); });
+    } else {
+      copyTextFallback(text);
+      done();
     }
   }
 
-  window.initAttendanceCheckerPage = initAttendanceCheckerPage;
-  window.shiftAttDate = shiftAttDate;
+  function exportAttExcel() {
+    const rows = getVisibleRows(getScopedRows());
+    if (!rows.length) {
+      if (typeof showToast === 'function') showToast('No rows to export', 'warn');
+      return;
+    }
+    const csvCell = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+    const statusLabel = { present: 'Present', rest: 'Night Rest', off: _attDayContext.isHoliday ? 'Holiday' : (_attDayContext.isWeekend ? 'Day Off' : 'Leave'), absent: 'Absent' };
+    const header = ['SL', 'Date', 'ID', 'Name', 'Section', 'Sub-section', 'Designation', 'Status', 'Shift/Badge', 'In Time', 'Out Time', 'Duty Hrs', 'OT Hrs', 'Note'];
+    const lines = [header.map(csvCell).join(',')];
+    rows.forEach((r, idx) => {
+      lines.push([
+        idx + 1,
+        _attDateIso,
+        r.id,
+        r.name,
+        r.area,
+        r.sub || '',
+        r.grade || '',
+        statusLabel[r.status] || r.status,
+        r.badgeText,
+        r.inTime || '',
+        r.outTime || '',
+        r.duty ? r.duty.toFixed(2) : '0',
+        r.ot ? r.ot.toFixed(2) : '0',
+        r.noteText || ''
+      ].map(csvCell).join(','));
+    });
+
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const secSlug = (_attArea === 'all' ? 'All' : areaShortName(_attArea)).replace(/[^A-Za-z0-9_-]/g, '');
+    const fname = `Attendance_${_attDateIso}_${secSlug}.csv`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    if (typeof showToast === 'function') showToast(`Exported ${fname}`, 'ok');
+  }
+
+  function printAttSheet() {
+    const rows = getVisibleRows(getScopedRows());
+    if (!rows.length) {
+      if (typeof showToast === 'function') showToast('No rows to print', 'warn');
+      return;
+    }
+    const pres = rows.filter(r => r.status === 'present').length;
+    const rest = rows.filter(r => r.status === 'rest').length;
+    const off = rows.filter(r => r.status === 'off').length;
+    const abs = rows.filter(r => r.status === 'absent').length;
+    const secName = _attArea === 'all' ? 'All Sections' : areaShortName(_attArea);
+    const statusLabel = { present: 'Present', rest: 'Night Rest', off: 'Leave/Off', absent: 'Absent' };
+
+    let printHost = $('attPrintSheet');
+    if (!printHost) {
+      printHost = document.createElement('div');
+      printHost.id = 'attPrintSheet';
+      printHost.className = 'att-print-sheet';
+      document.body.appendChild(printHost);
+    }
+    const bodyRows = rows.map((r, i) => `<tr>
+      <td>${i + 1}</td>
+      <td>${esc(r.id)}</td>
+      <td>${esc(r.name)}</td>
+      <td>${esc(areaShortName(r.area))}${r.sub ? ' · ' + esc(r.sub) : ''}</td>
+      <td>${esc(statusLabel[r.status] || r.status)}</td>
+      <td>${esc(r.badgeText)}</td>
+      <td>${esc(r.inTime || '—')}</td>
+      <td>${esc(r.outTime || '—')}</td>
+      <td>${r.duty ? r.duty.toFixed(1) + 'h' : '—'}</td>
+      <td>${esc(r.noteText || '')}</td>
+    </tr>`).join('');
+
+    printHost.innerHTML = `
+      <div class="att-print-head">
+        <h2>RENATA PLC — Daily Attendance Sheet</h2>
+        <p>${esc(isoToDisplay(_attDateIso))} | Section: ${esc(secName)} | Total: ${rows.length} | Present: ${pres} | Night Rest: ${rest} | Leave/Off: ${off} | Absent: ${abs}</p>
+      </div>
+      <table class="att-print-tbl">
+        <thead><tr><th>#</th><th>ID</th><th>Name</th><th>Section</th><th>Status</th><th>Shift</th><th>In</th><th>Out</th><th>Duty</th><th>Note</th></tr></thead>
+        <tbody>${bodyRows}</tbody>
+      </table>
+    `;
+    document.body.classList.add('att-printing');
+    setTimeout(() => {
+      try { window.print(); } catch (e) {}
+      setTimeout(() => document.body.classList.remove('att-printing'), 400);
+    }, 60);
+  }
+
   function openAttDatePicker() {
     const inp = $('attDateInput');
     if (!inp) return;
@@ -482,6 +900,8 @@
     try { inp.focus(); inp.click(); } catch (e) {}
   }
 
+  window.initAttendanceCheckerPage = initAttendanceCheckerPage;
+  window.shiftAttDate = shiftAttDate;
   window.openAttDatePicker = openAttDatePicker;
   window.onAttDatePicked = onAttDatePicked;
   window.setAttArea = setAttArea;
@@ -489,5 +909,7 @@
   window.onAttSubChange = onAttSubChange;
   window.onAttSearchInput = onAttSearchInput;
   window.copyAttSummary = copyAttSummary;
+  window.exportAttExcel = exportAttExcel;
+  window.printAttSheet = printAttSheet;
   window._computeAttendanceForDate = computeAttendanceForDate;
 })();

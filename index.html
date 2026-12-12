@@ -48,7 +48,7 @@ document.documentElement.setAttribute('data-theme', t);
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css?v=20261115pill2">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/pages.css?v=20261209-rk7">
+  <link rel="stylesheet" href="css/pages.css?v=20261212-att5">
   <link rel="stylesheet" href="css/manager-ux.css?v=20261115p5">
   <link rel="stylesheet" href="css/rank-details.css?v=20261105nt">
   <link rel="stylesheet" href="css/assessment.css?v=20261107a">
@@ -1737,13 +1737,21 @@ document.documentElement.setAttribute('data-theme', t);
 </div>
 <div class="page" id="page-attendance">
 <div class="att-topbar">
-  <button type="button" class="att-icon-btn" onclick="switchPage('more')" aria-label="Back">
+  <button type="button" class="att-icon-btn" onclick="switchPage('more', true)" aria-label="Back">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
   </button>
   <div class="att-topbar-title">Attendance Checker</div>
-  <button type="button" class="att-icon-btn" onclick="copyAttSummary()" aria-label="Copy summary" title="Copy summary">
-    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-  </button>
+  <div class="att-topbar-actions">
+    <button type="button" class="att-icon-btn" onclick="copyAttSummary()" aria-label="Copy WhatsApp summary" title="Copy summary">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+    <button type="button" class="att-icon-btn" id="attExportExcelBtn" onclick="exportAttExcel()" aria-label="Export to Excel" title="Export to Excel (CSV)">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </button>
+    <button type="button" class="att-icon-btn" id="attPrintBtn" onclick="printAttSheet()" aria-label="Print attendance sheet" title="Print / Save PDF">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    </button>
+  </div>
 </div>
 <div class="att-controls">
   <div class="att-date-row">
@@ -1756,16 +1764,32 @@ document.documentElement.setAttribute('data-theme', t);
     </button>
   </div>
   <div class="att-seg-bar" id="attAreaSegBar" role="tablist" aria-label="Filter by Section"></div>
-  <div class="att-kpi-row">
+  <div class="att-strength-bar" id="attStrengthBar"></div>
+  <div class="att-kpi-row att-kpi-4">
     <button type="button" class="att-kpi-card present" id="attKpi_present" onclick="toggleAttStatusFilter('present')">
-      <span class="att-kpi-dot"></span><span class="att-kpi-lbl">Present</span><b id="attKpiPresentCnt">0</b>
+      <span class="att-kpi-lbl">Present</span>
+      <div class="att-kpi-num-row"><b id="attKpiPresentCnt">0</b><small id="attKpiPresentPct">0%</small></div>
+    </button>
+    <button type="button" class="att-kpi-card rest" id="attKpi_rest" onclick="toggleAttStatusFilter('rest')">
+      <span class="att-kpi-lbl">Night Rest</span>
+      <b id="attKpiRestCnt">0</b>
+    </button>
+    <button type="button" class="att-kpi-card off" id="attKpi_off" onclick="toggleAttStatusFilter('off')">
+      <span class="att-kpi-lbl" id="attKpiOffLbl">Leave</span>
+      <b id="attKpiOffCnt">0</b>
     </button>
     <button type="button" class="att-kpi-card absent" id="attKpi_absent" onclick="toggleAttStatusFilter('absent')">
-      <span class="att-kpi-dot"></span><span class="att-kpi-lbl" id="attKpiAbsentLbl">Absent</span><b id="attKpiAbsentCnt">0</b>
+      <span class="att-kpi-lbl">Absent</span>
+      <b id="attKpiAbsentCnt">0</b>
     </button>
-    <button type="button" class="att-kpi-card night" id="attKpi_night" onclick="toggleAttStatusFilter('night')">
-      <span class="att-kpi-dot"></span><span class="att-kpi-lbl">Night/DN</span><b id="attKpiNightCnt">0</b>
-    </button>
+  </div>
+  <div class="att-subbar">
+    <span class="att-total-chip" id="attTotalHeadcount">Total: 0</span>
+    <button type="button" class="att-night-chip" id="attKpi_night" onclick="toggleAttStatusFilter('night')">Night/DN: <b id="attKpiNightCnt">0</b></button>
+    <div class="att-export-pills">
+      <button type="button" class="att-mini-btn" onclick="exportAttExcel()">Excel</button>
+      <button type="button" class="att-mini-btn" onclick="printAttSheet()">Print</button>
+    </div>
   </div>
   <div class="att-filter-row">
     <select id="attSubFilter" onchange="onAttSubChange(this.value)" aria-label="Sub-section" style="display:none;"><option value="all">Sub-section</option></select>
@@ -2347,7 +2371,7 @@ document.documentElement.setAttribute('data-theme', t);
   <script src="js/calculations/rates.js?v=20261201-tl2"></script>
   <script src="js/calculations/early-exit.js?v=20261113ee4"></script>
   <script src="js/calculations/night-issues.js?v=20261115sd2"></script>
-  <script src="js/calculations/ranking.js?v=20261209-rk7"></script>
+  <script src="js/calculations/ranking.js?v=20261212-att5"></script>
   <script src="js/calculations/attendance.js?v=20261115sd2"></script>
   <script src="js/calculations/profile.js?v=20261126dt1"></script>
   <script src="js/components/router.js?v=20261115p6"></script>
@@ -2364,10 +2388,10 @@ document.documentElement.setAttribute('data-theme', t);
   <script src="js/pages/more.js"></script>
   <script src="js/pages/team.js?v=20261112q1"></script>
   <script src="js/pages/assessment.js?v=20261107a"></script>
-  <script src="js/pages/leaderboard.js?v=20261209-rk7"></script>
-<script src="js/pages/attendance-checker.js?v=20261129-att4"></script>
-  <script src="js/pages/wed-night-tracker.js?v=20261209-rk7"></script>
-  <script src="js/app-main.js?v=20261209-rk7"></script>
+  <script src="js/pages/leaderboard.js?v=20261212-att5"></script>
+<script src="js/pages/attendance-checker.js?v=20261212-att5"></script>
+  <script src="js/pages/wed-night-tracker.js?v=20261212-att5"></script>
+  <script src="js/app-main.js?v=20261212-att5"></script>
   <script src="js/components/rank-details.js?v=20261114h1"></script>
   <script src="js/patches/manager-ux.js?v=20261115p5"></script>
   <script src="js/pages/report-diary.js?v=20261119ux1"></script>
