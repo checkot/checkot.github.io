@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   fetch:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
@@ -26,7 +26,9 @@ jobs:
       - name: Install dependencies
         run: |
           pip install playwright openpyxl requests
-          playwright install --with-deps chromium
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources || true
+          playwright install chromium
+          playwright install-deps chromium || true
 
       - name: Fetch Excel from Empress
         run: python scripts/fetch_empress.py
