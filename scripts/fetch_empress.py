@@ -53,23 +53,37 @@ def select_only_facility(page, facility):
     item.click()
 
     # যাচাই: ঠিক ১টা ফ্যাসিলিটি টিক হয়েছে কি না
-    ticked = page.get_by_text(re.compile(r"^\s*1 of \d+ ticked")).first
+    ticked = page.get_by_text(re.compile(r"^\s*1 of \d+ ticked", re.I)).first
     try:
-        ticked.wait_for(state="visible", timeout=10_000)
+        ticked.wait_for(state="visible", timeout=15_000)
     except PWTimeout:
         # টেক্সটে ক্লিকে না হলে সরাসরি চেকবক্সে ক্লিক
         item.locator("xpath=ancestor::tr[1]//input[@type='checkbox']").first.click()
-        ticked.wait_for(state="visible", timeout=10_000)
+        ticked.wait_for(state="visible", timeout=15_000)
 
-    # যাচাই: ফিল্টার সত্যিই "Facility" দিয়ে নেমেছে
-    page.get_by_text("Narrowed by Facility").first.wait_for(state="visible", timeout=10_000)
-
-    # লিস্ট বন্ধ করে দিন, যাতে বাটন ঢেকে না থাকে
+    # যাচাই: ফিল্টার সত্যিই "Facility" দিয়ে নেমেছে (স্লো সার্ভারের জন্য বাড়তি সময় + ড্রপডাউন ক্লোজ রিট্রাই)
+    narrowed = page.get_by_text(re.compile(r"Narrowed\s+by.*Facility", re.I)).first
     try:
-        facility_header.click()
+        narrowed.wait_for(state="visible", timeout=20_000)
+    except PWTimeout:
+        try:
+            facility_header.click()
+        except Exception:
+            pass
+        try:
+            narrowed.wait_for(state="visible", timeout=STEP_TIMEOUT)
+        except PWTimeout:
+            if ticked.is_visible():
+                print("   warning: 'Narrowed by Facility' banner not visible, but '1 of N ticked' confirmed; continuing...")
+            else:
+                raise
+
+    # লিস্ট খোলা থাকলে বন্ধ করে দিন, যাতে বাটন ঢেকে না থাকে
+    try:
+        if item.is_visible():
+            facility_header.click()
     except Exception:
         pass
-
 
 def export_excel(page):
     with page.expect_download(timeout=DOWNLOAD_TIMEOUT) as dl:
