@@ -560,6 +560,10 @@
       const ta = getSortTier(a);
       const tb = getSortTier(b);
       if (ta !== tb) return ta - tb;
+      if (ta === 0 || ta === 1) {
+        const otDiff = (b.ot || 0) - (a.ot || 0);
+        if (Math.abs(otDiff) > 0.001) return otDiff;
+      }
       return compareIdSerial(a.id, b.id);
     });
 
