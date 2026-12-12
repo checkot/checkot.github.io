@@ -513,14 +513,54 @@
       });
     }
 
-    // Sort: Present first (by in-time), then Night Rest, then Leave/Holiday/Day Off, then True Absent
-    const statusOrder = { present: 0, rest: 1, off: 2, absent: 3 };
+    // Tiered sort:
+    //   0: Present — Night / DN (longest stay)
+    //   1: Present — Overtime (OT > 0)
+    //   2: Present — General shift (no OT)
+    //   3: Night Rest
+    //   4: Leave / Holiday / Day Off
+    //   5: True Absent
+    // Within each tier: Employee ID serial ascending (RF -> CF -> numeric/other, natural numeric order)
+    function parseIdParts(id) {
+      const s = String(id || '').toUpperCase().trim();
+      const m = s.match(/^([A-Z]+)(\d+)(.*)$/);
+      if (m) {
+        const pref = m[1];
+        const pRank = pref === 'RF' ? 0 : (pref === 'CF' ? 1 : 2);
+        return { pRank, pref, num: parseInt(m[2], 10), rest: m[3] || '', raw: s };
+      }
+      if (/^\d+$/.test(s)) {
+        return { pRank: 3, pref: '', num: parseInt(s, 10), rest: '', raw: s };
+      }
+      return { pRank: 4, pref: s, num: 0, rest: '', raw: s };
+    }
+
+    function compareIdSerial(aId, bId) {
+      const pa = parseIdParts(aId);
+      const pb = parseIdParts(bId);
+      if (pa.pRank !== pb.pRank) return pa.pRank - pb.pRank;
+      if (pa.pref !== pb.pref) return pa.pref.localeCompare(pb.pref);
+      if (pa.num !== pb.num) return pa.num - pb.num;
+      if (pa.rest !== pb.rest) return pa.rest.localeCompare(pb.rest);
+      return pa.raw.localeCompare(pb.raw, undefined, { numeric: true, sensitivity: 'base' });
+    }
+
+    function getSortTier(r) {
+      if (r.status === 'present') {
+        if (r.isNight) return 0;
+        if (r.ot > 0) return 1;
+        return 2;
+      }
+      if (r.status === 'rest') return 3;
+      if (r.status === 'off') return 4;
+      return 5;
+    }
+
     rows.sort((a, b) => {
-      const ra = statusOrder[a.status] ?? 4;
-      const rb = statusOrder[b.status] ?? 4;
-      if (ra !== rb) return ra - rb;
-      if (ra === 0 && a.inMins !== b.inMins) return a.inMins - b.inMins;
-      return String(a.name).localeCompare(String(b.name));
+      const ta = getSortTier(a);
+      const tb = getSortTier(b);
+      if (ta !== tb) return ta - tb;
+      return compareIdSerial(a.id, b.id);
     });
 
     return rows;
@@ -658,9 +698,12 @@
       const noteLine = r.noteText && r.status !== 'present'
         ? `<div class="att-note-line">${esc(r.noteText)}</div>`
         : '';
+      const otTag = r.status === 'present' && r.ot > 0
+        ? `<span class="att-ot-tag">+${Number.isInteger(r.ot) ? r.ot : r.ot.toFixed(1)}h OT</span>`
+        : '';
       const rightHtml = r.status === 'present'
         ? `<div class="att-time-line">${esc(r.inTime || '—')} – ${esc(r.outTime || '—')}</div>
-           <div class="att-meta-right">${warnTag}<span class="att-hrs">${r.duty ? r.duty.toFixed(1) + 'h' : '—'}</span><span class="att-badge ${r.badgeCls}">${esc(r.badgeText)}</span></div>`
+           <div class="att-meta-right">${warnTag}${otTag}<span class="att-hrs">${r.duty ? r.duty.toFixed(1) + 'h' : '—'}</span><span class="att-badge ${r.badgeCls}">${esc(r.badgeText)}</span></div>`
         : `<div class="att-meta-right"><span class="att-badge ${r.badgeCls}">${esc(r.badgeText)}</span></div>${noteLine}`;
       return `<div class="att-row ${r.status !== 'present' ? 'is-off' : ''} st-${r.status}" onclick="openFullEmployeeReport('${esc(r.id)}', '${esc(ym)}')">
         <div class="att-row-left">
