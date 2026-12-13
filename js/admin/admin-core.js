@@ -3775,16 +3775,18 @@ const QA_SUBSECTIONS = ['IPQC PR', 'IPQC Pack', 'Documentation', 'Executives'];
 
 const AUTH_SALT = 'RENATA_RPPF_SECURE_SALT_2026_#$!';
 const ADMIN_ACCOUNTS = {
-  "pradmin": {
-    hash: "a6b1cc0a9fc580c99a77a5041126061b047bf9a77842ce053b6d9ce366c5ad30",
-    saltedHash: "605a7fe86f537bf67f1f46c2df8c43c1003c0cdf556af4d4f783ab310aab10fb",
+  "pr": {
+    hash: "0510eddd781102030eb8860671503a28e6a37f5346de429bdd47c0a37c77cc7d",
+    altHash: "c3972ccd735419073803fcacedfe2ea2c95f6c1df260354e9f83aa1befff1efb",
+    saltedHash: "9f1ee3b6f2093695841cbdea7deb0b2566bd78624a05eb17eb21f447b0b8fe38",
     role: "pr_admin",
     scope: "PR",
     title: "Production Admin"
   },
-  "qaadmin": {
-    hash: "b98040b4284d882ed3234760b28b9e01e355b650bbedc97450b619872d317b41",
-    saltedHash: "6280fe43813b7f17b1485c49e0a5cad47e58ae096c1a28a3f4ef19c40d15eb5e",
+  "qa": {
+    hash: "3f3ef786b34d6dd716e1812c8b74a7a0e1f05aa5f3230588f6f5bcd00c6c8392",
+    altHash: "48947c06d09a212ca1dcfbdf5a63d18dde8c964dbc66eea033a363eee856de21",
+    saltedHash: "23669cfc57a598eed0b6415a1e2b1d7f8364caa6b54f92c523a39f63c3f05b15",
     role: "qa_admin",
     scope: "QA",
     title: "QA Admin"

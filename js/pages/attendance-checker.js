@@ -270,6 +270,12 @@
         const byM = hol.byMonth && Array.isArray(hol.byMonth[ym]) ? hol.byMonth[ym].map(x => String(x).toUpperCase().trim()) : [];
         if (byM.includes(targetKey) || byM.includes(iso)) return true;
       }
+      // Shared BASE_GOVT_HOLS with Work Log (js/calculations/attendance.js) so both screens stay 100% aligned
+      const baseGovt = (typeof window !== 'undefined' && window.BASE_GOVT_HOLS) || null;
+      if (baseGovt) {
+        const shortKey = targetKey.slice(0, 6); // DD-MON
+        if (baseGovt[targetKey] || baseGovt[shortKey]) return true;
+      }
     } catch (e) {}
 
     // Fallback: if >= 40% of present employees on this date have holDuty > 0, treat date as Public Holiday

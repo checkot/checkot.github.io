@@ -68,6 +68,7 @@
     '25-DEC': 'Christmas Holiday',
     '25-DEC-2026': 'Christmas Holiday'
   };
+  root.BASE_GOVT_HOLS = BASE_GOVT_HOLS;
 
   function _parseDayNo(d) {
     if (typeof root._parseEmpDayNo === 'function') return root._parseEmpDayNo(d);
