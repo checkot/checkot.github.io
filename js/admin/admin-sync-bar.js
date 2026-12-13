@@ -289,6 +289,10 @@
     AREA_MAP = p.areas || {}; AREA_DETAILS = p.details || {}; AREA_SUBS = p.subsections || {}; DESIG_RATES = p.designationRates || {};
     if (p.rateTable) RATE_TABLE = Object.assign(JSON.parse(JSON.stringify(DEFAULT_RATE_TABLE)), p.rateTable);
     if (window.RppfTimeline && (p.idTransitions || p.rateHistory)) window.RppfTimeline.setTimelineData(p.idTransitions, p.rateHistory);
+    if (p.holidays && typeof p.holidays === 'object') {
+      if (typeof adminAdoptHolidays === 'function') { try { adminAdoptHolidays(cloneJ(p.holidays)); } catch (e) {} }
+      else { try { window.PLANT_HOLIDAYS = cloneJ(p.holidays); } catch (e) {} }
+    }
     if (typeof renderAdminRateHistoryList === 'function') renderAdminRateHistoryList();
     if (typeof renderAdminTransitionsList === 'function') renderAdminTransitionsList();
     try { saveAreaCache(); } catch (e) {}
@@ -321,11 +325,14 @@
   function mergeDepartmentScoped(theirs, mine, scope) {
     if (!theirs || typeof theirs !== 'object') return mine;
     if (scope === 'ALL' || scope === 'dev') {
-      // super admin working on both departments: 3-way merge per ID (never blindly overwrite what the other
-      // department's admin saved meanwhile)
+      // super admin working on both departments: 3-way merge per ID + holidays (never blindly overwrite what another
+      // admin/session saved meanwhile)
       const base = remoteObj || {};
       const out = Object.assign({}, theirs, mine);
       ['areas', 'details', 'subsections'].forEach(k => { out[k] = merge3(base[k], mine[k], theirs[k]); });
+      out.holidays = window.RppfHolidayMerge
+        ? window.RppfHolidayMerge.merge(baseHol, mine.holidays, theirs.holidays)
+        : (theirs.holidays || mine.holidays || {});
       return out;
     }
     const allowedAreas = new Set(typeof getDepartmentAreas === 'function' ? getDepartmentAreas(scope) : []);
@@ -373,11 +380,11 @@
     };
   }
 
-  async function saveAreasNow(fromAuto) {
+  async function saveAreasNow(fromAuto, force) {
     if (saving || S.saving) { if (fromAuto) schedule(1500); return false; }
     clearTimeout(timer);
     if (!getGhToken()) { setState('error', 'Server Access Key is not set. Open the "Server setup" tab.'); return false; }
-    if (cur() === baseline) { setState('saved'); return true; }
+    if (!force && cur() === baseline) { setState('saved'); return true; }
     saving = true; setState('saving', 'Checking server for newer changes...');
     try {
       const scope = (typeof getActiveAdminScope === 'function') ? getActiveAdminScope() : 'ALL';
@@ -390,14 +397,15 @@
         if (t != null) {
           try { theirs = JSON.parse(t); } catch (e) {}
         }
+        let payloadToSave = payloadObj();
         if (theirs) {
-          const scopedMergedPayload = mergeDepartmentScoped(theirs, payloadObj(), scope);
-          applyPayload(scopedMergedPayload);
+          payloadToSave = mergeDepartmentScoped(theirs, payloadToSave, scope);
+          applyPayload(payloadToSave);
           merged = true;
         }
         S.msg = attempt > 1 ? 'Retrying save after resolving conflict...' : 'Uploading areas.json...';
         render();
-        const jsonStr = JSON.stringify(payloadObj(), null, 2);
+        const jsonStr = JSON.stringify(payloadToSave, null, 2);
         try {
           await githubPutFile('areas.json', utf8ToBase64(jsonStr), `Update areas.json via Admin Panel (${scope})`);
         } catch (putErr) {
@@ -425,8 +433,7 @@
     if (btn) btn.disabled = true;
     if (statusEl) { statusEl.style.color = 'var(--brand-text)'; statusEl.textContent = 'Saving areas.json to RPPF Cloud Server...'; }
     clearTimeout(timer);
-    if (cur() === baseline) { try { await githubPutFile('areas.json', utf8ToBase64(JSON.stringify(payloadObj(), null, 2)), 'Update areas.json via RPPF Admin Panel'); } catch (e) { fin(false, e.message); return; } fin(true); return; }
-    const ok = await saveAreasNow();
+    const ok = await saveAreasNow(false, true);
     fin(ok, S.msg);
     function fin(ok, m) {
       if (statusEl) { statusEl.style.color = ok ? 'var(--success)' : 'var(--danger)'; statusEl.textContent = ok ? 'areas.json was successfully updated on the RPPF Cloud Server.' : 'Problem: ' + m; }
