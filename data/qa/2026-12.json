@@ -2,7 +2,7 @@
   "department": "QA",
   "departmentName": "Quality Assurance",
   "month": "2026-12",
-  "updatedAt": "2026-12-12T14:26:18.281355Z",
+  "updatedAt": "2026-12-13T03:26:06.113151Z",
   "employees": [
     {
       "valid": true,
@@ -181,6 +181,132 @@
     {
       "valid": true,
       "dept": "QA",
+      "id": "556570",
+      "name": "Md. Sujon Ahamed",
+      "grade": "Casual",
+      "kind": "CAS",
+      "category": "CF",
+      "area": "Quality Assurance",
+      "sub": "",
+      "isRppf": true,
+      "listed": false,
+      "totalDuty": 48.19,
+      "otHours": 0.0,
+      "holidayCount": 0,
+      "nightCount": 0,
+      "regularDaysCount": 5,
+      "plainDaysCount": 5,
+      "holidayDays": [],
+      "nightDays": [],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
+      "requisitionProblems": [
+        {
+          "date": "09-DEC-2026",
+          "day": "Wed",
+          "in": "07:35",
+          "out": "19:30",
+          "duty": 11.92,
+          "elapsed": 11.92,
+          "isNight": false,
+          "expectedOt": "3.0h (04:30 - 07:30 PM)",
+          "reason": "3h Evening OT Missing"
+        },
+        {
+          "date": "10-DEC-2026",
+          "day": "Thu",
+          "in": "07:31",
+          "out": "16:41",
+          "duty": 9.17,
+          "elapsed": 9.17,
+          "isNight": false,
+          "expectedOt": "Weekend (Thu) DO Req Missing",
+          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
+        }
+      ],
+      "requisitionProblemCount": 2,
+      "daily": [
+        [
+          "06-DEC-2026",
+          "Sun",
+          "07:32",
+          "16:38",
+          9.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
+        [
+          "07-DEC-2026",
+          "Mon",
+          "07:34",
+          "16:32",
+          8.97,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
+        [
+          "08-DEC-2026",
+          "Tue",
+          "07:30",
+          "16:32",
+          9.03,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
+        [
+          "09-DEC-2026",
+          "Wed",
+          "07:35",
+          "19:30",
+          11.92,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
+        [
+          "10-DEC-2026",
+          "Thu",
+          "07:31",
+          "16:41",
+          9.17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ]
+      ],
+      "otAmount": 0.0,
+      "holidayAmount": 0,
+      "nightAmount": 0,
+      "totalEarned": 0.0,
+      "fileName": "qa_rppf.xlsx"
+    },
+    {
+      "valid": true,
+      "dept": "QA",
       "id": "CF10136",
       "name": "Md. Belal Hosain",
       "grade": "Helper",
@@ -218,10 +344,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:34",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -345,10 +487,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:50",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -591,12 +749,39 @@
       "nightDays": [
         "05-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:45",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:45",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -1511,12 +1696,39 @@
       "nightDays": [
         "09-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:52",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:52",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -1802,10 +2014,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:55",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -2937,10 +3165,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:47",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -3085,10 +3329,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:54",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -3224,12 +3484,39 @@
       "nightDays": [
         "05-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:48",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:48",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -3388,10 +3675,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:34",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -3676,10 +3979,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:50",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -3831,10 +4150,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:46",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -3965,10 +4300,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:33",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -4647,10 +4998,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -4821,10 +5188,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:37",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -4990,12 +5373,39 @@
         "05-DEC-2026",
         "08-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:37",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:37",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -5267,10 +5677,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:50",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -5390,12 +5816,39 @@
         }
       ],
       "nightDays": [],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:41",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -5543,9 +5996,22 @@
         }
       ],
       "nightDays": [],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:50",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "03-DEC-2026",
@@ -5561,6 +6027,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:50",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -5830,12 +6310,39 @@
       "nightDays": [
         "08-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:41",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -5985,12 +6492,39 @@
       "nightDays": [
         "06-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:54",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:54",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -6136,10 +6670,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:51",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -6289,12 +6839,39 @@
       "nightDays": [
         "06-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:48",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:48",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -6962,10 +7539,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:37",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -7362,10 +7955,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:47",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -7636,6 +8245,7 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
+        "01-DEC-2026",
         "11-DEC-2026"
       ],
       "requisitionProblems": [
@@ -7653,6 +8263,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:52",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -7830,12 +8454,39 @@
       "nightDays": [
         "09-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:55",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:55",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -8623,10 +9274,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:51",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -8755,10 +9422,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:48",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -9047,12 +9730,39 @@
       "nightDays": [
         "08-DEC-2026"
       ],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:39",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:39",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -9204,10 +9914,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:44",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -9489,10 +10215,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:46",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -9642,7 +10384,9 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "06-DEC-2026",
@@ -9658,6 +10402,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -9953,10 +10711,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:31",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -10106,10 +10880,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:40",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -10252,10 +11042,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:55",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -10531,11 +11337,26 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
+        "01-DEC-2026",
         "11-DEC-2026"
       ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -10838,10 +11659,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:28",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -11137,10 +11974,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:28",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -11626,10 +12479,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -12090,10 +12959,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:46",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -12222,7 +13107,9 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "08-DEC-2026",
@@ -12238,6 +13125,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:46",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -12533,10 +13434,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -12985,10 +13902,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:49",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -13138,10 +14071,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:34",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -13404,10 +14353,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:55",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -13821,10 +14786,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:55",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -13974,10 +14955,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:46",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -14113,7 +15110,9 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "10-DEC-2026",
@@ -14129,6 +15128,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -14278,10 +15291,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:46",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -14410,10 +15439,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -15200,10 +16245,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -15487,10 +16548,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:31",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -15793,10 +16870,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:50",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -16280,10 +17373,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:34",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -16622,11 +17731,26 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
+        "01-DEC-2026",
         "10-DEC-2026"
       ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:40",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -16784,11 +17908,26 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
+        "01-DEC-2026",
         "06-DEC-2026"
       ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:34",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -17239,7 +18378,9 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "03-DEC-2026",
@@ -17255,6 +18396,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:49",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -17703,10 +18858,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:44",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -18314,10 +19485,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:28",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -18439,10 +19626,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:55",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -18578,10 +19781,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:34",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -18731,7 +19950,9 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "08-DEC-2026",
@@ -18747,6 +19968,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:35",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -19202,10 +20437,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:55",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -19325,12 +20576,39 @@
         }
       ],
       "nightDays": [],
-      "nightSuspects": [],
-      "nightSuspectCount": 0,
-      "punchProblems": [],
+      "nightSuspects": [
+        {
+          "date": "01-DEC-2026",
+          "day": "Tue",
+          "in": "07:42",
+          "out": "",
+          "duty": 0.0,
+          "elapsed": 0.0,
+          "shift": "DN",
+          "reason": "Shift 'DN' but Night is not marked YES in Empress"
+        }
+      ],
+      "nightSuspectCount": 1,
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:42",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "DN"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -19526,10 +20804,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:50",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -20079,10 +21373,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:29",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -20531,10 +21841,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:51",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -20853,7 +22179,9 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "10-DEC-2026",
@@ -20869,6 +22197,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:53",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -21400,7 +22742,9 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "10-DEC-2026",
@@ -21416,6 +22760,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:47",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -21586,10 +22944,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:46",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -22319,10 +23693,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:28",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -22451,7 +23841,9 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [
         {
           "date": "03-DEC-2026",
@@ -22467,6 +23859,20 @@
       ],
       "requisitionProblemCount": 1,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:30",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -22591,10 +23997,26 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:53",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "04-DEC-2026",
           "Fri",
@@ -23349,10 +24771,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:46",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -23648,10 +25086,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:55",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -24064,6 +25518,7 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
+        "01-DEC-2026",
         "08-DEC-2026"
       ],
       "requisitionProblems": [
@@ -24092,6 +25547,20 @@
       ],
       "requisitionProblemCount": 2,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:54",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -24214,11 +25683,26 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
+        "01-DEC-2026",
         "06-DEC-2026"
       ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:40",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -24500,10 +25984,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:39",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -24806,10 +26306,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:54",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -24959,10 +26475,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:51",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -25112,10 +26644,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:41",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -25265,10 +26813,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:42",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -25411,10 +26975,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:29",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
@@ -25724,10 +27304,26 @@
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [],
+      "punchProblems": [
+        "01-DEC-2026"
+      ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
+        [
+          "01-DEC-2026",
+          "Tue",
+          "07:33",
+          "",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
+        ],
         [
           "03-DEC-2026",
           "Thu",
