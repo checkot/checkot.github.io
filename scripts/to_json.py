@@ -914,6 +914,138 @@ def write_archive(month, file_dumps, target_dir=None):
     print(f"[SUCCESS] Archived raw Excel cells: {path} ({os.path.getsize(path):,} bytes)")
 
 
+
+def _extract_day_num(date_str):
+    m = re.match(r"^(\d{1,2})-[A-Za-z]{3}-\d{4}$", str(date_str or "").strip())
+    return int(m.group(1)) if m else None
+
+
+def _preserve_earlier_month_days(existing_path, all_employees_map, detected_month, rate_table, desig_rates):
+    """If the new Excel starts after day 01 (e.g. rolling window 03..09), preserve earlier days (< new_min_day)
+    from the existing data/YYYY-MM.json so day 01/02 are never silently wiped out."""
+    if not existing_path.exists():
+        return 0
+    new_days = []
+    for e in all_employees_map.values():
+        for r in (e.get("daily") or []):
+            dn = _extract_day_num(r[0] if isinstance(r, list) and r else "")
+            if dn:
+                new_days.append(dn)
+    if not new_days:
+        return 0
+    new_min_day = min(new_days)
+    if new_min_day <= 1:
+        return 0
+
+    try:
+        with open(existing_path, "r", encoding="utf-8") as f:
+            old_payload = json.load(f)
+    except Exception:
+        return 0
+    if isinstance(old_payload, dict) and old_payload.get("month") and old_payload.get("month") != detected_month:
+        return 0
+    old_emps = old_payload.get("employees", []) if isinstance(old_payload, dict) else (old_payload if isinstance(old_payload, list) else [])
+    if not old_emps:
+        return 0
+
+    old_by_id = {str(e.get("id", "")).upper().strip(): e for e in old_emps if e and e.get("id")}
+    preserved_rows_total = 0
+
+    for eid, old_e in old_by_id.items():
+        early_daily = [r for r in (old_e.get("daily") or []) if (_extract_day_num(r[0] if isinstance(r, list) and r else "") or 99) < new_min_day]
+        if not early_daily:
+            continue
+        if eid not in all_employees_map:
+            # Employee only appeared in earlier days of the month; keep their existing record
+            all_employees_map[eid] = old_e
+            preserved_rows_total += len(early_daily)
+            continue
+
+        cur_e = all_employees_map[eid]
+        cur_dates = {str(r[0]).upper().strip() for r in (cur_e.get("daily") or []) if isinstance(r, list) and r}
+        add_daily = [r for r in early_daily if str(r[0]).upper().strip() not in cur_dates]
+        if not add_daily:
+            continue
+
+        preserved_rows_total += len(add_daily)
+        add_dates = {str(r[0]).upper().strip() for r in add_daily}
+
+        merged_daily = add_daily + list(cur_e.get("daily") or [])
+        merged_daily.sort(key=lambda r: _extract_day_num(r[0] if isinstance(r, list) and r else "") or 99)
+        cur_e["daily"] = merged_daily
+
+        # Recompute aggregate totals cleanly from merged daily rows
+        total_duty = 0.0
+        ot_hours = 0.0
+        reg_days = 0
+        plain_days = 0
+        holiday_days = []
+        night_days = []
+        for r in merged_daily:
+            if not isinstance(r, list) or len(r) < 11:
+                continue
+            d_str = str(r[0])
+            reg_d, reg_o, do_d, do_o, hol_d, hol_o = [float(r[i] or 0) for i in range(4, 10)]
+            is_n = bool(r[10])
+            total_duty += reg_d + reg_o + do_d + do_o + hol_d + hol_o
+            ot_hours += reg_o + do_o + hol_o
+            if reg_d > 0:
+                reg_days += 1
+            if do_d > 0 or do_o > 0 or hol_d > 0 or hol_o > 0:
+                holiday_days.append({"date": d_str, "doDuty": do_d, "doExtra": do_o, "holDuty": hol_d, "holExtra": hol_o})
+            if is_n:
+                night_days.append(d_str)
+            elif (reg_d + do_d + hol_d) > 0 and (reg_o + do_o + hol_o) == 0:
+                plain_days += 1
+
+        # Preserve earlier-day auxiliary arrays
+        old_probs = [d for d in (old_e.get("punchProblems") or []) if str(d).upper().strip() in add_dates]
+        cur_probs = list(cur_e.get("punchProblems") or [])
+        cur_e["punchProblems"] = old_probs + [d for d in cur_probs if d not in old_probs]
+
+        old_reqs = [x for x in (old_e.get("requisitionProblems") or []) if str(x.get("date", "")).upper().strip() in add_dates]
+        cur_reqs = list(cur_e.get("requisitionProblems") or [])
+        cur_e["requisitionProblems"] = old_reqs + cur_reqs
+        cur_e["requisitionProblemCount"] = len(cur_e["requisitionProblems"])
+
+        old_susp = [x for x in (old_e.get("nightSuspects") or []) if str(x.get("date", "")).upper().strip() in add_dates]
+        cur_susp = list(cur_e.get("nightSuspects") or [])
+        cur_e["nightSuspects"] = old_susp + cur_susp
+        cur_e["nightSuspectCount"] = len(cur_e["nightSuspects"])
+
+        cur_e["totalDuty"] = round(total_duty, 2)
+        cur_e["otHours"] = round(ot_hours, 2)
+        cur_e["regularDaysCount"] = reg_days
+        cur_e["plainDaysCount"] = plain_days
+        cur_e["holidayDays"] = holiday_days
+        cur_e["holidayCount"] = len(holiday_days)
+        cur_e["nightDays"] = night_days
+        cur_e["nightCount"] = len(night_days)
+
+        # Recalculate earnings using the same rate lookup as finalize_excel_employee()
+        category = cur_e.get("category") or "JO"
+        r_cfg = rate_table.get(category) or rate_table.get("JO") or DEFAULT_RATE_TABLE["JO"]
+        if cur_e.get("valid", True) and not r_cfg.get("noRate", False):
+            ot_amt = round(cur_e["otHours"] * r_cfg["otRate"], 2)
+            if r_cfg.get("holidayType") == "hourly":
+                hol_amt = round(cur_e["holidayCount"] * r_cfg.get("holidayHours", 8) * r_cfg["otRate"], 2)
+            else:
+                hol_amt = round(cur_e["holidayCount"] * r_cfg.get("holidayFlat", 300), 2)
+            night_amt = round(cur_e["nightCount"] * r_cfg["nightRate"], 2)
+        else:
+            ot_amt = 0.0
+            hol_amt = 0.0
+            night_amt = 0.0
+        cur_e["otAmount"] = ot_amt
+        cur_e["holidayAmount"] = hol_amt
+        cur_e["nightAmount"] = night_amt
+        cur_e["totalEarned"] = round(ot_amt + hol_amt + night_amt, 2)
+
+    if preserved_rows_total > 0:
+        print(f"[WARN] Partial Excel detected (earliest day={new_min_day:02d}); preserved {preserved_rows_total} earlier-day rows from {existing_path}")
+    return preserved_rows_total
+
+
 def build_month(named_workbooks, archive=True, update_latest=True, force_month=None, dept="PR", out_dir=None):
     """named_workbooks = [(file_name, openpyxl_workbook), ...] -> writes data/<month>.json (+ archive, + latest)."""
     departments_cfg, area_map, details, rate_table, holidays_cfg, desig_rates = load_areas_json()
@@ -953,6 +1085,9 @@ def build_month(named_workbooks, archive=True, update_latest=True, force_month=N
         detected_month = force_month
 
     print(f"[INFO] Target Month Detected: {detected_month}")
+    dept_data_path_pre = (departments_cfg or {}).get(dept, {}).get("dataPath", "data/qa/" if dept == "QA" else "data/")
+    target_dir_pre = out_dir if out_dir is not None else pathlib.Path(dept_data_path_pre)
+    _preserve_earlier_month_days(target_dir_pre / f"{detected_month}.json", all_employees_map, detected_month, rate_table, desig_rates)
     print(f"[INFO] Total Unique Employees: {len(all_employees_map)}")
 
     employees_list = sorted(all_employees_map.values(), key=lambda x: x["id"])

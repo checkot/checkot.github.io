@@ -1,4 +1,4 @@
-import os, json, pathlib, re, sys, time, traceback
+import datetime, os, json, pathlib, re, sys, time, traceback
 from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 
 ACCOUNTS = json.loads(os.environ["EMPRESS_ACCOUNTS"])
@@ -36,6 +36,67 @@ def login(page, acc):
         pass_input.wait_for(state="hidden", timeout=STEP_TIMEOUT)
     except PWTimeout:
         raise LoginError("লগইন হয়নি। ইউজার/পাসওয়ার্ড চেক করুন।")
+
+
+EN_MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def select_this_month(page):
+    """Click 'This month' Period preset so Empress exports from day 01 (never a rolling 7-day window)."""
+    bd_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=6)))
+    mon_short = EN_MONTHS_SHORT[bd_now.month - 1]
+    y = bd_now.year
+    m2 = f"{bd_now.month:02d}"
+    start_patterns = [
+        f"01 {mon_short} {y}".lower(),
+        f"01-{mon_short}-{y}".lower(),
+        f"{y}-{m2}-01",
+        f"01/{m2}/{y}",
+    ]
+
+    try:
+        before_vals = page.eval_on_selector_all("input", "els => els.map(e => (e.value || '').trim()).filter(Boolean)")
+        print("   Period inputs before 'This month':", [v for v in before_vals if re.search(r"20\d\d", v)][:4])
+    except Exception:
+        pass
+
+    clicked = False
+    for loc in (
+        page.get_by_role("button", name=re.compile(r"^\s*This month\s*$", re.I)).first,
+        page.get_by_text(re.compile(r"^\s*This month\s*$", re.I)).first,
+    ):
+        try:
+            loc.wait_for(state="visible", timeout=8_000)
+            loc.click()
+            clicked = True
+            break
+        except Exception:
+            continue
+
+    if not clicked:
+        print("   warning: 'This month' preset button not found; keeping default Period.")
+        return
+
+    deadline = time.time() + 10.0
+    confirmed = None
+    while time.time() < deadline:
+        try:
+            vals = page.eval_on_selector_all("input", "els => els.map(e => (e.value || '').trim()).filter(Boolean)")
+            for v in vals:
+                vl = v.lower()
+                if any(p in vl for p in start_patterns):
+                    confirmed = [x for x in vals if re.search(r"20\d\d", x)][:4]
+                    break
+            if confirmed:
+                break
+        except Exception:
+            pass
+        time.sleep(0.35)
+
+    if confirmed:
+        print("   This month confirmed (Period inputs):", confirmed)
+    else:
+        print(f"   warning: clicked 'This month' but could not confirm '{start_patterns[0]}' in inputs.")
 
 
 def select_only_facility(page, facility):
@@ -105,10 +166,26 @@ def validate_xlsx(path):
     from openpyxl import load_workbook
     wb = load_workbook(path, read_only=True)
     ws = wb.worksheets[0]
-    rows = sum(1 for _ in ws.iter_rows(values_only=True))
+    rows = 0
+    dates_found = set()
+    for r in ws.iter_rows(values_only=True):
+        rows += 1
+        if r and r[0] is not None:
+            v = r[0]
+            if isinstance(v, (datetime.datetime, datetime.date)):
+                dates_found.add(v.strftime("%Y-%m-%d"))
+            else:
+                s = str(v).strip()
+                m = re.match(r"^(\d{2})-([A-Za-z]{3})-(\d{4})$", s)
+                if m:
+                    mi = {k.upper(): i + 1 for i, k in enumerate(EN_MONTHS_SHORT)}.get(m.group(2).upper())
+                    if mi:
+                        dates_found.add(f"{m.group(3)}-{mi:02d}-{m.group(1)}")
     wb.close()
     if rows < 2:
         raise RuntimeError(f"ফাইলে ডাটা নেই (rows={rows})")
+    if dates_found:
+        print(f"   Excel date span: {min(dates_found)} .. {max(dates_found)} ({len(dates_found)} unique dates)")
     return rows
 
 
@@ -135,6 +212,9 @@ def fetch_account(browser, acc):
         page.get_by_role("button", name=re.compile(r"Export Excel", re.I)).first.wait_for(
             state="visible", timeout=STEP_TIMEOUT
         )
+
+        print("-> Period preset: This month...")
+        select_this_month(page)
 
         print(f"-> Facility filter: {facility}")
         select_only_facility(page, facility)
