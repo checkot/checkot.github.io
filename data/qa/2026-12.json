@@ -2,7 +2,7 @@
   "department": "QA",
   "departmentName": "Quality Assurance",
   "month": "2026-12",
-  "updatedAt": "2026-12-31T14:26:20.268459Z",
+  "updatedAt": "2027-01-01T12:14:27.412636Z",
   "employees": [
     {
       "valid": true,
@@ -495,7 +495,7 @@
       "holidayAmount": 1824,
       "nightAmount": 0,
       "totalEarned": 4522.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -1009,7 +1009,7 @@
       "holidayAmount": 3648,
       "nightAmount": 900,
       "totalEarned": 6828.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -1430,7 +1430,7 @@
       "holidayAmount": 2128,
       "nightAmount": 900,
       "totalEarned": 4624.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -1445,11 +1445,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 338.33,
-      "otHours": 75.0,
-      "holidayCount": 9,
+      "otHours": 78.0,
+      "holidayCount": 10,
       "nightCount": 7,
-      "regularDaysCount": 14,
-      "plainDaysCount": 8,
+      "regularDaysCount": 13,
+      "plainDaysCount": 7,
       "holidayDays": [
         {
           "date": "01-DEC-2026",
@@ -1513,6 +1513,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.7,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -1527,20 +1534,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:47",
-          "out": "19:29",
-          "duty": 11.7,
-          "elapsed": 11.7,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -1855,21 +1850,21 @@
           "Thu",
           "07:47",
           "19:29",
-          11.7,
           0.0,
           0.0,
-          0.0,
+          8.7,
+          3.0,
           0.0,
           0.0,
           0,
           "G"
         ]
       ],
-      "otAmount": 2850.0,
-      "holidayAmount": 2736,
+      "otAmount": 2964.0,
+      "holidayAmount": 3040,
       "nightAmount": 2100,
-      "totalEarned": 7686.0,
-      "fileName": "qa_rppf.xlsx"
+      "totalEarned": 8104.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -1883,10 +1878,10 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 295.82,
-      "otHours": 64.0,
-      "holidayCount": 3,
-      "nightCount": 6,
+      "totalDuty": 294.98,
+      "otHours": 67.0,
+      "holidayCount": 4,
+      "nightCount": 5,
       "regularDaysCount": 17,
       "plainDaysCount": 6,
       "holidayDays": [
@@ -1910,6 +1905,13 @@
           "doExtra": 7.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.73,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -1917,26 +1919,13 @@
         "05-DEC-2026",
         "10-DEC-2026",
         "14-DEC-2026",
-        "16-DEC-2026",
-        "19-DEC-2026"
+        "16-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:47",
-          "out": "16:31",
-          "duty": 8.73,
-          "elapsed": 8.73,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -2110,15 +2099,29 @@
           "19-DEC-2026",
           "Sat",
           "07:50",
-          "07:59",
-          21.15,
+          "19:34",
+          8.73,
           3.0,
           0.0,
           0.0,
           0.0,
           0.0,
-          1,
-          "DN"
+          0,
+          "G"
+        ],
+        [
+          "20-DEC-2026",
+          "Sun",
+          "07:59",
+          "19:34",
+          8.58,
+          3.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0,
+          "G"
         ],
         [
           "21-DEC-2026",
@@ -2209,9 +2212,9 @@
           "Thu",
           "07:47",
           "16:31",
+          0.0,
+          0.0,
           8.73,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -2219,11 +2222,11 @@
           "G"
         ]
       ],
-      "otAmount": 2432.0,
-      "holidayAmount": 912,
-      "nightAmount": 1800,
-      "totalEarned": 5144.0,
-      "fileName": "qa_rppf.xlsx"
+      "otAmount": 2546.0,
+      "holidayAmount": 1216,
+      "nightAmount": 1500,
+      "totalEarned": 5262.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -2239,9 +2242,9 @@
       "listed": false,
       "totalDuty": 302.14,
       "otHours": 66.0,
-      "holidayCount": 5,
+      "holidayCount": 6,
       "nightCount": 6,
-      "regularDaysCount": 16,
+      "regularDaysCount": 15,
       "plainDaysCount": 7,
       "holidayDays": [
         {
@@ -2278,6 +2281,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.87,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -2294,20 +2304,8 @@
         "11-DEC-2026",
         "12-DEC-2026"
       ],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:40",
-          "out": "16:32",
-          "duty": 8.87,
-          "elapsed": 8.87,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -2622,9 +2620,9 @@
           "Thu",
           "07:40",
           "16:32",
+          0.0,
+          0.0,
           8.87,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -2633,10 +2631,10 @@
         ]
       ],
       "otAmount": 2508.0,
-      "holidayAmount": 1520,
+      "holidayAmount": 1824,
       "nightAmount": 1800,
-      "totalEarned": 5828.0,
-      "fileName": "qa_rppf.xlsx"
+      "totalEarned": 6132.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -2651,11 +2649,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 286.25,
-      "otHours": 58.0,
-      "holidayCount": 5,
+      "otHours": 61.0,
+      "holidayCount": 6,
       "nightCount": 4,
-      "regularDaysCount": 17,
-      "plainDaysCount": 8,
+      "regularDaysCount": 16,
+      "plainDaysCount": 7,
       "holidayDays": [
         {
           "date": "03-DEC-2026",
@@ -2691,6 +2689,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.33,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -2702,20 +2707,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:09",
-          "out": "19:29",
-          "duty": 11.33,
-          "elapsed": 11.33,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -3016,21 +3009,21 @@
           "Thu",
           "08:09",
           "19:29",
-          11.33,
           0.0,
           0.0,
-          0.0,
+          8.33,
+          3.0,
           0.0,
           0.0,
           0,
           "G"
         ]
       ],
-      "otAmount": 2204.0,
-      "holidayAmount": 1520,
+      "otAmount": 2318.0,
+      "holidayAmount": 1824,
       "nightAmount": 1200,
-      "totalEarned": 4924.0,
-      "fileName": "qa_rppf.xlsx"
+      "totalEarned": 5342.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -3045,7 +3038,7 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 286.47,
-      "otHours": 66.0,
+      "otHours": 70.0,
       "holidayCount": 5,
       "nightCount": 6,
       "regularDaysCount": 14,
@@ -3060,8 +3053,8 @@
         },
         {
           "date": "10-DEC-2026",
-          "doDuty": 17.8333333333333,
-          "doExtra": 7.0,
+          "doDuty": 16.8333333333333,
+          "doExtra": 8.0,
           "holDuty": 0.0,
           "holExtra": 0.0
         },
@@ -3106,8 +3099,8 @@
           "Wed",
           "07:33",
           "08:39",
-          18.1,
-          7.0,
+          17.1,
+          8.0,
           0.0,
           0.0,
           0.0,
@@ -3162,8 +3155,8 @@
           "Tue",
           "07:46",
           "08:30",
-          17.7333333333333,
-          7.0,
+          16.7333333333333,
+          8.0,
           0.0,
           0.0,
           0.0,
@@ -3178,8 +3171,8 @@
           "08:37",
           0.0,
           0.0,
-          17.8333333333333,
-          7.0,
+          16.8333333333333,
+          8.0,
           0.0,
           0.0,
           1,
@@ -3204,8 +3197,8 @@
           "Sun",
           "07:58",
           "08:33",
-          17.5833333333333,
-          7.0,
+          16.5833333333333,
+          8.0,
           0.0,
           0.0,
           0.0,
@@ -3368,11 +3361,11 @@
           "G"
         ]
       ],
-      "otAmount": 2508.0,
+      "otAmount": 2660.0,
       "holidayAmount": 1520,
       "nightAmount": 1800,
-      "totalEarned": 5828.0,
-      "fileName": "qa_rppf.xlsx"
+      "totalEarned": 5980.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -3386,10 +3379,10 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 326.14,
-      "otHours": 81.0,
-      "holidayCount": 5,
-      "nightCount": 6,
+      "totalDuty": 347.63,
+      "otHours": 86.0,
+      "holidayCount": 6,
+      "nightCount": 7,
       "regularDaysCount": 18,
       "plainDaysCount": 2,
       "holidayDays": [
@@ -3427,6 +3420,13 @@
           "doExtra": 5.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 16.4833333333333,
+          "doExtra": 5.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -3435,24 +3435,12 @@
         "12-DEC-2026",
         "17-DEC-2026",
         "24-DEC-2026",
-        "28-DEC-2026"
-      ],
-      "nightSuspects": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:01",
-          "out": "",
-          "duty": 0.0,
-          "elapsed": 0.0,
-          "shift": "DN",
-          "reason": "Shift 'DN' but Night is not marked YES in Empress"
-        }
-      ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
+        "28-DEC-2026",
         "31-DEC-2026"
       ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -3782,22 +3770,22 @@
           "31-DEC-2026",
           "Thu",
           "08:01",
-          "",
+          "05:30",
           0.0,
           0.0,
+          16.4833333333333,
+          5.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
+          1,
           "DN"
         ]
       ],
-      "otAmount": 3078.0,
-      "holidayAmount": 1520,
-      "nightAmount": 1800,
-      "totalEarned": 6398.0,
-      "fileName": "qa_rppf.xlsx"
+      "otAmount": 3268.0,
+      "holidayAmount": 1824,
+      "nightAmount": 2100,
+      "totalEarned": 7192.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -4237,7 +4225,7 @@
       "holidayAmount": 2736,
       "nightAmount": 1800,
       "totalEarned": 7272.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -4684,7 +4672,7 @@
       "holidayAmount": 3040,
       "nightAmount": 1800,
       "totalEarned": 8222.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -5060,7 +5048,7 @@
       "holidayAmount": 1824,
       "nightAmount": 1500,
       "totalEarned": 5832.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -5461,7 +5449,7 @@
       "holidayAmount": 2128,
       "nightAmount": 2100,
       "totalEarned": 6774.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -5963,7 +5951,7 @@
       "holidayAmount": 3648,
       "nightAmount": 900,
       "totalEarned": 6676.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -6471,7 +6459,7 @@
       "holidayAmount": 3952,
       "nightAmount": 1200,
       "totalEarned": 7926.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -6884,7 +6872,7 @@
       "holidayAmount": 2128,
       "nightAmount": 2100,
       "totalEarned": 6698.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -7294,7 +7282,7 @@
       "holidayAmount": 2128,
       "nightAmount": 1200,
       "totalEarned": 6558.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -7726,7 +7714,7 @@
       "holidayAmount": 2432,
       "nightAmount": 1500,
       "totalEarned": 6934.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -7977,7 +7965,7 @@
       "holidayAmount": 304,
       "nightAmount": 0,
       "totalEarned": 532.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -8436,7 +8424,7 @@
       "holidayAmount": 2432,
       "nightAmount": 1200,
       "totalEarned": 6786.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -8450,10 +8438,10 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 316.8,
-      "otHours": 70.0,
-      "holidayCount": 9,
-      "nightCount": 4,
+      "totalDuty": 338.26,
+      "otHours": 73.0,
+      "holidayCount": 10,
+      "nightCount": 5,
       "regularDaysCount": 16,
       "plainDaysCount": 7,
       "holidayDays": [
@@ -8519,30 +8507,25 @@
           "doExtra": 0.0,
           "holDuty": 8.38,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 18.4666666666667,
+          "doExtra": 3.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
         "06-DEC-2026",
         "11-DEC-2026",
         "22-DEC-2026",
-        "27-DEC-2026"
-      ],
-      "nightSuspects": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:04",
-          "out": "",
-          "duty": 0.0,
-          "elapsed": 0.0,
-          "shift": "DN",
-          "reason": "Shift 'DN' but Night is not marked YES in Empress"
-        }
-      ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
+        "27-DEC-2026",
         "31-DEC-2026"
       ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -8900,22 +8883,22 @@
           "31-DEC-2026",
           "Thu",
           "08:04",
-          "",
+          "05:32",
           0.0,
           0.0,
+          18.4666666666667,
+          3.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
+          1,
           "DN"
         ]
       ],
-      "otAmount": 2660.0,
-      "holidayAmount": 2736,
-      "nightAmount": 1200,
-      "totalEarned": 6596.0,
-      "fileName": "qa_rppf.xlsx"
+      "otAmount": 2774.0,
+      "holidayAmount": 3040,
+      "nightAmount": 1500,
+      "totalEarned": 7314.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -9355,7 +9338,7 @@
       "holidayAmount": 2432,
       "nightAmount": 0,
       "totalEarned": 5054.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -9879,7 +9862,7 @@
       "holidayAmount": 3952,
       "nightAmount": 1800,
       "totalEarned": 9552.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -10312,7 +10295,7 @@
       "holidayAmount": 2432,
       "nightAmount": 1800,
       "totalEarned": 8184.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -10816,7 +10799,7 @@
       "holidayAmount": 3344,
       "nightAmount": 1500,
       "totalEarned": 7428.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -11277,7 +11260,7 @@
       "holidayAmount": 2128,
       "nightAmount": 0,
       "totalEarned": 3838.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -11716,7 +11699,7 @@
       "holidayAmount": 2128,
       "nightAmount": 1500,
       "totalEarned": 6744.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -12216,7 +12199,7 @@
       "holidayAmount": 3040,
       "nightAmount": 900,
       "totalEarned": 6258.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -12703,7 +12686,7 @@
       "holidayAmount": 3648,
       "nightAmount": 1200,
       "totalEarned": 7394.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -13127,7 +13110,7 @@
       "holidayAmount": 2128,
       "nightAmount": 1200,
       "totalEarned": 5912.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -13595,7 +13578,7 @@
       "holidayAmount": 2432,
       "nightAmount": 0,
       "totalEarned": 4940.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -13977,7 +13960,7 @@
       "holidayAmount": 2128,
       "nightAmount": 1200,
       "totalEarned": 6520.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -14370,7 +14353,7 @@
       "holidayAmount": 1824,
       "nightAmount": 2400,
       "totalEarned": 7188.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -14384,10 +14367,10 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 305.72,
-      "otHours": 70.0,
-      "holidayCount": 7,
-      "nightCount": 7,
+      "totalDuty": 327.32,
+      "otHours": 75.0,
+      "holidayCount": 8,
+      "nightCount": 8,
       "regularDaysCount": 14,
       "plainDaysCount": 3,
       "holidayDays": [
@@ -14439,6 +14422,13 @@
           "doExtra": 0.0,
           "holDuty": 8.43,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 16.6,
+          "doExtra": 5.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -14448,24 +14438,12 @@
         "15-DEC-2026",
         "20-DEC-2026",
         "23-DEC-2026",
-        "27-DEC-2026"
-      ],
-      "nightSuspects": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:57",
-          "out": "",
-          "duty": 0.0,
-          "elapsed": 0.0,
-          "shift": "DN",
-          "reason": "Shift 'DN' but Night is not marked YES in Empress"
-        }
-      ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
+        "27-DEC-2026",
         "31-DEC-2026"
       ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -14767,22 +14745,22 @@
           "31-DEC-2026",
           "Thu",
           "07:57",
-          "",
+          "05:33",
           0.0,
           0.0,
+          16.6,
+          5.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
+          1,
           "DN"
         ]
       ],
-      "otAmount": 2660.0,
-      "holidayAmount": 2128,
-      "nightAmount": 2100,
-      "totalEarned": 6888.0,
-      "fileName": "qa_rppf.xlsx"
+      "otAmount": 2850.0,
+      "holidayAmount": 2432,
+      "nightAmount": 2400,
+      "totalEarned": 7682.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -15241,7 +15219,7 @@
       "holidayAmount": 2432,
       "nightAmount": 1200,
       "totalEarned": 6976.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -15638,7 +15616,7 @@
       "holidayAmount": 2128,
       "nightAmount": 1500,
       "totalEarned": 6174.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -16142,7 +16120,7 @@
       "holidayAmount": 4256,
       "nightAmount": 2100,
       "totalEarned": 9244.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -16635,7 +16613,7 @@
       "holidayAmount": 3344,
       "nightAmount": 900,
       "totalEarned": 7322.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -17112,7 +17090,7 @@
       "holidayAmount": 2736,
       "nightAmount": 300,
       "totalEarned": 5126.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -17682,7 +17660,7 @@
       "holidayAmount": 5776,
       "nightAmount": 3000,
       "totalEarned": 13374.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -17696,12 +17674,12 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 346.15,
+      "totalDuty": 354.93,
       "otHours": 79.0,
-      "holidayCount": 8,
+      "holidayCount": 10,
       "nightCount": 7,
-      "regularDaysCount": 16,
-      "plainDaysCount": 7,
+      "regularDaysCount": 15,
+      "plainDaysCount": 8,
       "holidayDays": [
         {
           "date": "04-DEC-2026",
@@ -17715,6 +17693,13 @@
           "doDuty": 8.98,
           "doExtra": 0.0,
           "holDuty": 0.0,
+          "holExtra": 0.0
+        },
+        {
+          "date": "16-DEC-2026",
+          "doDuty": 0.0,
+          "doExtra": 0.0,
+          "holDuty": 8.78,
           "holExtra": 0.0
         },
         {
@@ -17758,6 +17743,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.57,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -17772,20 +17764,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:56",
-          "out": "16:30",
-          "duty": 8.57,
-          "elapsed": 8.57,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -17926,6 +17906,20 @@
           0.0,
           1,
           "DN"
+        ],
+        [
+          "16-DEC-2026",
+          "Wed",
+          "07:48",
+          "16:35",
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8.78,
+          0.0,
+          0,
+          "G"
         ],
         [
           "17-DEC-2026",
@@ -18114,9 +18108,9 @@
           "Thu",
           "07:56",
           "16:30",
+          0.0,
+          0.0,
           8.57,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -18125,10 +18119,10 @@
         ]
       ],
       "otAmount": 3002.0,
-      "holidayAmount": 2432,
+      "holidayAmount": 3040,
       "nightAmount": 2100,
-      "totalEarned": 7534.0,
-      "fileName": "qa_rppf.xlsx"
+      "totalEarned": 8142.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -18559,7 +18553,7 @@
       "holidayAmount": 2432,
       "nightAmount": 1200,
       "totalEarned": 6748.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -19040,7 +19034,7 @@
       "holidayAmount": 3344,
       "nightAmount": 1500,
       "totalEarned": 7542.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -19551,7 +19545,7 @@
       "holidayAmount": 4560,
       "nightAmount": 2100,
       "totalEarned": 9548.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -19565,10 +19559,10 @@
       "sub": "",
       "isRppf": true,
       "listed": false,
-      "totalDuty": 255.78,
-      "otHours": 55.0,
-      "holidayCount": 6,
-      "nightCount": 4,
+      "totalDuty": 280.61,
+      "otHours": 62.0,
+      "holidayCount": 7,
+      "nightCount": 5,
       "regularDaysCount": 13,
       "plainDaysCount": 6,
       "holidayDays": [
@@ -19613,20 +19607,27 @@
           "doExtra": 0.0,
           "holDuty": 8.75,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 17.8333333333333,
+          "doExtra": 7.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
         "08-DEC-2026",
         "13-DEC-2026",
         "20-DEC-2026",
-        "26-DEC-2026"
+        "26-DEC-2026",
+        "31-DEC-2026"
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [
         "01-DEC-2026",
-        "02-DEC-2026",
-        "31-DEC-2026"
+        "02-DEC-2026"
       ],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
@@ -19929,22 +19930,22 @@
           "31-DEC-2026",
           "Thu",
           "07:41",
-          "",
+          "08:31",
           0.0,
           0.0,
+          17.8333333333333,
+          7.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
-          "G"
+          1,
+          "DN"
         ]
       ],
-      "otAmount": 2090.0,
-      "holidayAmount": 1824,
-      "nightAmount": 1200,
-      "totalEarned": 5114.0,
-      "fileName": "qa_rppf.xlsx"
+      "otAmount": 2356.0,
+      "holidayAmount": 2128,
+      "nightAmount": 1500,
+      "totalEarned": 5984.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -20438,7 +20439,7 @@
       "holidayAmount": 3344,
       "nightAmount": 1200,
       "totalEarned": 7166.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -20892,7 +20893,7 @@
       "holidayAmount": 2736,
       "nightAmount": 1800,
       "totalEarned": 8032.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -21361,7 +21362,7 @@
       "holidayAmount": 3344,
       "nightAmount": 2100,
       "totalEarned": 8218.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -21795,7 +21796,7 @@
       "holidayAmount": 2432,
       "nightAmount": 1800,
       "totalEarned": 6968.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -21809,10 +21810,10 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 324.75,
-      "otHours": 86.0,
-      "holidayCount": 8,
-      "nightCount": 3,
+      "totalDuty": 346.69,
+      "otHours": 91.0,
+      "holidayCount": 9,
+      "nightCount": 4,
       "regularDaysCount": 16,
       "plainDaysCount": 0,
       "holidayDays": [
@@ -21871,29 +21872,24 @@
           "doExtra": 5.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 16.9333333333333,
+          "doExtra": 5.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
         "06-DEC-2026",
         "15-DEC-2026",
-        "25-DEC-2026"
-      ],
-      "nightSuspects": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:39",
-          "out": "",
-          "duty": 0.0,
-          "elapsed": 0.0,
-          "shift": "DN",
-          "reason": "Shift 'DN' but Night is not marked YES in Empress"
-        }
-      ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
+        "25-DEC-2026",
         "31-DEC-2026"
       ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -22237,22 +22233,22 @@
           "31-DEC-2026",
           "Thu",
           "07:39",
-          "",
+          "05:35",
           0.0,
           0.0,
+          16.9333333333333,
+          5.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
+          1,
           "DN"
         ]
       ],
-      "otAmount": 3268.0,
-      "holidayAmount": 2432,
-      "nightAmount": 900,
-      "totalEarned": 6600.0,
-      "fileName": "qa_rppf.xlsx"
+      "otAmount": 3458.0,
+      "holidayAmount": 2736,
+      "nightAmount": 1200,
+      "totalEarned": 7394.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -22668,7 +22664,7 @@
       "holidayAmount": 2432,
       "nightAmount": 900,
       "totalEarned": 6068.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -23098,7 +23094,7 @@
       "holidayAmount": 2432,
       "nightAmount": 900,
       "totalEarned": 4814.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -23114,9 +23110,9 @@
       "listed": false,
       "totalDuty": 312.03,
       "otHours": 78.0,
-      "holidayCount": 6,
+      "holidayCount": 7,
       "nightCount": 6,
-      "regularDaysCount": 15,
+      "regularDaysCount": 14,
       "plainDaysCount": 4,
       "holidayDays": [
         {
@@ -23160,6 +23156,13 @@
           "doExtra": 7.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.73,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -23173,20 +23176,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:48",
-          "out": "16:32",
-          "duty": 8.73,
-          "elapsed": 8.73,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "02-DEC-2026",
@@ -23473,9 +23464,9 @@
           "Thu",
           "07:48",
           "16:32",
+          0.0,
+          0.0,
           8.73,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -23484,10 +23475,10 @@
         ]
       ],
       "otAmount": 2964.0,
-      "holidayAmount": 1824,
+      "holidayAmount": 2128,
       "nightAmount": 1800,
-      "totalEarned": 6588.0,
-      "fileName": "qa_rppf.xlsx"
+      "totalEarned": 6892.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -23501,9 +23492,9 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 338.17,
-      "otHours": 85.0,
-      "holidayCount": 8,
+      "totalDuty": 351.9,
+      "otHours": 90.0,
+      "holidayCount": 9,
       "nightCount": 4,
       "regularDaysCount": 17,
       "plainDaysCount": 2,
@@ -23563,6 +23554,13 @@
           "doExtra": 0.0,
           "holDuty": 8.98,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.73,
+          "doExtra": 5.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -23573,9 +23571,7 @@
       ],
       "nightSuspects": [],
       "nightSuspectCount": 0,
-      "punchProblems": [
-        "31-DEC-2026"
-      ],
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -23933,22 +23929,22 @@
           "31-DEC-2026",
           "Thu",
           "07:44",
-          "",
+          "21:28",
           0.0,
           0.0,
-          0.0,
-          0.0,
+          8.73,
+          5.0,
           0.0,
           0.0,
           0,
           "G"
         ]
       ],
-      "otAmount": 3230.0,
-      "holidayAmount": 2432,
+      "otAmount": 3420.0,
+      "holidayAmount": 2736,
       "nightAmount": 1200,
-      "totalEarned": 6862.0,
-      "fileName": "qa_rppf.xlsx"
+      "totalEarned": 7356.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -24332,7 +24328,7 @@
       "holidayAmount": 2128,
       "nightAmount": 1800,
       "totalEarned": 6778.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -24701,7 +24697,7 @@
       "holidayAmount": 1520,
       "nightAmount": 1500,
       "totalEarned": 5680.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -25099,7 +25095,7 @@
       "holidayAmount": 1824,
       "nightAmount": 0,
       "totalEarned": 3420.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -25590,7 +25586,7 @@
       "holidayAmount": 2736,
       "nightAmount": 900,
       "totalEarned": 5764.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -26027,7 +26023,7 @@
       "holidayAmount": 2736,
       "nightAmount": 900,
       "totalEarned": 5802.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -26438,7 +26434,7 @@
       "holidayAmount": 2128,
       "nightAmount": 1500,
       "totalEarned": 6098.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -26452,10 +26448,10 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 314.84,
-      "otHours": 76.0,
-      "holidayCount": 6,
-      "nightCount": 6,
+      "totalDuty": 336.35,
+      "otHours": 81.0,
+      "holidayCount": 7,
+      "nightCount": 7,
       "regularDaysCount": 16,
       "plainDaysCount": 2,
       "holidayDays": [
@@ -26500,6 +26496,13 @@
           "doExtra": 5.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 16.5166666666667,
+          "doExtra": 5.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -26508,24 +26511,12 @@
         "12-DEC-2026",
         "17-DEC-2026",
         "24-DEC-2026",
-        "27-DEC-2026"
-      ],
-      "nightSuspects": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:59",
-          "out": "",
-          "duty": 0.0,
-          "elapsed": 0.0,
-          "shift": "DN",
-          "reason": "Shift 'DN' but Night is not marked YES in Empress"
-        }
-      ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
+        "27-DEC-2026",
         "31-DEC-2026"
       ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -26841,22 +26832,22 @@
           "31-DEC-2026",
           "Thu",
           "07:59",
-          "",
+          "05:30",
           0.0,
           0.0,
+          16.5166666666667,
+          5.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
+          1,
           "DN"
         ]
       ],
-      "otAmount": 2888.0,
-      "holidayAmount": 1824,
-      "nightAmount": 1800,
-      "totalEarned": 6512.0,
-      "fileName": "qa_rppf.xlsx"
+      "otAmount": 3078.0,
+      "holidayAmount": 2128,
+      "nightAmount": 2100,
+      "totalEarned": 7306.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -26872,9 +26863,9 @@
       "listed": false,
       "totalDuty": 260.57,
       "otHours": 46.0,
-      "holidayCount": 5,
+      "holidayCount": 6,
       "nightCount": 3,
-      "regularDaysCount": 17,
+      "regularDaysCount": 16,
       "plainDaysCount": 9,
       "holidayDays": [
         {
@@ -26911,6 +26902,13 @@
           "doExtra": 7.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.52,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -26924,20 +26922,8 @@
         "11-DEC-2026",
         "12-DEC-2026"
       ],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:01",
-          "out": "16:32",
-          "duty": 8.52,
-          "elapsed": 8.52,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -27252,9 +27238,9 @@
           "Thu",
           "08:01",
           "16:32",
+          0.0,
+          0.0,
           8.52,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -27263,10 +27249,10 @@
         ]
       ],
       "otAmount": 1748.0,
-      "holidayAmount": 1520,
+      "holidayAmount": 1824,
       "nightAmount": 900,
-      "totalEarned": 4168.0,
-      "fileName": "qa_rppf.xlsx"
+      "totalEarned": 4472.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -27723,7 +27709,7 @@
       "holidayAmount": 3040,
       "nightAmount": 600,
       "totalEarned": 5540.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -28220,7 +28206,7 @@
       "holidayAmount": 3952,
       "nightAmount": 2100,
       "totalEarned": 9624.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -28581,7 +28567,7 @@
       "holidayAmount": 1824,
       "nightAmount": 1200,
       "totalEarned": 5114.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -28972,7 +28958,7 @@
       "holidayAmount": 1824,
       "nightAmount": 1800,
       "totalEarned": 6474.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -29347,7 +29333,7 @@
       "holidayAmount": 1216,
       "nightAmount": 1200,
       "totalEarned": 5076.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -29710,7 +29696,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -30192,7 +30178,7 @@
       "holidayAmount": 4550,
       "nightAmount": 3000,
       "totalEarned": 10655.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -30206,10 +30192,10 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 322.43,
-      "otHours": 76.0,
-      "holidayCount": 10,
-      "nightCount": 6,
+      "totalDuty": 344.03,
+      "otHours": 81.0,
+      "holidayCount": 11,
+      "nightCount": 7,
       "regularDaysCount": 13,
       "plainDaysCount": 5,
       "holidayDays": [
@@ -30282,6 +30268,13 @@
           "doExtra": 5.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 16.6,
+          "doExtra": 5.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -30290,24 +30283,12 @@
         "15-DEC-2026",
         "21-DEC-2026",
         "25-DEC-2026",
-        "28-DEC-2026"
-      ],
-      "nightSuspects": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:04",
-          "out": "",
-          "duty": 0.0,
-          "elapsed": 0.0,
-          "shift": "DN",
-          "reason": "Shift 'DN' but Night is not marked YES in Empress"
-        }
-      ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
+        "28-DEC-2026",
         "31-DEC-2026"
       ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -30637,22 +30618,22 @@
           "31-DEC-2026",
           "Thu",
           "08:04",
-          "",
+          "05:40",
           0.0,
           0.0,
+          16.6,
+          5.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
+          1,
           "DN"
         ]
       ],
-      "otAmount": 3420.0,
-      "holidayAmount": 3500,
-      "nightAmount": 3000,
-      "totalEarned": 9920.0,
-      "fileName": "qa_rppf.xlsx"
+      "otAmount": 3645.0,
+      "holidayAmount": 3850,
+      "nightAmount": 3500,
+      "totalEarned": 10995.0,
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -31050,7 +31031,7 @@
       "holidayAmount": 1200,
       "nightAmount": 0,
       "totalEarned": 2040.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -31532,7 +31513,7 @@
       "holidayAmount": 2400,
       "nightAmount": 0,
       "totalEarned": 6080.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -31888,7 +31869,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -32270,7 +32251,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -32528,7 +32509,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -32928,7 +32909,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -33088,7 +33069,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -33530,7 +33511,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -33986,7 +33967,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -34356,7 +34337,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -34754,7 +34735,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -35180,7 +35161,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -35611,7 +35592,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -36122,7 +36103,7 @@
       "holidayAmount": 3900,
       "nightAmount": 2800,
       "totalEarned": 9620.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -36138,9 +36119,9 @@
       "listed": false,
       "totalDuty": 264.6,
       "otHours": 34.0,
-      "holidayCount": 6,
+      "holidayCount": 7,
       "nightCount": 0,
-      "regularDaysCount": 21,
+      "regularDaysCount": 20,
       "plainDaysCount": 15,
       "holidayDays": [
         {
@@ -36184,26 +36165,21 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.37,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:10",
-          "out": "16:32",
-          "duty": 8.37,
-          "elapsed": 8.37,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -36574,9 +36550,9 @@
           "Thu",
           "08:10",
           "16:32",
+          0.0,
+          0.0,
           8.37,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -36588,7 +36564,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -37005,7 +36981,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -37396,7 +37372,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -37412,9 +37388,9 @@
       "listed": false,
       "totalDuty": 240.86,
       "otHours": 30.0,
-      "holidayCount": 6,
+      "holidayCount": 7,
       "nightCount": 0,
-      "regularDaysCount": 19,
+      "regularDaysCount": 18,
       "plainDaysCount": 15,
       "holidayDays": [
         {
@@ -37458,26 +37434,21 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.33,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:09",
-          "out": "16:29",
-          "duty": 8.33,
-          "elapsed": 8.33,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -37820,9 +37791,9 @@
           "Thu",
           "08:09",
           "16:29",
+          0.0,
+          0.0,
           8.33,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -37834,7 +37805,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -38232,7 +38203,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -38658,7 +38629,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -39098,7 +39069,7 @@
       "holidayAmount": 1800,
       "nightAmount": 0,
       "totalEarned": 4320.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -39501,7 +39472,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -39913,7 +39884,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -40302,7 +40273,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -40702,7 +40673,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -41107,7 +41078,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -41487,7 +41458,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -41845,7 +41816,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -42222,7 +42193,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -42687,7 +42658,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -43118,7 +43089,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -43488,7 +43459,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -43935,7 +43906,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -44312,7 +44283,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -44572,7 +44543,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -45051,7 +45022,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -45449,7 +45420,7 @@
       "holidayAmount": 1800,
       "nightAmount": 0,
       "totalEarned": 3120.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -45847,7 +45818,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -46217,7 +46188,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -46643,7 +46614,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -47020,7 +46991,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -47495,7 +47466,7 @@
       "holidayAmount": 2700,
       "nightAmount": 0,
       "totalEarned": 5540.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -47887,7 +47858,7 @@
       "holidayAmount": 1800,
       "nightAmount": 2800,
       "totalEarned": 7680.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -48348,7 +48319,7 @@
       "holidayAmount": 2100,
       "nightAmount": 0,
       "totalEarned": 3780.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -48786,7 +48757,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -49161,7 +49132,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -49599,7 +49570,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -50037,7 +50008,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -50470,7 +50441,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -50877,7 +50848,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -51248,7 +51219,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -51730,7 +51701,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -51744,10 +51715,10 @@
       "sub": "",
       "isRppf": true,
       "listed": true,
-      "totalDuty": 249.12,
-      "otHours": 46.0,
-      "holidayCount": 4,
-      "nightCount": 5,
+      "totalDuty": 270.92,
+      "otHours": 51.0,
+      "holidayCount": 5,
+      "nightCount": 6,
       "regularDaysCount": 15,
       "plainDaysCount": 9,
       "holidayDays": [
@@ -51778,6 +51749,13 @@
           "doExtra": 7.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 16.8,
+          "doExtra": 5.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -51785,24 +51763,12 @@
         "10-DEC-2026",
         "13-DEC-2026",
         "22-DEC-2026",
-        "25-DEC-2026"
-      ],
-      "nightSuspects": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:42",
-          "out": "",
-          "duty": 0.0,
-          "elapsed": 0.0,
-          "shift": "DN",
-          "reason": "Shift 'DN' but Night is not marked YES in Empress"
-        }
-      ],
-      "nightSuspectCount": 1,
-      "punchProblems": [
+        "25-DEC-2026",
         "31-DEC-2026"
       ],
+      "nightSuspects": [],
+      "nightSuspectCount": 0,
+      "punchProblems": [],
       "requisitionProblems": [],
       "requisitionProblemCount": 0,
       "daily": [
@@ -52076,14 +52042,14 @@
           "31-DEC-2026",
           "Thu",
           "07:42",
-          "",
+          "05:30",
           0.0,
           0.0,
+          16.8,
+          5.0,
           0.0,
           0.0,
-          0.0,
-          0.0,
-          0,
+          1,
           "DN"
         ]
       ],
@@ -52091,7 +52057,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -52531,7 +52497,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -52547,9 +52513,9 @@
       "listed": false,
       "totalDuty": 230.5,
       "otHours": 31.0,
-      "holidayCount": 5,
+      "holidayCount": 6,
       "nightCount": 0,
-      "regularDaysCount": 20,
+      "regularDaysCount": 19,
       "plainDaysCount": 15,
       "holidayDays": [
         {
@@ -52586,26 +52552,21 @@
           "doExtra": 0.0,
           "holDuty": 7.85,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.48,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:55",
-          "out": "16:24",
-          "duty": 8.48,
-          "elapsed": 8.48,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -52948,9 +52909,9 @@
           "Thu",
           "07:55",
           "16:24",
+          0.0,
+          0.0,
           8.48,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -52962,7 +52923,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -53374,7 +53335,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -53784,7 +53745,7 @@
       "holidayAmount": 1800,
       "nightAmount": 0,
       "totalEarned": 2280.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -54245,7 +54206,7 @@
       "holidayAmount": 2100,
       "nightAmount": 0,
       "totalEarned": 4340.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -54592,7 +54553,7 @@
       "holidayAmount": 300,
       "nightAmount": 0,
       "totalEarned": 300.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -55055,7 +55016,7 @@
       "holidayAmount": 1800,
       "nightAmount": 0,
       "totalEarned": 3080.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -55467,7 +55428,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -55802,7 +55763,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -56193,7 +56154,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -56591,7 +56552,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -57073,7 +57034,7 @@
       "holidayAmount": 2400,
       "nightAmount": 0,
       "totalEarned": 5400.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -57088,11 +57049,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 265.99,
-      "otHours": 44.0,
+      "otHours": 45.0,
       "holidayCount": 6,
       "nightCount": 0,
       "regularDaysCount": 20,
-      "plainDaysCount": 8,
+      "plainDaysCount": 7,
       "holidayDays": [
         {
           "date": "03-DEC-2026",
@@ -57457,8 +57418,8 @@
           "Mon",
           "07:56",
           "17:21",
-          9.42,
-          0.0,
+          8.42,
+          1.0,
           0.0,
           0.0,
           0.0,
@@ -57513,7 +57474,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -57750,7 +57711,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -58248,7 +58209,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -58700,7 +58661,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -59132,7 +59093,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -59148,9 +59109,9 @@
       "listed": false,
       "totalDuty": 289.03,
       "otHours": 59.0,
-      "holidayCount": 5,
+      "holidayCount": 6,
       "nightCount": 4,
-      "regularDaysCount": 18,
+      "regularDaysCount": 17,
       "plainDaysCount": 8,
       "holidayDays": [
         {
@@ -59187,6 +59148,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.28,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -59201,20 +59169,8 @@
         "02-DEC-2026",
         "03-DEC-2026"
       ],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:09",
-          "out": "16:26",
-          "duty": 8.28,
-          "elapsed": 8.28,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -59557,9 +59513,9 @@
           "Thu",
           "08:09",
           "16:26",
+          0.0,
+          0.0,
           8.28,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -59571,7 +59527,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -59587,9 +59543,9 @@
       "listed": false,
       "totalDuty": 228.1,
       "otHours": 52.0,
-      "holidayCount": 5,
+      "holidayCount": 6,
       "nightCount": 2,
-      "regularDaysCount": 13,
+      "regularDaysCount": 12,
       "plainDaysCount": 4,
       "holidayDays": [
         {
@@ -59626,6 +59582,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.7,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -59649,20 +59612,9 @@
           "isNight": false,
           "expectedOt": "1.2h Extended OT",
           "reason": "Day OT Missing"
-        },
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:59",
-          "out": "16:41",
-          "duty": 8.7,
-          "elapsed": 8.7,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
         }
       ],
-      "requisitionProblemCount": 2,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -59935,9 +59887,9 @@
           "Thu",
           "07:59",
           "16:41",
+          0.0,
+          0.0,
           8.7,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -59949,7 +59901,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -60354,7 +60306,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -60718,7 +60670,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -61123,7 +61075,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -61512,7 +61464,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -61945,7 +61897,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -62380,7 +62332,7 @@
       "holidayAmount": 1800,
       "nightAmount": 0,
       "totalEarned": 3000.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -62811,7 +62763,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -63242,7 +63194,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -63659,7 +63611,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -63675,9 +63627,9 @@
       "listed": false,
       "totalDuty": 296.27,
       "otHours": 64.0,
-      "holidayCount": 6,
+      "holidayCount": 7,
       "nightCount": 0,
-      "regularDaysCount": 21,
+      "regularDaysCount": 20,
       "plainDaysCount": 5,
       "holidayDays": [
         {
@@ -63721,26 +63673,21 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.7,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:59",
-          "out": "16:41",
-          "duty": 8.7,
-          "elapsed": 8.7,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -64111,9 +64058,9 @@
           "Thu",
           "07:59",
           "16:41",
+          0.0,
+          0.0,
           8.7,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -64125,7 +64072,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -64563,7 +64510,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -64987,7 +64934,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -65404,7 +65351,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -65788,7 +65735,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -66107,7 +66054,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -66122,11 +66069,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 326.48,
-      "otHours": 84.0,
-      "holidayCount": 7,
+      "otHours": 85.0,
+      "holidayCount": 8,
       "nightCount": 0,
-      "regularDaysCount": 21,
-      "plainDaysCount": 3,
+      "regularDaysCount": 20,
+      "plainDaysCount": 2,
       "holidayDays": [
         {
           "date": "03-DEC-2026",
@@ -66176,6 +66123,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.62,
+          "doExtra": 1.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
@@ -66193,20 +66147,8 @@
       ],
       "nightSuspectCount": 1,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:08",
-          "out": "17:45",
-          "duty": 9.62,
-          "elapsed": 9.62,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -66591,10 +66533,10 @@
           "Thu",
           "08:08",
           "17:45",
-          9.62,
           0.0,
           0.0,
-          0.0,
+          8.62,
+          1.0,
           0.0,
           0.0,
           0,
@@ -66605,7 +66547,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -66947,7 +66889,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -67294,7 +67236,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -67679,7 +67621,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -67694,10 +67636,10 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 220.35,
-      "otHours": 30.0,
-      "holidayCount": 4,
+      "otHours": 32.0,
+      "holidayCount": 5,
       "nightCount": 0,
-      "regularDaysCount": 19,
+      "regularDaysCount": 18,
       "plainDaysCount": 13,
       "holidayDays": [
         {
@@ -67727,26 +67669,21 @@
           "doExtra": 0.0,
           "holDuty": 7.95,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.58,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "08:10",
-          "out": "16:45",
-          "duty": 8.58,
-          "elapsed": 8.58,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -67907,8 +67844,8 @@
           "Sun",
           "08:21",
           "21:29",
-          10.13,
-          3.0,
+          8.13,
+          5.0,
           0.0,
           0.0,
           0.0,
@@ -68061,9 +67998,9 @@
           "Thu",
           "08:10",
           "16:45",
+          0.0,
+          0.0,
           8.58,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -68075,7 +68012,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -68438,7 +68375,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -68883,7 +68820,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -69339,7 +69276,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -69784,7 +69721,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -70232,7 +70169,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -70248,9 +70185,9 @@
       "listed": false,
       "totalDuty": 230.5,
       "otHours": 29.0,
-      "holidayCount": 5,
+      "holidayCount": 6,
       "nightCount": 0,
-      "regularDaysCount": 19,
+      "regularDaysCount": 18,
       "plainDaysCount": 15,
       "holidayDays": [
         {
@@ -70287,26 +70224,21 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.58,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:42",
-          "out": "16:17",
-          "duty": 8.58,
-          "elapsed": 8.58,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -70635,9 +70567,9 @@
           "Thu",
           "07:42",
           "16:17",
+          0.0,
+          0.0,
           8.58,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -70649,7 +70581,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -70664,11 +70596,11 @@
       "isRppf": true,
       "listed": false,
       "totalDuty": 247.9,
-      "otHours": 34.0,
-      "holidayCount": 5,
+      "otHours": 35.0,
+      "holidayCount": 6,
       "nightCount": 0,
-      "regularDaysCount": 20,
-      "plainDaysCount": 14,
+      "regularDaysCount": 19,
+      "plainDaysCount": 13,
       "holidayDays": [
         {
           "date": "03-DEC-2026",
@@ -70704,6 +70636,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 8.12,
+          "doExtra": 1.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [],
@@ -70721,20 +70660,9 @@
           "isNight": false,
           "expectedOt": "1.1h Extended OT",
           "reason": "Day OT Missing"
-        },
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:59",
-          "out": "17:06",
-          "duty": 9.12,
-          "elapsed": 9.12,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
         }
       ],
-      "requisitionProblemCount": 2,
+      "requisitionProblemCount": 1,
       "daily": [
         [
           "01-DEC-2026",
@@ -71077,10 +71005,10 @@
           "Thu",
           "07:59",
           "17:06",
-          9.12,
           0.0,
           0.0,
-          0.0,
+          8.12,
+          1.0,
           0.0,
           0.0,
           0,
@@ -71091,7 +71019,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -71123,13 +71051,6 @@
           "date": "04-DEC-2026",
           "doDuty": 8.6,
           "doExtra": 0.0,
-          "holDuty": 0.0,
-          "holExtra": 0.0
-        },
-        {
-          "date": "05-DEC-2026",
-          "doDuty": 8.4,
-          "doExtra": 3.0,
           "holDuty": 0.0,
           "holExtra": 0.0
         },
@@ -71167,6 +71088,13 @@
           "doExtra": 0.0,
           "holDuty": 0.0,
           "holExtra": 0.0
+        },
+        {
+          "date": "31-DEC-2026",
+          "doDuty": 6.07,
+          "doExtra": 0.0,
+          "holDuty": 0.0,
+          "holExtra": 0.0
         }
       ],
       "nightDays": [
@@ -71176,20 +71104,8 @@
       "nightSuspects": [],
       "nightSuspectCount": 0,
       "punchProblems": [],
-      "requisitionProblems": [
-        {
-          "date": "31-DEC-2026",
-          "day": "Thu",
-          "in": "07:56",
-          "out": "14:00",
-          "duty": 6.07,
-          "elapsed": 6.07,
-          "isNight": false,
-          "expectedOt": "Weekend (Thu) DO Req Missing",
-          "reason": "Worked on Weekend (Thu/Fri), but recorded as Regular Duty"
-        }
-      ],
-      "requisitionProblemCount": 1,
+      "requisitionProblems": [],
+      "requisitionProblemCount": 0,
       "daily": [
         [
           "01-DEC-2026",
@@ -71252,10 +71168,10 @@
           "Sat",
           "07:56",
           "19:20",
-          0.0,
-          0.0,
           8.4,
           3.0,
+          0.0,
+          0.0,
           0.0,
           0.0,
           0,
@@ -71574,9 +71490,9 @@
           "Thu",
           "07:56",
           "14:00",
+          0.0,
+          0.0,
           6.07,
-          0.0,
-          0.0,
           0.0,
           0.0,
           0.0,
@@ -71588,7 +71504,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -71895,7 +71811,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -72244,7 +72160,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -72608,7 +72524,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -72805,7 +72721,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -73128,7 +73044,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -73514,7 +73430,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -73683,7 +73599,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -74090,7 +74006,7 @@
       "holidayAmount": 1750,
       "nightAmount": 0,
       "totalEarned": 3505.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -74509,7 +74425,7 @@
       "holidayAmount": 2450,
       "nightAmount": 0,
       "totalEarned": 5285.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -74949,7 +74865,7 @@
       "holidayAmount": 2100,
       "nightAmount": 0,
       "totalEarned": 4530.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -75298,7 +75214,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -75673,7 +75589,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -76001,7 +75917,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": true,
@@ -76378,7 +76294,7 @@
       "holidayAmount": 900,
       "nightAmount": 0,
       "totalEarned": 1260.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -76706,7 +76622,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -77081,7 +76997,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     },
     {
       "valid": false,
@@ -77523,7 +77439,7 @@
       "holidayAmount": 0.0,
       "nightAmount": 0.0,
       "totalEarned": 0.0,
-      "fileName": "qa_rppf.xlsx"
+      "fileName": "qa_rppf_2026-12.xlsx"
     }
   ]
 }
